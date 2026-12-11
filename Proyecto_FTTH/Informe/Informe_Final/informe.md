@@ -5,7 +5,7 @@
 
 # Plan de Gestión del Proyecto (Metodología PMI)
 
-El presente documento define la planificación integral del proyecto bajo el marco de buenas prácticas del PMBOK, garantizando la coherencia entre sus 10 áreas de conocimiento y estableciendo líneas base estrictamente trazables a la Estructura de Desglose del Trabajo (EDT/WBS).
+El presente documento define la planificación integral del proyecto bajo el marco de buenas prácticas del PMBOK ⟦cite:pmbok⟧, garantizando la coherencia entre sus 10 áreas de conocimiento y estableciendo líneas base estrictamente trazables a la Estructura de Desglose del Trabajo (EDT/WBS).
 
 ## Acta de Constitución del Proyecto (Project Charter)
 
@@ -238,19 +238,6 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 
 - **Años 4 y 5 (Madurez y Expansión):** Estabilización del crecimiento con una penetración objetivo del $`15\%`$ al $`17\%`$ ($`1{,}150`$ a $`1{,}300`$ clientes), valor que se cubre con la reserva de puertos PON prevista en el dimensionamiento.
 
-<div id="tab:demanda">
-
-| **Año** | **Clientes** | **Penetración** | **Puertos PON (1:32)** | **Sectores encendidos** | **Splitters 1:4 en NAP** |
-|:---|---:|---:|---:|---:|---:|
-| 1 | 250 | 3.3% | 8 | 16 | 63 |
-| 2 | 600 | 7.9% | 19 | 32 | 150 |
-| 3 | 1,000 | 13.2% | 32 | 32 | 250 |
-| 4–5 | 1,150–1,300 | 15–17% | 36–41 | 32$`^{*}`$ | 288–325 |
-
-Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección ⟦ref:sec:nap⟧). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección ⟦ref:sec:fases⟧. $`^{*}`$Sobre 1,024 clientes se requiere densificar los sectores con mayor demanda.
-
-</div>
-
 ## Validación de la Demanda mediante Encuesta
 
 Las penetraciones de la Tabla ⟦ref:tab:demanda⟧ son supuestos de captación. Para validarlas se diseñó una encuesta a hogares y negocios de la zona, que debe aplicarse antes de la decisión de inversión.
@@ -340,7 +327,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 
 **Plaza (canales de venta).**
 
-- **Venta directa por sector encendido:** la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa `Asignacion_OpcionB` del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
+- **Venta directa por sector encendido:** la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa `Asignacion_``OpcionB` del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
 
 - **Canales digitales:** anuncios en Facebook e Instagram segmentados al radio de 1 km del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
 
@@ -359,18 +346,6 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 **Fidelización.** Precio estable, soporte técnico local las 24 horas, aviso proactivo de fallas y mantenimientos por WhatsApp, y una revisión gratuita de la red Wi-Fi del hogar a los 6 meses. La meta es mantener la tasa de bajas por debajo del 1.5% mensual (Sección ⟦ref:sec:operacion⟧).
 
 **Metas de captación.** Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla ⟦ref:tab:captacion⟧ calcula las altas brutas con una tasa de bajas supuesta del 1.5% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 45 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección ⟦ref:sec:organigrama⟧).
-
-<div id="tab:captacion">
-
-| **Año** | **Clientes al cierre** | **Altas netas** | **Bajas estimadas** | **Altas brutas** | **Altas por mes** |
-|:---|---:|---:|---:|---:|---:|
-| 1 | 250 | 250 | 23 | 273 | 23 |
-| 2 | 600 | 350 | 77 | 427 | 36 |
-| 3 | 1,000 | 400 | 144 | 544 | 45 |
-
-Metas de captación. Bajas estimadas con una tasa del 1.5% mensual sobre la base media de cada año.
-
-</div>
 
 # Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)
 
@@ -391,18 +366,6 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 - **Demanda nominal:** con la mezcla de planes de la Tabla ⟦ref:tab:planes⟧ (65% de 400 Mbps, 25% de 800 Mbps y 10% de 1 Gbps), la velocidad contratada promedio es de 560 Mbps por cliente, y la demanda nominal es $`D = N \times \SI{560}{Mbps}`$, donde $`N`$ es el número de clientes activos.
 
 - **Criterio de dimensionamiento:** el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos 3.4 Mbps sostenidos ⟦cite:openvault⟧. El enlace se dimensiona para ofrecer al menos 10 Mbps por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (20 Mbps por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:56 (Tabla ⟦ref:tab:wan⟧). El enlace se amplía cuando su utilización en la hora pico supera el 70% (Sección ⟦ref:sec:operacion⟧).
-
-<div id="tab:wan">
-
-| **Año** | **Clientes** | **Demanda nominal** | **Enlace WAN** | **Por cliente en hora pico** | **Contención nominal** |
-|:---|---:|---:|---:|---:|:--:|
-| 1 | 250 | 140 Gbps | 5 Gbps | 20 Mbps | 1:28 |
-| 2 | 600 | 336 Gbps | 7.5 Gbps | 12.5 Mbps | 1:45 |
-| 3 | 1,000 | 560 Gbps | 10 Gbps | 10 Mbps | 1:56 |
-
-Dimensionamiento del enlace de tránsito IP mayorista según la curva de demanda.
-
-</div>
 
 En la red de acceso tampoco hay riesgo de saturación. La demanda nominal de un puerto lleno ($`32 \times \SI{560}{Mbps} \approx \SI{17.9}{Gbps}`$) supera los 10 Gbps del puerto, pero su tráfico en la hora pico es de unos $`32 \times \SI{3.4}{Mbps} \approx \SI{0.11}{Gbps}`$. Aun con los 10 Mbps por cliente del enlace WAN, son 0.32 Gbps, el 3% de la capacidad del puerto. Un puerto puede entregar la velocidad completa a 12 clientes de 800 Mbps al mismo tiempo.
 
@@ -431,24 +394,6 @@ Las cajas NAP se ubicaron sobre la capa de domicilios y la postería oficial de 
 - **Sectorización:** las cajas se agruparon por proximidad en 32 sectores, uno por puerto PON, y se codificaron como `PONxx-Nyy`.
 
 Se evaluaron dos alternativas con la misma OLT y la misma relación 1:32 (Tabla ⟦ref:tab:opciones_nap⟧).
-
-<div id="tab:opciones_nap">
-
-| **Indicador** | **Opción A (descartada)** | **Opción B (adoptada)** |
-|:---|---:|---:|
-| Cajas NAP | 128 | 240 |
-| Splitters (primario $`\times`$ NAP) | 1:4 $`\times`$ 1:8 | 1:8 $`\times`$ 1:4 |
-| Cajas NAP por puerto PON | 4 | 6–8 |
-| Viviendas por caja (mín / prom / máx) | 18 / 59 / 71 | 7 / 32 / 37 |
-| Acometida mediana | 100 m | 71 m |
-| Acometida del percentil 90 | 150 m | 120 m |
-| Acometida máxima | 419 m | 228 m |
-| Viviendas a más de 150 m | 764 (10.1%) | 65 (0.9%) |
-| Cajas con alguna vivienda a más de 150 m | 89 | 30 |
-
-Comparación de las alternativas de ubicación de cajas NAP sobre 7,592 viviendas.
-
-</div>
 
 **Opción A (descartada):** 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10% de las viviendas queda a más de 150 m de su caja y la acometida mediana llega a 100 m (Figura ⟦ref:fig:nap_a⟧). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
@@ -479,9 +424,9 @@ Como cada puerto PON atiende un sector geográfico fijo de unas 237 viviendas, l
 | Cable de distribución | 7.1 km | 14.4 km | 29.1 km |
 | Cable troncal | 2.1 km | 5.0 km | 10.8 km |
 | Postes ocupados | 270 | 559 | 1,126 |
-| Planta externa (USD, sin IVA) | 41,675 | 84,035 | 168,387 |
+| Planta externa (USD, sin IVA) | 41,696 | 84,082 | 168,477 |
 | OLT y módulos XGS-PON (USD, sin IVA) | 6,091 | 8,743 | 17,485 |
-| **Inversión inicial diferencial (USD)** | **47,766** | **92,778** | **185,872** |
+| **Inversión inicial diferencial (USD)** | **47,787** | **92,824** | **185,962** |
 | Penetración necesaria para 250 clientes | 13.0% | 6.6% | 3.3% |
 
 Comparación de estrategias de despliegue en el año 1. Costos calculados con los precios unitarios de la Sección ⟦ref:sec:presupuesto⟧ y con las cantidades de los sectores encendidos en cada caso. El router de borde, el servidor de gestión y la adecuación del Nodo PoP son iguales en las tres estrategias y no se incluyen.
@@ -498,7 +443,7 @@ La tarifa de arrendamiento de postes de CENTROSUR no es pública y debe solicita
 
 # Investigación Normativa y Permisos
 
-Para garantizar la viabilidad y legalidad en la operación del ISP, es indispensable cumplir con los marcos regulatorios nacionales y locales. A continuación, se detalla la hoja de ruta de los requerimientos normativos exigidos para el despliegue de infraestructura y prestación del servicio.
+Para garantizar la viabilidad y legalidad en la operación del ISP, es indispensable cumplir con los marcos regulatorios nacionales y locales, empezando por la Ley Orgánica de Telecomunicaciones y su reforma de 2025 ⟦cite:ley_telecomunicaciones⟧. A continuación, se detalla la hoja de ruta de los requerimientos normativos exigidos para el despliegue de infraestructura y prestación del servicio.
 
 ## Constitución de la Compañía y Obtención del RUC
 
@@ -548,29 +493,13 @@ La norma no fija una longitud máxima de acometida. El límite de 150 m adoptad
 
 ## Contrato de Adhesión y Políticas de Protección de Datos
 
-En estricto cumplimiento con la normativa técnica de ARCOTEL, se elaborará un modelo de contrato de adhesión que regule la relación con los abonados. Adicionalmente, alineado a la *Ley Orgánica de Protección de Datos Personales (2021)*, el contrato integrará cláusulas que aseguren la confidencialidad, el consentimiento informado, y el adecuado tratamiento de la información personal de los 1000 clientes proyectados.
+En estricto cumplimiento con la normativa técnica de ARCOTEL, se elaborará un modelo de contrato de adhesión que regule la relación con los abonados. Adicionalmente, alineado a la *Ley Orgánica de Protección de Datos Personales (2021)* ⟦cite:ley_datos⟧, el contrato integrará cláusulas que aseguren la confidencialidad, el consentimiento informado, y el adecuado tratamiento de la información personal de los 1000 clientes proyectados.
 
 ## Registro Ambiental en el SUIA
 
-De acuerdo con el Código Orgánico del Ambiente y las normas emitidas, el proyecto deberá regularizarse mediante un Registro Ambiental a través del Sistema Único de Información Ambiental (SUIA). Se formulará un Plan de Manejo Ambiental centrado en mitigar el impacto de las obras civiles y la gestión adecuada de residuos, tales como chatarra electrónica, sobrantes de fibra óptica y herrajes.
+De acuerdo con el Código Orgánico del Ambiente y su reglamento ⟦cite:codigo_ambiente⟧, el proyecto deberá regularizarse mediante un Registro Ambiental a través del Sistema Único de Información Ambiental (SUIA). Se formulará un Plan de Manejo Ambiental centrado en mitigar el impacto de las obras civiles y la gestión adecuada de residuos, tales como chatarra electrónica, sobrantes de fibra óptica y herrajes.
 
 **Identificación y valoración de impactos.** La Tabla ⟦ref:tab:matriz_ambiental⟧ cruza las actividades del proyecto con los factores ambientales y sociales que pueden afectar, en una matriz de Leopold simplificada. Cada celda indica el signo del impacto y su magnitud e importancia, en una escala de 1 a 5.
-
-<div id="tab:matriz_ambiental">
-
-| **Actividad** | **Aire y ruido** | **Suelo** | **Paisaje** | **Arbolado** | **Tránsito y seguridad** | **Residuos** | **Socioeconómico** |
-|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Transporte y acopio de materiales | $`-`$<!-- -->2/2 |  |  |  | $`-`$<!-- -->2/2 |  | +1/2 |
-| Plantado de 7 postes | $`-`$<!-- -->2/2 | $`-`$<!-- -->2/2 | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/2 | +1/1 |
-| Tendido de 39.8 km de cable | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->2/3 | $`-`$<!-- -->3/3 | $`-`$<!-- -->1/2 | +2/2 |
-| Mufas, cajas NAP y fusiones |  |  | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->2/2 | +1/1 |
-| Cruces por puentes | $`-`$<!-- -->1/1 |  | $`-`$<!-- -->2/3 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/1 |  |
-| Acometidas a clientes |  |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/1 | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/2 | +2/3 |
-| Operación del nodo y de la red | $`-`$<!-- -->1/1 |  |  |  |  | $`-`$<!-- -->2/3 | +3/4 |
-
-Matriz de identificación y valoración de impactos (signo, magnitud/importancia, escala de 1 a 5). Las celdas vacías no tienen interacción significativa.
-
-</div>
 
 Los impactos negativos son bajos, puntuales y temporales, porque la red es aérea, usa postes existentes y solo requiere 7 postes nuevos. Los de mayor importancia son tres:
 
@@ -605,7 +534,7 @@ La fase de ingeniería y diseño técnico constituye el núcleo de la infraestru
 
 Para garantizar una gestión ordenada, segura y escalable del tráfico de los abonados en la zona de cobertura, la red lógica se ha segmentado bajo los siguientes criterios de ingeniería:
 
-- **Estrategia de Salida a Internet y ASN:** En su fase de lanzamiento (arranque con 50 clientes), el ISP operará bajo un modelo de Tránsito IP Mayorista con asignación de subredes públicas y gestión de traducción de direcciones mediante **CGNAT (Carrier-Grade NAT)** en el enrutador de borde. No obstante, la arquitectura de enrutamiento se diseña bajo un perfil *BGP-Ready*, permitiendo que la empresa solicite su propio **Sistema Autónomo (ASN)** y bloques independientes ante LACNIC al alcanzar la madurez operativa del proyecto (Año 3).
+- **Estrategia de Salida a Internet y ASN:** En su fase de lanzamiento (arranque con 250 clientes), el ISP operará bajo un modelo de Tránsito IP Mayorista con asignación de subredes públicas y gestión de traducción de direcciones mediante **CGNAT (Carrier-Grade NAT)** en el enrutador de borde. No obstante, la arquitectura de enrutamiento se diseña bajo un perfil *BGP-Ready*, permitiendo que la empresa solicite su propio **Sistema Autónomo (ASN)** y bloques independientes ante LACNIC al alcanzar la madurez operativa del proyecto (Año 3).
 
 - **Implementación Dual-Stack (IPv4 e IPv6):** En estricto cumplimiento con las directrices de transición tecnológica exigidas por ARCOTEL ante el agotamiento de direcciones IPv4, la red implementará una arquitectura *Dual-Stack*. Se utilizarán bloques de IPv4 privados para los abonados enmascarados tras CGNAT, combinados con una asignación nativa de prefijos IPv6 (bloques /48 para la red de distribución y /64 o /56 por cliente final vía SLAAC/DHCPv6).
 
@@ -732,7 +661,7 @@ La red resultante ocupa 1,216 vanos (Figura ⟦ref:fig:red_fibra⟧). De ellos, 
 <figcaption>Detalle de la salida de la troncal desde el Nodo PoP (estrella), con las mangas de derivación MG-06, MG-09 y MG-17 y el cruce del río por el puente Santa Lucía.</figcaption>
 </figure>
 
-Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos 120 m entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, y la posición exacta de las observaciones de obra.
+Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos 120 m entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
 
 <figure id="fig:red_no" data-latex-placement="htbp">
 <img src="Imgs/Red_Final_NO.png" />
@@ -770,7 +699,7 @@ Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦r
 | Postes intermedios nuevos (vanos de más de 50 m) |            7 |
 | Cruces por puente (permiso del GAD)              |            2 |
 | Juegos de herraje (uno por cable y vano)         |        1,308 |
-| Puntos de etiquetado (uno por cable y poste)     |        1,340 |
+| Puntos de etiquetado (uno por cable y poste)     |        1,392 |
 
 Cantidades de obra de la red de fibra completa (32 sectores). Las longitudes de cable incluyen un 10% por flecha, bajantes y reservas.
 
@@ -778,7 +707,7 @@ Cantidades de obra de la red de fibra completa (32 sectores). Las longitudes de 
 
 ### Observaciones de obra
 
-El trazado deja 16 puntos que no pueden resolverse desde el escritorio y que deben revisarse en campo antes de construir. Están en la capa `Observaciones_Red` del proyecto de QGIS, con los códigos OB-01 a OB-16 que aparecen en las figuras, y se detallan en la Tabla ⟦ref:tab:observaciones⟧. Se agrupan en cuatro tipos:
+El trazado deja 16 puntos que no pueden resolverse desde el escritorio y que deben revisarse en campo antes de construir. Están en la capa `Observaciones_``Red` del proyecto de QGIS, con los códigos OB-01 a OB-16 que aparecen en las figuras, y se detallan en la Tabla ⟦ref:tab:observaciones⟧. Se agrupan en cuatro tipos:
 
 - **Vanos largos (OB-01 a OB-07).** Son vanos de 53 a 78 m entre postes existentes, por encima del máximo urbano de 50 m de la norma de ARCOTEL. El algoritmo solo los usó donde no había otro camino razonable: tres están en la troncal sobre la Av. 24 de Mayo y en el sector de la Av. González Suárez, y el resto en la distribución. La solución prevista es instalar un poste intermedio propio o pedir a CENTROSUR que autorice el vano. Si ninguna de las dos es posible, se debe buscar un desvío por la manzana vecina.
 
@@ -813,23 +742,23 @@ Observaciones de obra del trazado. Las calles se tomaron de OpenStreetMap y la l
 
 </div>
 
-Las capas del proyecto son `Red_Fibra`, `Mufas`, `Observaciones_Red` y `Postes_Red`. Esta última registra los postes ocupados, con el número de cables propios y los elementos instalados, y sirve de base para la solicitud de arrendamiento a CENTROSUR.
+Las capas del proyecto son `Red_``Fibra`, `Mufas`, `Observaciones_``Red` y `Postes_``Red`. Esta última registra los postes ocupados, con el número de cables propios y los elementos instalados, y sirve de base para la solicitud de arrendamiento a CENTROSUR.
 
 # Volúmenes de Obra y Presupuesto Referencial
 
-El presupuesto de construcción se elaboró con análisis de precios unitarios (APU) en el formato del curso: costo directo de materiales, mano de obra, equipos y transporte, más indirectos y utilidad. Las cantidades salen de las capas del proyecto de QGIS. Todo el cálculo está en el libro `APU_Presupuesto_FTTH.xlsx`, que acompaña al informe como anexo digital, con una hoja por rubro y fórmulas que se pueden revisar. Al cambiar un precio en el banco de insumos, se recalculan los APU, el presupuesto, el cronograma valorado y la fórmula polinómica.
+El presupuesto de construcción se elaboró con análisis de precios unitarios (APU) en el formato del curso: costo directo de materiales, mano de obra, equipos y transporte, más indirectos y utilidad. Las cantidades salen de las capas del proyecto de QGIS. Todo el cálculo está en el libro `APU_``Presupuesto_``FTTH.xlsx`, que acompaña al informe como anexo digital, con una hoja por rubro y fórmulas que se pueden revisar. Al cambiar un precio en el banco de insumos, se recalculan los APU, el presupuesto, el cronograma valorado y la fórmula polinómica.
 
 ## Volúmenes de Obra
 
 La Tabla ⟦ref:tab:volumenes⟧ presenta las cantidades de cada rubro por fase. Su memoria de cálculo, con la capa y el campo de origen de cada cantidad, está en la hoja `Cantidades` del libro. Los criterios principales son:
 
-- **Cable:** longitud de ruta de la capa `Red_Fibra`, sumada por número de hilos y fase. El 10% adicional por flecha, bajantes y reservas se aplica dentro del APU, no en la cantidad.
+- **Cable:** longitud de ruta de la capa `Red_``Fibra`, sumada por número de hilos y fase. El 10% adicional por flecha, bajantes y reservas se aplica dentro del APU, no en la cantidad.
 
 - **Fusiones:** 2 hilos por sector en cada cable troncal que los transporta, 9 por mufa de sector (la entrada y las 8 salidas del splitter 1:8) y 1 por caja NAP.
 
 - **Certificación:** 10 hilos por sector, 2 de troncal y 8 de distribución.
 
-- **Postes, puentes y etiquetas:** postes intermedios y cruces por puente de la capa `Observaciones_Red`, y un punto de etiquetado por cable en cada poste de la capa `Postes_Red`.
+- **Postes, puentes y etiquetas:** postes intermedios y cruces por puente de la capa `Observaciones_``Red`, y un punto de etiquetado por cable en cada poste de la capa `Postes_``Red`.
 
 <div id="tab:volumenes">
 
@@ -844,7 +773,7 @@ La Tabla ⟦ref:tab:volumenes⟧ presenta las cantidades de cada rubro por fase.
 | R07 |  Suministro e instalación de caja NAP con splitter 1:4 | u | 118 | 122 | 240 |
 | R08 |  Fusión de fibra óptica en mufa, manga, caja u ODF | u (hilo) | 428 | 502 | 930 |
 | R09 |  Certificación OTDR y de potencia por hilo | u (hilo) | 160 | 160 | 320 |
-| R10 |  Etiquetado de cable en poste | u | 651 | 689 | 1,340 |
+| R10 |  Etiquetado de cable en poste | u | 678 | 714 | 1,392 |
 | R11 |  Plantado de poste de hormigón 12 m (vano mayor a 50 m) | u | 4 | 3 | 7 |
 | R12 |  Cruce por puente en tubería metálica galvanizada | m | 76 | 88 | 164 |
 | R13 |  Suministro e instalación de OLT XGS-PON 16 puertos | u | 1 | 1 | 2 |
@@ -910,7 +839,7 @@ Resumen de los análisis de precios unitarios (USD sin IVA): materiales (M), man
 
 ## Presupuesto Referencial
 
-La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por fase. La red completa cuesta 192,350 USD sin IVA (221,202 USD con IVA): 99,256 USD en la fase 1 y 93,094 USD en la fase 2. La planta externa representa el 88% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
+La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. La planta externa representa el 88% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
 
 <div id="tab:presupuesto">
 
@@ -1007,8 +936,8 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 <td style="text-align: left;"> Etiquetado de cable en poste</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">1.73</td>
-<td style="text-align: right;">1,126</td>
-<td style="text-align: right;">1,192</td>
+<td style="text-align: right;">1,173</td>
+<td style="text-align: right;">1,235</td>
 </tr>
 <tr>
 <td style="text-align: left;">R11</td>
@@ -1028,8 +957,8 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td colspan="4" style="text-align: left;">Subtotal planta externa</td>
-<td style="text-align: right;">,035</td>
-<td style="text-align: right;">84,352</td>
+<td style="text-align: right;">,082</td>
+<td style="text-align: right;">84,395</td>
 </tr>
 <tr>
 <td colspan="6" style="text-align: left;"><strong>Cabecera (Nodo PoP)</strong></td>
@@ -1081,18 +1010,18 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td colspan="4" style="text-align: left;"><strong>Subtotal construcción</strong></td>
-<td style="text-align: right;"> <strong>99,256</strong></td>
-<td style="text-align: right;"><strong>93,094</strong></td>
+<td style="text-align: right;"> <strong>99,302</strong></td>
+<td style="text-align: right;"><strong>93,137</strong></td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: left;"><strong>IVA (15%)</strong></td>
-<td style="text-align: right;"> <strong>14,888</strong></td>
-<td style="text-align: right;"><strong>13,964</strong></td>
+<td style="text-align: right;"> <strong>14,895</strong></td>
+<td style="text-align: right;"><strong>13,971</strong></td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: left;"><strong>Total con IVA</strong></td>
-<td style="text-align: right;"> <strong>114,144</strong></td>
-<td style="text-align: right;"><strong>107,058</strong></td>
+<td style="text-align: right;"> <strong>114,198</strong></td>
+<td style="text-align: right;"><strong>107,108</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1184,21 +1113,21 @@ Actividades del plan de implementación. Duraciones, inicio, fin y holgura en se
 
 El permiso del GAD es la actividad crítica con mayor incertidumbre, porque incluye el cruce por el puente Santa Lucía (observación OB-15), del que depende toda la troncal hacia el sur. Cada semana de retraso en este permiso retrasa una semana el lanzamiento. Para reducir este riesgo, la solicitud se presentará con los planos preliminares del proyecto de QGIS en paralelo con el levantamiento de campo, y la troncal se tenderá primero en los tramos que no dependen del puente.
 
-**Recursos y costos.** La construcción se contrata con un contratista de planta externa: una cuadrilla para la troncal y dos para la distribución en la fase 1, y tres cuadrillas en la fase 2 para cumplir el plazo con el doble de metrado. El personal propio (Sección ⟦ref:sec:organigrama⟧) se encarga del levantamiento, la supervisión de obra, las pruebas y la operación. El presupuesto de la Sección ⟦ref:sec:presupuesto⟧ se repartió en las semanas de cada actividad del diagrama de Gantt para obtener el cronograma valorado (Tabla ⟦ref:tab:valorado⟧). La fase 1 (99,256 USD sin IVA) se ejecuta casi entera entre las semanas 12 y 21, cuando se construye la planta externa. La fase 2 (93,094 USD) se ejecuta entre las semanas 59 y 68, con ingresos de operación.
+**Recursos y costos.** La construcción se contrata con un contratista de planta externa: una cuadrilla para la troncal y dos para la distribución en la fase 1, y tres cuadrillas en la fase 2 para cumplir el plazo con el doble de metrado. El personal propio (Sección ⟦ref:sec:organigrama⟧) se encarga del levantamiento, la supervisión de obra, las pruebas y la operación. El presupuesto de la Sección ⟦ref:sec:presupuesto⟧ se repartió en las semanas de cada actividad del diagrama de Gantt para obtener el cronograma valorado (Tabla ⟦ref:tab:valorado⟧). La fase 1 (99,302 USD sin IVA) se ejecuta casi entera entre las semanas 12 y 21, cuando se construye la planta externa. La fase 2 (93,137 USD) se ejecuta entre las semanas 59 y 68, con ingresos de operación.
 
 <div id="tab:valorado">
 
 | **Periodo** | **Semanas** | **Monto (USD)** | **Acumulado (USD)** | **Avance** |
 |:------------|:------------|----------------:|--------------------:|-----------:|
 | P2          | 4–8         |           2,491 |               2,491 |       1.3% |
-| P4          | 12–16       |          75,643 |              78,134 |      40.6% |
-| P5          | 16–20       |          20,582 |              98,716 |      51.3% |
-| P6          | 20–24       |             540 |              99,256 |      51.6% |
-| P15         | 56–60       |          13,563 |             112,819 |      58.7% |
-| P16         | 60–64       |          54,253 |             167,071 |      86.9% |
-| P17         | 64–68       |          25,278 |             192,350 |     100.0% |
+| P4          | 12–16       |          75,680 |              78,171 |      40.6% |
+| P5          | 16–20       |          20,591 |              98,762 |      51.3% |
+| P6          | 20–24       |             540 |              99,302 |      51.6% |
+| P15         | 56–60       |          13,570 |             112,873 |      58.7% |
+| P16         | 60–64       |          54,282 |             167,154 |      86.9% |
+| P17         | 64–68       |          25,286 |             192,440 |     100.0% |
 
-Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA). Se omiten los periodos sin obra. El detalle por rubro está en la hoja `Cronograma_valorado` del libro de cálculo.
+Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA). Se omiten los periodos sin obra. El detalle por rubro está en la hoja `Cronograma_``valorado` del libro de cálculo.
 
 </div>
 
@@ -1412,7 +1341,7 @@ Indicadores de gestión de la operación.
 
 # Análisis de Rentabilidad
 
-La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de operación, en USD sin IVA, con el VAN, la TIR y el periodo de recuperación descontado. El cálculo está en el libro `Rentabilidad_FTTH.xlsx`, que acompaña al informe, con una hoja por escenario, fórmulas a la vista y los supuestos editables resaltados.
+La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de operación, en USD sin IVA, con el VAN, la TIR y el periodo de recuperación descontado. El cálculo está en el libro `Rentabilidad_``FTTH.xlsx`, que acompaña al informe, con una hoja por escenario, fórmulas a la vista y los supuestos editables resaltados.
 
 ## Supuestos
 
@@ -1542,27 +1471,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 ## Resultados del Plan Actual
 
-La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-433,705`$ USD, la TIR es negativa ($`-7.6\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
-
-<div id="tab:flujo_base">
-
-| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 123,243 | $`-`$<!-- -->123,243 | $`-`$<!-- -->123,243 |
-| 1 | 250 | 29,835 | 144,321 | $`-`$<!-- -->114,486 | 0 | 128,508 | $`-`$<!-- -->242,995 | $`-`$<!-- -->340,203 |
-| 2 | 600 | 101,439 | 193,974 | $`-`$<!-- -->92,535 | 0 | 55,428 | $`-`$<!-- -->147,963 | $`-`$<!-- -->458,158 |
-| 3 | 1,000 | 190,944 | 228,063 | $`-`$<!-- -->37,119 | 0 | 70,698 | $`-`$<!-- -->107,817 | $`-`$<!-- -->534,900 |
-| 4 | 1,150 | 256,581 | 239,201 | 17,380 | 0 | 60,641 | $`-`$<!-- -->43,261 | $`-`$<!-- -->562,394 |
-| 5 | 1,300 | 292,383 | 248,549 | 43,834 | 0 | 48,150 | $`-`$<!-- -->4,317 | $`-`$<!-- -->564,843 |
-| 6 | 1,300 | 310,284 | 249,623 | 60,661 | 0 | 30,411 | 30,250 | $`-`$<!-- -->549,517 |
-| 7 | 1,300 | 310,284 | 249,623 | 60,661 | 0 | 30,411 | 30,250 | $`-`$<!-- -->535,834 |
-| 8 | 1,300 | 310,284 | 249,623 | 60,661 | 0 | 30,411 | 30,250 | $`-`$<!-- -->523,616 |
-| 9 | 1,300 | 310,284 | 249,623 | 60,661 | 0 | 30,411 | 30,250 | $`-`$<!-- -->512,708 |
-| 10 | 1,300 | 310,284 | 249,623 | 60,661 | 0 | $`-`$<!-- -->184,709 | 245,370 | $`-`$<!-- -->433,705 |
-
-Flujo de caja del plan actual (USD sin IVA). La inversión del año 10 es negativa porque incluye el valor residual de la red. La última columna es el flujo descontado al 12% y acumulado.
-
-</div>
+La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-433,798`$ USD, la TIR es negativa ($`-7.6\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
 
 Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos son de unos 310,000 USD al año, pero la nómina de 12 personas consume el 42% y el tránsito IP el 20%. El margen EBITDA queda en un 20%, cuando un ISP de fibra en operación suele superar el 40%. Por cliente, el plan actual tiene una persona cada 108 clientes. El costo de construir la red, en cambio, no es el problema: equivale a unos 25 USD por vivienda pasada.
 
@@ -1581,37 +1490,6 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 5.  **ONT en comodato:** se recuperan en las bajas, de modo que reponer un cliente perdido cuesta la mitad de un alta nueva.
 
 6.  **Gastos fijos:** se bajan a 1,800 USD al mes, con un local más pequeño y el vehículo compartido con el contratista.
-
-<div id="tab:flujo_ajustado">
-
-| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 | 0 | 0 | 120,003 | $`-`$<!-- -->120,003 | $`-`$<!-- -->120,003 |
-| 1 | 250 | 31,500 | 112,261 | $`-`$<!-- -->80,761 | 0 | 127,046 | $`-`$<!-- -->207,807 | $`-`$<!-- -->305,545 |
-| 2 | 600 | 107,100 | 142,504 | $`-`$<!-- -->35,404 | 0 | 50,457 | $`-`$<!-- -->85,861 | $`-`$<!-- -->373,993 |
-| 3 | 1,000 | 201,600 | 182,824 | 18,776 | 0 | 61,341 | $`-`$<!-- -->42,565 | $`-`$<!-- -->404,290 |
-| 4 | 1,200 | 277,200 | 194,560 | 82,640 | 0 | 54,858 | 27,782 | $`-`$<!-- -->386,634 |
-| 5 | 1,400 | 327,600 | 204,784 | 122,816 | 0 | 41,197 | 81,619 | $`-`$<!-- -->340,322 |
-| 6 | 1,500 | 365,400 | 210,652 | 154,748 | 26,685 | 45,956 | 82,107 | $`-`$<!-- -->298,724 |
-| 7 | 1,600 | 390,600 | 215,764 | 174,836 | 45,222 | 31,125 | 98,489 | $`-`$<!-- -->254,172 |
-| 8 | 1,600 | 403,200 | 216,520 | 186,680 | 48,387 | 18,714 | 119,579 | $`-`$<!-- -->205,876 |
-| 9 | 1,600 | 403,200 | 216,520 | 186,680 | 47,709 | 18,714 | 120,257 | $`-`$<!-- -->162,511 |
-| 10 | 1,600 | 403,200 | 216,520 | 186,680 | 47,030 | $`-`$<!-- -->164,916 | 304,565 | $`-`$<!-- -->64,449 |
-
-Flujo de caja del plan ajustado (USD sin IVA), con las mismas convenciones de la Tabla ⟦ref:tab:flujo_base⟧.
-
-</div>
-
-<div id="tab:escenarios">
-
-| **Escenario** | **VAN al 12% (USD)** | **TIR** | **Recuperación** | **Margen EBITDA año 10** | **ARPU de equilibrio** |
-|:---|---:|---:|:---|---:|---:|
-| Plan actual | $`-`$<!-- -->433,705 | $`-`$<!-- -->7.6% | más de 10 años | 20% | 29.71 |
-| Plan ajustado | $`-`$<!-- -->64,449 | 9.1% | más de 10 años | 46% | 22.52 |
-
-Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.
-
-</div>
 
 <figure id="fig:flujo" data-latex-placement="htbp">
 <img src="Imgs/Flujo_Caja.png" style="width:85.0%" />
@@ -1643,45 +1521,45 @@ La Tabla ⟦ref:tab:sensibilidad⟧ muestra el VAN cuando cada variable cambia u
 </tr>
 <tr>
 <td style="text-align: left;">ARPU</td>
-<td style="text-align: right;"><span class="math inline">−</span>660,631</td>
-<td style="text-align: right;"><span class="math inline">−</span>226,379</td>
-<td style="text-align: right;"><span class="math inline">−</span>250,711</td>
-<td style="text-align: right;">112,041</td>
+<td style="text-align: right;"><span class="math inline">−</span>660,724</td>
+<td style="text-align: right;"><span class="math inline">−</span>226,458</td>
+<td style="text-align: right;"><span class="math inline">−</span>250,792</td>
+<td style="text-align: right;">111,966</td>
 </tr>
 <tr>
 <td style="text-align: left;">Clientes</td>
-<td style="text-align: right;"><span class="math inline">−</span>585,043</td>
-<td style="text-align: right;"><span class="math inline">−</span>290,988</td>
-<td style="text-align: right;"><span class="math inline">−</span>190,454</td>
-<td style="text-align: right;">56,189</td>
+<td style="text-align: right;"><span class="math inline">−</span>585,136</td>
+<td style="text-align: right;"><span class="math inline">−</span>291,069</td>
+<td style="text-align: right;"><span class="math inline">−</span>190,532</td>
+<td style="text-align: right;">56,114</td>
 </tr>
 <tr>
 <td style="text-align: left;">Nómina</td>
-<td style="text-align: right;"><span class="math inline">−</span>298,624</td>
-<td style="text-align: right;"><span class="math inline">−</span>568,787</td>
-<td style="text-align: right;">7,137</td>
-<td style="text-align: right;"><span class="math inline">−</span>137,930</td>
+<td style="text-align: right;"><span class="math inline">−</span>298,717</td>
+<td style="text-align: right;"><span class="math inline">−</span>568,880</td>
+<td style="text-align: right;">7,062</td>
+<td style="text-align: right;"><span class="math inline">−</span>138,007</td>
 </tr>
 <tr>
 <td style="text-align: left;">Precio del tránsito IP</td>
-<td style="text-align: right;"><span class="math inline">−</span>377,222</td>
-<td style="text-align: right;"><span class="math inline">−</span>490,189</td>
-<td style="text-align: right;"><span class="math inline">−</span>34,157</td>
-<td style="text-align: right;"><span class="math inline">−</span>94,740</td>
+<td style="text-align: right;"><span class="math inline">−</span>377,315</td>
+<td style="text-align: right;"><span class="math inline">−</span>490,282</td>
+<td style="text-align: right;"><span class="math inline">−</span>34,233</td>
+<td style="text-align: right;"><span class="math inline">−</span>94,816</td>
 </tr>
 <tr>
 <td style="text-align: left;">Inversión en red</td>
-<td style="text-align: right;"><span class="math inline">−</span>393,482</td>
-<td style="text-align: right;"><span class="math inline">−</span>473,928</td>
-<td style="text-align: right;"><span class="math inline">−</span>31,546</td>
-<td style="text-align: right;"><span class="math inline">−</span>97,351</td>
+<td style="text-align: right;"><span class="math inline">−</span>393,557</td>
+<td style="text-align: right;"><span class="math inline">−</span>474,040</td>
+<td style="text-align: right;"><span class="math inline">−</span>31,607</td>
+<td style="text-align: right;"><span class="math inline">−</span>97,443</td>
 </tr>
 </tbody>
 </table>
 
 </div>
 
-- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 112,041 USD, y un 20% más de clientes, 56,189 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
+- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 111,966 USD, y un 20% más de clientes, 56,114 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
 
 - La nómina es la tercera variable. En el plan ajustado, bajarla un 20% basta para que el VAN sea positivo.
 
@@ -1715,11 +1593,11 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 
 - Encender 16 de los 32 sectores en el año 1 y los restantes en el año 2 reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13% en el primer año.
 
-- Con los supuestos actuales el plan no es rentable (VAN de $`-433,705`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.1%, y llega al equilibrio con un ingreso medio de 22.52 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
+- Con los supuestos actuales el plan no es rentable (VAN de $`-433,798`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.1%, y llega al equilibrio con un ingreso medio de 22.52 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
 
 - La planta externa es aérea, usa postes existentes y solo requiere 7 postes nuevos, por lo que sus impactos ambientales son bajos y temporales. Los más importantes, el riesgo en el tránsito durante el tendido y los residuos electrónicos, tienen medidas concretas en el Plan de Manejo Ambiental.
 
-- El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios sobre las cantidades del trazado, es de 192,350 USD sin IVA, repartidos en partes casi iguales entre las dos fases. Los vanos urbanos cortos hacen que los herrajes y accesorios pesen más que el propio cable, y la mayoría de los precios de materiales debe confirmarse con cotizaciones.
+- El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios sobre las cantidades del trazado, es de 192,440 USD sin IVA, repartidos en partes casi iguales entre las dos fases. Los vanos urbanos cortos hacen que los herrajes y accesorios pesen más que el propio cable, y la mayoría de los precios de materiales debe confirmarse con cotizaciones.
 
 - La ubicación optimizada de las cajas NAP sobre la red vial mostró que 128 cajas de 8 puertos (Opción A) dejan al 10% de las viviendas a más de 150 m de su caja. Por ello se adoptó la Opción B: 240 cajas con splitter 1:4, una acometida mediana de 71 m y solo el 0.9% de las viviendas por encima del límite, sin cambiar el número de puertos PON ni el presupuesto óptico.
 
@@ -1771,7 +1649,7 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 
 # Análisis de Precios Unitarios por Rubro
 
-Este anexo presenta los 18 APU del presupuesto, generados a partir del libro `APU_Presupuesto_FTTH.xlsx`. Los precios están en USD sin IVA.
+Este anexo presenta los 18 APU del presupuesto, generados a partir del libro `APU_``Presupuesto_``FTTH.xlsx`. Los precios están en USD sin IVA.
 
 <div id="tab:apu_r01">
 

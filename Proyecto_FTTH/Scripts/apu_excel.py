@@ -222,7 +222,7 @@ Q = [('R01', 18606, 20492, 'Red_Fibra: long_m con hilos = 12 (distribución 14,3
      ('R07', 118, 122, 'Cajas_NAP_OpcionB por fase'),
      ('R08', 428, 502, 'Troncal: 2 hilos por sector en cada cable (166 / 236) + 9 por mufa de sector (1 entrada + 8 salidas) + 1 por caja NAP'),
      ('R09', 160, 160, '2 hilos de troncal + 8 hilos de distribución por sector'),
-     ('R10', 651, 689, 'Postes_Red: 1,340 puntos (cable por poste), repartidos según la longitud de cada fase'),
+     ('R10', 678, 714, 'Red_Fibra + Postes_Red: 1,392 puntos (un punto por cable en cada poste que toca), contados por fase'),
      ('R11', 4, 3, 'Observaciones_Red: vano_largo (OB-02 a OB-05 en fase 1; OB-01, OB-06 y OB-07 en fase 2)'),
      ('R12', 76, 88, 'Observaciones_Red: puente (OB-15 Santa Lucía en fase 1; OB-16 Max Uhle en fase 2)'),
      ('R13', 1, 1, '16 puertos por fase (16 sectores por fase)'),

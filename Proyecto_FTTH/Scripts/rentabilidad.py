@@ -28,7 +28,7 @@ ESC = {
     'Ajustado': dict(desc='Plan ajustado propuesto', arpu=21.00, cli=[250, 600, 1000, 1200, 1400, 1500] + [1600] * 4,
                      dot=DOT_ADJ, wan_p=0.30, wan_min=[0, 0, 0], wan_mbps=10, otros=1800, recon=0.5, ampl4=16000, ampl6=16000),
 }
-COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99256, fase2=93094, preop=3000, mant=0.02, var=0.06,
+COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99302, fase2=93137, preop=3000, mant=0.02, var=0.06,
            poste=8.83, postes1=559, postes2=1126, carga=1.35, part=0.15, ir=0.25, vida=10)
 
 

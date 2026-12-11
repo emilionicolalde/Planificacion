@@ -64,7 +64,15 @@ cuad = {'NO': QgsRectangle(E.xMinimum(), cy - 60, cx + 60, E.yMaximum()),
         'NE': QgsRectangle(cx - 60, cy - 60, E.xMaximum(), E.yMaximum()),
         'SO': QgsRectangle(E.xMinimum(), E.yMinimum(), cx + 60, cy + 60),
         'SE': QgsRectangle(cx - 60, E.yMinimum(), E.xMaximum(), cy + 60)}
-for k, r in cuad.items():
-    n = 'Red_Final_%s.png' % k
-    res[n] = lamina(n, r, [ob, pop, mf, rf, pr, zona, hib], ley)
+# Copia temporal de las NAP con un solo símbolo, para que la leyenda no liste los 32 sectores
+napf = nap.clone(); napf.setName('Cajas NAP (splitter 1:4)')
+sym = QgsMarkerSymbol.createSimple({'name': 'square', 'color': '#ffffff', 'outline_color': '#1a1a1a', 'outline_width': '0.35', 'size': '2.0'})
+napf.setRenderer(QgsSingleSymbolRenderer(sym))
+P.addMapLayer(napf, False)
+try:
+    for k, r in cuad.items():
+        n = 'Red_Final_%s.png' % k
+        res[n] = lamina(n, r, [ob, pop, mf, napf, rf, pr, zona, hib], [rf, mf, napf, ob, pr, pop])
+finally:
+    P.removeMapLayer(napf.id())
 print(res)
