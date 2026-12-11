@@ -1,0 +1,21 @@
+# Convierte main.tex en informe.md conservando referencias (⟦ref:x⟧, ⟦cite:x⟧) y la bibliografía.
+# Uso: uv run --no-project --with pypandoc-binary python -I tex_a_md.py main.tex informe.md
+import re, sys, pypandoc
+src, dst = sys.argv[1], sys.argv[2]
+t = open(src, encoding='utf-8').read()
+t = re.sub(r'\\(?:eq)?ref\{([^}]+)\}', r'⟦ref:\1⟧', t)
+t = re.sub(r'\\cite\{([^}]+)\}', r'⟦cite:\1⟧', t)
+t = re.sub(r'\\begin\{thebibliography\}\{[^}]*\}', r'\\begin{itemize}', t)
+t = t.replace(r'\end{thebibliography}', r'\end{itemize}')
+t = re.sub(r'\\bibitem\{([^}]+)\}', r'\\item ⟦bib:\1⟧', t)
+i0 = t.find('\n\\section{') + 1
+body = t[i0:]
+md = pypandoc.convert_text(r'\documentclass{article}\begin{document}' + body, 'gfm+tex_math_dollars',
+                           format='latex+raw_tex', extra_args=['--wrap=none'])
+labels = re.findall(r'\\label\{([^}]+)\}', t)
+head = ('<!-- GENERADO desde main.tex con Scripts/tex_a_md.py: no editar a mano (main.tex es la fuente).\n'
+        '     Marcas: ⟦ref:label⟧ = \\ref, ⟦cite:clave⟧ = \\cite, ⟦bib:clave⟧ = \\bibitem.\n'
+        '     Portada, preámbulo y estilos viven solo en main.tex. Unidades: en el .tex van con \\SI{}{}.\n'
+        f'     Etiquetas existentes: {", ".join(labels)} -->\n\n')
+open(dst, 'w', encoding='utf-8').write(head + md)
+print(len(md), 'caracteres;', len(labels), 'etiquetas')

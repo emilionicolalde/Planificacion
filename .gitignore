@@ -1,0 +1,14 @@
+# Material del curso: no se publica
+Material Clase/
+
+# Temporales
+__pycache__/
+*.pyc
+*~
+*.qgz~
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+.DS_Store

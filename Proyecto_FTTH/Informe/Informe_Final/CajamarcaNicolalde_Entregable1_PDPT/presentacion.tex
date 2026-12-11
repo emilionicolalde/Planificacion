@@ -1,0 +1,272 @@
+% Presentación para la sustentación final (pdfLaTeX). En Overleaf: Menú > Main document > presentacion.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{azul}{RGB}{0,51,153}
+\setbeamercolor{structure}{fg=azul}
+
+\title[ISP FTTH Cuenca]{Diseño, Presupuesto y Plan de Negocios de un ISP FTTH XGS-PON}
+\subtitle{1,000 clientes en Cuenca}
+\author[Cajamarca, Nicolalde, Portilla]{Erick Cajamarca \and Emilio Nicolalde \and Diego Portilla}
+\institute[U. de Cuenca]{Universidad de Cuenca -- Planificación de Proyectos de Telecomunicaciones}
+\date{Enero de 2027}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+  \tableofcontents
+\end{frame}
+
+\section{Gestión del proyecto}
+\begin{frame}{Gestión del proyecto (PMI)}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Acta de constitución}
+    \begin{itemize}
+      \item Alcance: red lógica y física y modelo de negocio para 1,000 clientes.
+      \item Tiempo: expediente técnico y financiero en 16 semanas, en 4 entregas.
+      \item Costo: VAN $>0$ con 1,000 clientes al año 3.
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{EDT}
+    \begin{enumerate}
+      \item Gestión del proyecto
+      \item Estudios previos y legales
+      \item Ingeniería y diseño
+      \item Presupuesto y especificaciones
+      \item Negocio y operación
+    \end{enumerate}
+    10 planes subsidiarios trazables a la EDT.
+  \end{columns}
+\end{frame}
+
+\section{Zona y mercado}
+\begin{frame}{Zona de cobertura}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \includegraphics[width=\linewidth]{Imgs/Zona_Ampliada.jpg}
+    \column{0.42\textwidth}
+    \begin{itemize}
+      \item \SI{267}{ha}, 3,221 edificaciones, unas 7,592 viviendas.
+      \item Postería de CENTROSUR existente.
+      \item Análisis geoespacial en QGIS.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mercado y demanda}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Competencia (USD/mes sin IVA)}\\[2pt]
+    {\small
+    \begin{tabular}{llr}
+      \toprule
+      ETAPA & 350 Mbps & 15.99 \\
+      Xtrim & 500 Mbps & 15.00 \\
+      Netlife & 850 Mbps & 14.75 / 29.50 \\
+      \bottomrule
+    \end{tabular}}
+    \vspace{6pt}
+
+    \textbf{Planes propuestos}\\[2pt]
+    {\small
+    \begin{tabular}{lr}
+      \toprule
+      Hogar 400 Mbps & 15.99 \\
+      Hogar 800 Mbps & 21.99 \\
+      PyME 1 Gbps & 39.99 \\
+      \bottomrule
+    \end{tabular}}
+    \column{0.5\textwidth}
+    \textbf{Proyección}
+    \begin{itemize}
+      \item Año 1: 250 clientes (3.3\%).
+      \item Año 2: 600 clientes (7.9\%).
+      \item Año 3: 1,000 clientes (13.2\%).
+      \item Ingreso medio: 19.89 USD sin IVA.
+    \end{itemize}
+    \textbf{Validación:} encuesta estratificada por sector, $n = 366$ (95\%, $e = 5\%$).
+  \end{columns}
+\end{frame}
+
+\section{Diseño técnico}
+\begin{frame}{Arquitectura XGS-PON}
+  \begin{itemize}
+    \item XGS-PON simétrico de \SI{10}{Gbps}, elegido frente a GPON, HFC e inalámbrico fijo.
+    \item División 1:32 en dos niveles: 1:8 en 32 mufas de sector y 1:4 en 240 cajas NAP.
+    \item Troncal en árbol con cables ADSS de 96, 48, 24 y 12 hilos.
+    \item Peor enlace: \SI{24.5}{dB} frente a \SI{29}{dB} de la clase N1, con \SI{4.5}{dB} de holgura.
+    \item Red lógica: doble pila IPv4/IPv6, CGNAT y tránsito IP de 5 a \SI{10}{Gbps}, con \SI{10}{Mbps} por cliente en la hora pico.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Red de fibra trazada en QGIS}
+  \centering
+  \includegraphics[height=0.78\textheight]{Imgs/Red_Final_General.png}\\
+  {\small \SI{39.8}{km} de cable, 32 sectores, 240 cajas NAP y 16 observaciones de obra.}
+\end{frame}
+
+\begin{frame}{Despliegue por fases}
+  {\small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Sectores en el año 1} & \textbf{8} & \textbf{16 (adoptada)} & \textbf{32} \\
+    \midrule
+    Viviendas cubiertas & 1,918 & 3,817 & 7,592 \\
+    Cajas NAP & 59 & 118 & 240 \\
+    Penetración para 250 clientes & 13\% & 6.6\% & 3.3\% \\
+    Inversión inicial (USD sin IVA) & 47,766 & 92,778 & 185,872 \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{8pt}
+  \begin{itemize}
+    \item 16 sectores antes del lanzamiento y los 16 restantes en el año 1.
+    \item Con 8 sectores, la penetración del año 1 debería ser igual a la meta del año 3.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Responsabilidad ambiental}
+  \begin{itemize}
+    \item Registro Ambiental en el SUIA.
+    \item Matriz de Leopold simplificada: impactos bajos, puntuales y temporales. La red es aérea y solo necesita 7 postes nuevos.
+    \item Impactos principales:
+      \begin{itemize}
+        \item el riesgo en el tránsito durante el tendido;
+        \item el impacto visual en los puentes;
+        \item los residuos electrónicos.
+      \end{itemize}
+    \item Medidas del plan de manejo:
+      \begin{itemize}
+        \item señalización y trabajo diurno;
+        \item poda solo con autorización municipal;
+        \item ONT en comodato;
+        \item gestor autorizado para los residuos electrónicos.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Presupuesto y cronograma}
+\begin{frame}{Volúmenes, APU y presupuesto}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    {\small
+    \begin{tabular}{lrr}
+      \toprule
+      \textbf{USD sin IVA} & \textbf{Fase 1} & \textbf{Fase 2} \\
+      \midrule
+      Planta externa & 84,035 & 84,352 \\
+      Cabecera (Nodo PoP) & 15,221 & 8,743 \\
+      \midrule
+      \textbf{Construcción} & \textbf{99,256} & \textbf{93,094} \\
+      \bottomrule
+    \end{tabular}}
+    \vspace{6pt}
+
+    Total: 192,350 USD sin IVA (221,202 USD con IVA).
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item 18 APU en el formato del curso, con 25\% de indirectos y 10\% de utilidad.
+      \item Tendido de 12 hilos: \SI{2.83}{USD/m}. Los vanos de \SI{33}{m} exigen más herrajes y más horas.
+      \item Fórmula polinómica: mano de obra 0.177, cable 0.199, herrajes 0.352, equipos 0.272.
+      \item Alta de cliente: 129.96 USD.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Cronograma de implementación}
+  \centering
+  \includegraphics[width=0.92\textwidth]{Imgs/Gantt_Implementacion.png}\\
+  {\small Lanzamiento en la semana 22 y 32 sectores en la semana 68. Ruta crítica: constitución, levantamiento, permisos del GAD, adquisiciones y obra de la fase 1.}
+\end{frame}
+
+\section{Operación}
+\begin{frame}{Organigrama y operación}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \includegraphics[width=\linewidth]{Imgs/Organigrama_ISP.png}
+    \column{0.45\textwidth}
+    \begin{itemize}
+      \item 7 personas en el año 1 y 12 en el año 3; contabilidad, asesoría legal y obra contratadas.
+      \item Procesos: alta de clientes, soporte en tres niveles y gestión de fallas.
+      \item SLA con tiempos de atención por prioridad e indicadores de gestión mensuales.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\section{Rentabilidad}
+\begin{frame}{Rentabilidad a 10 años (tasa de descuento del 12\%)}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \includegraphics[width=\linewidth]{Imgs/Flujo_Caja.png}
+    \column{0.45\textwidth}
+    {\small
+    \begin{tabular}{lrr}
+      \toprule
+       & \textbf{Actual} & \textbf{Ajustado} \\
+      \midrule
+      VAN (USD) & $-$433,705 & $-$64,449 \\
+      TIR & $-$7.6\% & 9.1\% \\
+      Margen EBITDA & 20\% & 46\% \\
+      ARPU de equilibrio & 29.71 & 22.52 \\
+      \bottomrule
+    \end{tabular}}
+    \vspace{6pt}
+
+    {\small El plan actual no es rentable porque la nómina y el tránsito IP consumen más del 60\% de los ingresos.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Plan ajustado y sensibilidad}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Cambios del plan ajustado}
+    \begin{itemize}
+      \item 6 a 8 personas, con contrataciones atadas a umbrales de clientes.
+      \item Tránsito de \SI{10}{Mbps} por cliente a 0.30 USD/Mbps.
+      \item Ingreso medio de 21 USD, con una mezcla 55/33/12.
+      \item 1,600 clientes en el año 7, con densificación.
+      \item ONT en comodato.
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Variables decisivas (plan ajustado, $\pm$20\%)}
+    \begin{itemize}
+      \item Ingreso medio: el VAN va de $-$250,711 a +112,041 USD.
+      \item Clientes: de $-$190,454 a +56,189 USD.
+      \item Nómina $-$20\%: VAN de +7,137 USD.
+      \item La inversión en red pesa menos: unos $\pm$33,000 USD.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\section{Conclusiones}
+\begin{frame}{Conclusiones y recomendación}
+  \begin{itemize}
+    \item La red XGS-PON de 32 sectores cubre la zona y los 1,000 clientes con holgura técnica.
+    \item La construcción cuesta 192,350 USD sin IVA, en dos fases casi iguales.
+    \item La inversión se justifica solo con tres condiciones:
+      \begin{enumerate}
+        \item la dotación del plan ajustado;
+        \item un ingreso medio de al menos 22.5 USD, confirmado con la encuesta, o financiamiento a menos del 9\%;
+        \item tránsito IP a 0.30 USD/Mbps o menos.
+      \end{enumerate}
+    \item Siguiente paso: aplicar la encuesta, cotizar y repetir la evaluación.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\Large Gracias}\\[10pt]
+  Preguntas
+\end{frame}
+
+\end{document}
