@@ -12,3 +12,8 @@ __pycache__/
 *.toc
 *.synctex.gz
 .DS_Store
+
+# Salidas regenerables (compilar con tectonic)
+*.zip
+Proyecto_FTTH/Informe/Informe_Final/Informe_Final.pdf
+Proyecto_FTTH/Informe/Informe_Final/Presentacion.pdf

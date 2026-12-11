@@ -34,6 +34,7 @@
 \titleformat{\subsection}{\large\bfseries\color{blue!60!black}}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
 
+\setlength{\emergencystretch}{2em} % evita líneas que se salen del margen por nombres largos
 \begin{document}
 
 % Portada
@@ -274,7 +275,7 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Penetración} & \textbf{Puertos PON (1:32)} & \textbf{Sectores encendidos} & \textbf{Splitters 1:4 en NAP} \\
 \midrule
@@ -283,7 +284,7 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 3 & 1,000 & 13.2\% & 32 & 32 & 250 \\
 4--5 & 1,150--1,300 & 15--17\% & 36--41 & 32$^{*}$ & 288--325 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección \ref{sec:nap}). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección \ref{sec:fases}. $^{*}$Sobre 1,024 clientes se requiere densificar los sectores con mayor demanda.}
 \label{tab:demanda}
 \end{table}
@@ -340,7 +341,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 
 \textbf{Plaza (canales de venta).}
 \begin{itemize}
-    \item \textbf{Venta directa por sector encendido:} la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa \texttt{Asignacion\_OpcionB} del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
+    \item \textbf{Venta directa por sector encendido:} la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa \texttt{Asignacion\_\allowbreak OpcionB} del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
     \item \textbf{Canales digitales:} anuncios en Facebook e Instagram segmentados al radio de \SI{1}{km} del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
     \item \textbf{Alianzas locales:} tiendas y negocios del barrio como puntos de referencia y de pago, y acuerdos con administradores de conjuntos residenciales y edificios.
 \end{itemize}
@@ -359,7 +360,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}
 \toprule
 \textbf{Año} & \textbf{Clientes al cierre} & \textbf{Altas netas} & \textbf{Bajas estimadas} & \textbf{Altas brutas} & \textbf{Altas por mes} \\
 \midrule
@@ -367,7 +368,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 2 & 600 & 350 & 77 & 427 & 36 \\
 3 & 1,000 & 400 & 144 & 544 & 45 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Metas de captación. Bajas estimadas con una tasa del 1.5\% mensual sobre la base media de cada año.}
 \label{tab:captacion}
 \end{table}
@@ -390,7 +391,7 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrrrrc}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrc}
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Demanda nominal} & \textbf{Enlace WAN} & \textbf{Por cliente en hora pico} & \textbf{Contención nominal} \\
 \midrule
@@ -398,7 +399,7 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 2 & 600 & \SI{336}{Gbps} & \SI{7.5}{Gbps} & \SI{12.5}{Mbps} & 1:45 \\
 3 & 1,000 & \SI{560}{Gbps} & \SI{10}{Gbps} & \SI{10}{Mbps} & 1:56 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Dimensionamiento del enlace de tránsito IP mayorista según la curva de demanda.}
 \label{tab:wan}
 \end{table}
@@ -429,7 +430,7 @@ Se evaluaron dos alternativas con la misma OLT y la misma relación 1:32 (Tabla 
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrr}
 \toprule
 \textbf{Indicador} & \textbf{Opción A (descartada)} & \textbf{Opción B (adoptada)} \\
 \midrule
@@ -443,7 +444,7 @@ Acometida máxima & \SI{419}{m} & \SI{228}{m} \\
 Viviendas a más de \SI{150}{m} & 764 (10.1\%) & 65 (0.9\%) \\
 Cajas con alguna vivienda a más de \SI{150}{m} & 89 & 30 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Comparación de las alternativas de ubicación de cajas NAP sobre 7,592 viviendas.}
 \label{tab:opciones_nap}
 \end{table}
@@ -564,7 +565,7 @@ De acuerdo con el Código Orgánico del Ambiente y las normas emitidas, el proye
 \begin{table}[htbp]
 \centering
 {\footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}ccccccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}ccccccc}
 \toprule
 \textbf{Actividad} & \textbf{Aire y ruido} & \textbf{Suelo} & \textbf{Paisaje} & \textbf{Arbolado} & \textbf{Tránsito y seguridad} & \textbf{Residuos} & \textbf{Socioeconómico} \\
 \midrule
@@ -576,7 +577,7 @@ Cruces por puentes & $-$1/1 & & $-$2/3 & & $-$2/3 & $-$1/1 & \\
 Acometidas a clientes & & & $-$1/2 & $-$1/1 & $-$1/2 & $-$1/2 & +2/3 \\
 Operación del nodo y de la red & $-$1/1 & & & & & $-$2/3 & +3/4 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 }
 \caption{Matriz de identificación y valoración de impactos (signo, magnitud/importancia, escala de 1 a 5). Las celdas vacías no tienen interacción significativa.}
 \label{tab:matriz_ambiental}
@@ -811,7 +812,7 @@ Puntos de etiquetado (uno por cable y poste) & 1,340 \\
 
 \subsubsection{Observaciones de obra}
 \label{sec:observaciones}
-El trazado deja 16 puntos que no pueden resolverse desde el escritorio y que deben revisarse en campo antes de construir. Están en la capa \texttt{Observaciones\_Red} del proyecto de QGIS, con los códigos OB-01 a OB-16 que aparecen en las figuras, y se detallan en la Tabla \ref{tab:observaciones}. Se agrupan en cuatro tipos:
+El trazado deja 16 puntos que no pueden resolverse desde el escritorio y que deben revisarse en campo antes de construir. Están en la capa \texttt{Observaciones\_\allowbreak Red} del proyecto de QGIS, con los códigos OB-01 a OB-16 que aparecen en las figuras, y se detallan en la Tabla \ref{tab:observaciones}. Se agrupan en cuatro tipos:
 
 \begin{itemize}
     \item \textbf{Vanos largos (OB-01 a OB-07).} Son vanos de 53 a \SI{78}{m} entre postes existentes, por encima del máximo urbano de \SI{50}{m} de la norma de ARCOTEL. El algoritmo solo los usó donde no había otro camino razonable: tres están en la troncal sobre la Av. 24 de Mayo y en el sector de la Av. González Suárez, y el resto en la distribución. La solución prevista es instalar un poste intermedio propio o pedir a CENTROSUR que autorice el vano. Si ninguna de las dos es posible, se debe buscar un desvío por la manzana vecina.
@@ -853,19 +854,19 @@ OB-16 & Cruce por puente & Puente de la Av. Max Uhle & DS-PON23 & 87.8 \\
 \label{tab:observaciones}
 \end{table}
 
-Las capas del proyecto son \texttt{Red\_Fibra}, \texttt{Mufas}, \texttt{Observaciones\_Red} y \texttt{Postes\_Red}. Esta última registra los postes ocupados, con el número de cables propios y los elementos instalados, y sirve de base para la solicitud de arrendamiento a CENTROSUR.
+Las capas del proyecto son \texttt{Red\_\allowbreak Fibra}, \texttt{Mufas}, \texttt{Observaciones\_\allowbreak Red} y \texttt{Postes\_\allowbreak Red}. Esta última registra los postes ocupados, con el número de cables propios y los elementos instalados, y sirve de base para la solicitud de arrendamiento a CENTROSUR.
 
 \section{Volúmenes de Obra y Presupuesto Referencial}
 \label{sec:presupuesto}
-El presupuesto de construcción se elaboró con análisis de precios unitarios (APU) en el formato del curso: costo directo de materiales, mano de obra, equipos y transporte, más indirectos y utilidad. Las cantidades salen de las capas del proyecto de QGIS. Todo el cálculo está en el libro \texttt{APU\_Presupuesto\_FTTH.xlsx}, que acompaña al informe como anexo digital, con una hoja por rubro y fórmulas que se pueden revisar. Al cambiar un precio en el banco de insumos, se recalculan los APU, el presupuesto, el cronograma valorado y la fórmula polinómica.
+El presupuesto de construcción se elaboró con análisis de precios unitarios (APU) en el formato del curso: costo directo de materiales, mano de obra, equipos y transporte, más indirectos y utilidad. Las cantidades salen de las capas del proyecto de QGIS. Todo el cálculo está en el libro \texttt{APU\_\allowbreak Presupuesto\_\allowbreak FTTH.xlsx}, que acompaña al informe como anexo digital, con una hoja por rubro y fórmulas que se pueden revisar. Al cambiar un precio en el banco de insumos, se recalculan los APU, el presupuesto, el cronograma valorado y la fórmula polinómica.
 
 \subsection{Volúmenes de Obra}
 La Tabla \ref{tab:volumenes} presenta las cantidades de cada rubro por fase. Su memoria de cálculo, con la capa y el campo de origen de cada cantidad, está en la hoja \texttt{Cantidades} del libro. Los criterios principales son:
 \begin{itemize}
-    \item \textbf{Cable:} longitud de ruta de la capa \texttt{Red\_Fibra}, sumada por número de hilos y fase. El 10\% adicional por flecha, bajantes y reservas se aplica dentro del APU, no en la cantidad.
+    \item \textbf{Cable:} longitud de ruta de la capa \texttt{Red\_\allowbreak Fibra}, sumada por número de hilos y fase. El 10\% adicional por flecha, bajantes y reservas se aplica dentro del APU, no en la cantidad.
     \item \textbf{Fusiones:} 2 hilos por sector en cada cable troncal que los transporta, 9 por mufa de sector (la entrada y las 8 salidas del splitter 1:8) y 1 por caja NAP.
     \item \textbf{Certificación:} 10 hilos por sector, 2 de troncal y 8 de distribución.
-    \item \textbf{Postes, puentes y etiquetas:} postes intermedios y cruces por puente de la capa \texttt{Observaciones\_Red}, y un punto de etiquetado por cable en cada poste de la capa \texttt{Postes\_Red}.
+    \item \textbf{Postes, puentes y etiquetas:} postes intermedios y cruces por puente de la capa \texttt{Observaciones\_\allowbreak Red}, y un punto de etiquetado por cable en cada poste de la capa \texttt{Postes\_\allowbreak Red}.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -1092,7 +1093,7 @@ P16 & 60--64 & 54,253 & 167,071 & 86.9\% \\
 P17 & 64--68 & 25,278 & 192,350 & 100.0\% \\
 \bottomrule
 \end{tabular}
-\caption{Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA). Se omiten los periodos sin obra. El detalle por rubro está en la hoja \texttt{Cronograma\_valorado} del libro de cálculo.}
+\caption{Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA). Se omiten los periodos sin obra. El detalle por rubro está en la hoja \texttt{Cronograma\_\allowbreak valorado} del libro de cálculo.}
 \label{tab:valorado}
 \end{table}
 
@@ -1242,7 +1243,7 @@ Cartera vencida a más de 30 días & $\leq$ 5\% & Mensual & Asistente Administra
 
 \section{Análisis de Rentabilidad}
 \label{sec:rentabilidad}
-La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de operación, en USD sin IVA, con el VAN, la TIR y el periodo de recuperación descontado. El cálculo está en el libro \texttt{Rentabilidad\_FTTH.xlsx}, que acompaña al informe, con una hoja por escenario, fórmulas a la vista y los supuestos editables resaltados.
+La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de operación, en USD sin IVA, con el VAN, la TIR y el periodo de recuperación descontado. El cálculo está en el libro \texttt{Rentabilidad\_\allowbreak FTTH.xlsx}, que acompaña al informe, con una hoja por escenario, fórmulas a la vista y los supuestos editables resaltados.
 
 \subsection{Supuestos}
 \begin{itemize}
@@ -1290,7 +1291,7 @@ La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en est
 \begin{table}[htbp]
 \centering
 {\footnotesize
-\begin{tabular}{rrrrrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{rrrrrrrrr}
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
@@ -1306,7 +1307,7 @@ La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en est
 9 & 1,300 & 310,284 & 249,623 & 60,661 & 0 & 30,411 & 30,250 & $-$512,708 \\
 10 & 1,300 & 310,284 & 249,623 & 60,661 & 0 & $-$184,709 & 245,370 & $-$433,705 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 }
 \caption{Flujo de caja del plan actual (USD sin IVA). La inversión del año 10 es negativa porque incluye el valor residual de la red. La última columna es el flujo descontado al 12\% y acumulado.}
 \label{tab:flujo_base}
@@ -1328,7 +1329,7 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 \begin{table}[htbp]
 \centering
 {\footnotesize
-\begin{tabular}{rrrrrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{rrrrrrrrr}
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
@@ -1344,7 +1345,7 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 9 & 1,600 & 403,200 & 216,520 & 186,680 & 47,709 & 18,714 & 120,257 & $-$162,511 \\
 10 & 1,600 & 403,200 & 216,520 & 186,680 & 47,030 & $-$164,916 & 304,565 & $-$64,449 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 }
 \caption{Flujo de caja del plan ajustado (USD sin IVA), con las mismas convenciones de la Tabla \ref{tab:flujo_base}.}
 \label{tab:flujo_ajustado}
@@ -1352,14 +1353,14 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrrlrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrlrr}
 \toprule
 \textbf{Escenario} & \textbf{VAN al 12\% (USD)} & \textbf{TIR} & \textbf{Recuperación} & \textbf{Margen EBITDA año 10} & \textbf{ARPU de equilibrio} \\
 \midrule
 Plan actual & $-$433,705 & $-$7.6\% & más de 10 años & 20\% & 29.71 \\
 Plan ajustado & $-$64,449 & 9.1\% & más de 10 años & 46\% & 22.52 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.}
 \label{tab:escenarios}
 \end{table}
@@ -1454,7 +1455,7 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 \appendix
 \section{Análisis de Precios Unitarios por Rubro}
 \label{sec:anexo_apu}
-Este anexo presenta los 18 APU del presupuesto, generados a partir del libro \texttt{APU\_Presupuesto\_FTTH.xlsx}. Los precios están en USD sin IVA.
+Este anexo presenta los 18 APU del presupuesto, generados a partir del libro \texttt{APU\_\allowbreak Presupuesto\_\allowbreak FTTH.xlsx}. Los precios están en USD sin IVA.
 
 \begin{table}[htbp]
 \centering
