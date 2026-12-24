@@ -33,9 +33,9 @@
     \column{0.5\textwidth}
     \textbf{Acta de constitución}
     \begin{itemize}
-      \item Alcance: red lógica y física y modelo de negocio para 1,000 clientes.
+      \item Alcance: red lógica y física y modelo de negocio para unos 1,000 clientes (960 reales).
       \item Tiempo: expediente técnico y financiero en 16 semanas, en 4 entregas.
-      \item Costo: VAN $>0$ con 1,000 clientes al año 3.
+      \item Costo: VAN $>0$ con unos 1,000 clientes al año 3. No se cumple todavía (ver Rentabilidad).
     \end{itemize}
     \column{0.5\textwidth}
     \textbf{EDT}
@@ -92,7 +92,7 @@
     \begin{itemize}
       \item Año 1: 250 clientes (3.3\%).
       \item Año 2: 600 clientes (7.9\%).
-      \item Año 3: 1,000 clientes (13.2\%).
+      \item Año 3: 960 clientes (12.6\%), la capacidad de la red.
       \item Ingreso medio: 19.89 USD sin IVA.
     \end{itemize}
     \textbf{Validación:} encuesta estratificada por sector, $n = 366$ (95\%, $e = 5\%$).
@@ -117,7 +117,7 @@
 \end{frame}
 
 \begin{frame}{Despliegue por fases}
-  {\small
+  \par{\small
   \begin{tabular}{lrrr}
     \toprule
     \textbf{Sectores en el año 1} & \textbf{8} & \textbf{16 (adoptada)} & \textbf{32} \\
@@ -216,15 +216,15 @@
       \toprule
        & \textbf{Actual} & \textbf{Ajustado} \\
       \midrule
-      VAN (USD) & $-$433,798 & $-$64,525 \\
-      TIR & $-$7.6\% & 9.1\% \\
-      Margen EBITDA & 20\% & 46\% \\
-      ARPU de equilibrio & 29.71 & 22.52 \\
+      VAN (USD) & $-$438,755 & $-$43,909 \\
+      TIR & $-$7.8\% & 10.1\% \\
+      Margen EBITDA & 20\% & 49\% \\
+      ARPU de equilibrio & 29.85 & 22.05 \\
       \bottomrule
     \end{tabular}}
     \vspace{6pt}
 
-    {\small El plan actual no es rentable porque la nómina y el tránsito IP consumen más del 60\% de los ingresos.}
+    {\small El plan actual no es rentable porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. El ajustado llega a VAN $>0$ solo si el ingreso medio sube de 21 a 22.05 USD.}
   \end{columns}
 \end{frame}
 
@@ -236,15 +236,15 @@
       \item 6 a 8 personas, con contrataciones atadas a umbrales de clientes.
       \item Tránsito de \SI{10}{Mbps} por cliente a 0.30 USD/Mbps.
       \item Ingreso medio de 21 USD, con una mezcla 55/33/12.
-      \item 1,600 clientes en el año 7, con densificación.
+      \item 1,600 clientes en el año 7, con 160 splitters más en las cajas (30,000 USD, sin cable nuevo).
       \item ONT en comodato.
     \end{itemize}
     \column{0.5\textwidth}
     \textbf{Variables decisivas (plan ajustado, $\pm$20\%)}
     \begin{itemize}
-      \item Ingreso medio: el VAN va de $-$250,711 a +111,966 USD.
-      \item Clientes: de $-$190,454 a +56,114 USD.
-      \item Nómina $-$20\%: VAN de +7,062 USD.
+      \item Ingreso medio: el VAN va de $-$227,124 a +131,095 USD.
+      \item Clientes: de $-$168,031 a +75,704 USD.
+      \item Nómina $-$20\%: VAN de +22,624 USD.
       \item La inversión en red pesa menos: unos $\pm$33,000 USD.
     \end{itemize}
   \end{columns}
@@ -253,12 +253,12 @@
 \section{Conclusiones}
 \begin{frame}{Conclusiones y recomendación}
   \begin{itemize}
-    \item La red XGS-PON de 32 sectores cubre la zona y los 1,000 clientes con holgura técnica.
+    \item La red XGS-PON de 32 sectores cubre la zona con 960 puertos de cliente y puede duplicarse sin tender más cable.
     \item La construcción cuesta 192,440 USD sin IVA, en dos fases casi iguales.
     \item La inversión se justifica solo con tres condiciones:
       \begin{enumerate}
         \item la dotación del plan ajustado;
-        \item un ingreso medio de al menos 22.5 USD, confirmado con la encuesta, o financiamiento a menos del 9\%;
+        \item un ingreso medio de al menos 22.1 USD, confirmado con la encuesta, o financiamiento a menos del 10\%;
         \item tránsito IP a 0.30 USD/Mbps o menos.
       \end{enumerate}
     \item Siguiente paso: aplicar la encuesta, cotizar y repetir la evaluación.

@@ -26,7 +26,7 @@ El presente documento define la planificación integral del proyecto bajo el mar
 <td style="text-align: left;"> <strong><strong>Objetivos (SMART)</strong></strong></td>
 <td style="text-align: left;"><strong>Alcance:</strong> Diseñar red lógica/física y modelo de negocio para 1,000 clientes.<br />
 <strong>Tiempo:</strong> Entregar el expediente técnico y financiero en 16 semanas.<br />
-<strong>Costos:</strong> Diseñar una infraestructura que logre viabilidad financiera (VAN <span class="math inline"> &gt; 0</span>) con 1,000 clientes activos (penetración aproximada del 13%) al año 3.</td>
+<strong>Costos:</strong> Diseñar una infraestructura que logre viabilidad financiera (VAN <span class="math inline"> &gt; 0</span>) con unos 1,000 clientes activos al año 3 (960 según la capacidad de la red presupuestada, penetración del 13%). <em>Estado: no se cumple con los supuestos actuales. El VAN es de <span class="math inline">−438, 755</span> USD en el plan actual y de <span class="math inline">−43, 909</span> USD en el ajustado, que solo llega a VAN <span class="math inline"> &gt; 0</span> con un ingreso medio de al menos 22.05 USD al mes por cliente (Sección ⟦ref:sec:rentabilidad⟧).</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"> <strong><strong>Director de Proyecto</strong></strong></td>
@@ -197,7 +197,7 @@ Para dar cumplimiento a los requerimientos de la fase de análisis de mercado y 
 
 ## Universo de Mercado y Población Objetivo
 
-El universo de mercado corresponde a las **7,592 viviendas estimadas** en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar **1,000 clientes activos**, equivalentes a una penetración aproximada del 13% de este universo.
+El universo de mercado corresponde a las **7,592 viviendas estimadas** en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar **unos 1,000 clientes activos**, 960 con la red presupuestada (Sección ⟦ref:sec:nap⟧), equivalentes a una penetración aproximada del 13% de este universo.
 
 - **Crecimiento Habitacional:** De acuerdo con las tasas demográficas del cantón Cuenca, el sector presenta una tasa de crecimiento anual compuesta (CAGR) de nuevos predios residenciales estimada en un $`2.5\%`$ anual.
 
@@ -234,9 +234,22 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 
 - **Año 2:** Penetración del $`7.9\%`$, alcanzando **600 abonados** gracias a campañas de marketing local y portabilidad sin costo de instalación.
 
-- **Año 3 (Meta del Proyecto):** Penetración del $`13.2\%`$, alcanzando **1,000 clientes activos** (meta que la Sección ⟦ref:sec:rentabilidad⟧ evalúa frente al objetivo SMART de VAN $`>0`$).
+- **Año 3 (Meta del Proyecto):** Penetración del $`12.6\%`$, alcanzando **960 clientes activos**, el máximo de la red presupuestada (240 cajas NAP de 4 clientes) y la cifra real de la meta de unos 1,000 (meta que la Sección ⟦ref:sec:rentabilidad⟧ evalúa frente al objetivo SMART de VAN $`>0`$).
 
-- **Años 4 y 5 (Madurez y Expansión):** Estabilización del crecimiento con una penetración objetivo del $`15\%`$ al $`17\%`$ ($`1{,}150`$ a $`1{,}300`$ clientes), valor que se cubre con la reserva de puertos PON prevista en el dimensionamiento.
+- **Años 4 y 5 (Madurez y Expansión):** Estabilización del crecimiento con una penetración objetivo del $`15\%`$ al $`17\%`$ ($`1{,}150`$ a $`1{,}300`$ clientes), valor que supera los 960 puertos de la red y se cubre con la ampliación del año 4 (Sección ⟦ref:sec:nap⟧).
+
+<div id="tab:demanda">
+
+| **Año** | **Clientes** | **Penetración** | **Puertos PON (1:32)** | **Sectores encendidos** | **Splitters 1:4 en NAP** |
+|:---|---:|---:|---:|---:|---:|
+| 1 | 250 | 3.3% | 8 | 16 | 63 |
+| 2 | 600 | 7.9% | 19 | 32 | 150 |
+| 3 | 960 | 12.6% | 30 | 32 | 240 |
+| 4–5 | 1,150–1,300 | 15–17% | 36–41 | 32$`^{*}`$ | 288–325 |
+
+Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección ⟦ref:sec:nap⟧). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección ⟦ref:sec:fases⟧. $`^{*}`$Sobre 960 clientes se requiere un segundo splitter 1:4 en las cajas llenas y un segundo puerto PON en su sector (Sección ⟦ref:sec:nap⟧).
+
+</div>
 
 ## Validación de la Demanda mediante Encuesta
 
@@ -345,15 +358,27 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 
 **Fidelización.** Precio estable, soporte técnico local las 24 horas, aviso proactivo de fallas y mantenimientos por WhatsApp, y una revisión gratuita de la red Wi-Fi del hogar a los 6 meses. La meta es mantener la tasa de bajas por debajo del 1.5% mensual (Sección ⟦ref:sec:operacion⟧).
 
-**Metas de captación.** Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla ⟦ref:tab:captacion⟧ calcula las altas brutas con una tasa de bajas supuesta del 1.5% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 45 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección ⟦ref:sec:organigrama⟧).
+**Metas de captación.** Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla ⟦ref:tab:captacion⟧ calcula las altas brutas con una tasa de bajas supuesta del 1.5% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 42 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección ⟦ref:sec:organigrama⟧).
+
+<div id="tab:captacion">
+
+| **Año** | **Clientes al cierre** | **Altas netas** | **Bajas estimadas** | **Altas brutas** | **Altas por mes** |
+|:---|---:|---:|---:|---:|---:|
+| 1 | 250 | 250 | 23 | 273 | 23 |
+| 2 | 600 | 350 | 77 | 427 | 36 |
+| 3 | 960 | 360 | 140 | 500 | 42 |
+
+Metas de captación. Bajas estimadas con una tasa del 1.5% mensual sobre la base media de cada año.
+
+</div>
 
 # Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)
 
-Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (1,000 clientes activos, equivalentes a una penetración del 13% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
+Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (unos 1,000 clientes activos, 960 en la red presupuestada, equivalentes a una penetración del 13% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
 
 ## Fase de Arranque y Demanda Comercial
 
-Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para **250 clientes activos en el primer año**, lo que representa un 3.3% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6% en la zona servida. Los 16 sectores restantes se construyen en el año 2 (Sección ⟦ref:sec:fases⟧). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos que demanda la meta de 1,000 clientes (Tabla ⟦ref:tab:demanda⟧).
+Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para **250 clientes activos en el primer año**, lo que representa un 3.3% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6% en la zona servida. Los 16 sectores restantes se construyen en el año 2 (Sección ⟦ref:sec:fases⟧). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos, uno por sector, con los que la red atiende a 960 clientes (Tabla ⟦ref:tab:demanda⟧).
 
 ## Perfiles de Velocidad y Planes Comerciales
 
@@ -365,7 +390,19 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 
 - **Demanda nominal:** con la mezcla de planes de la Tabla ⟦ref:tab:planes⟧ (65% de 400 Mbps, 25% de 800 Mbps y 10% de 1 Gbps), la velocidad contratada promedio es de 560 Mbps por cliente, y la demanda nominal es $`D = N \times \SI{560}{Mbps}`$, donde $`N`$ es el número de clientes activos.
 
-- **Criterio de dimensionamiento:** el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos 3.4 Mbps sostenidos ⟦cite:openvault⟧. El enlace se dimensiona para ofrecer al menos 10 Mbps por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (20 Mbps por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:56 (Tabla ⟦ref:tab:wan⟧). El enlace se amplía cuando su utilización en la hora pico supera el 70% (Sección ⟦ref:sec:operacion⟧).
+- **Criterio de dimensionamiento:** el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos 3.4 Mbps sostenidos ⟦cite:openvault⟧. El enlace se dimensiona para ofrecer al menos 10 Mbps por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (20 Mbps por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:54 (Tabla ⟦ref:tab:wan⟧). El enlace se amplía cuando su utilización en la hora pico supera el 70% (Sección ⟦ref:sec:operacion⟧).
+
+<div id="tab:wan">
+
+| **Año** | **Clientes** | **Demanda nominal** | **Enlace WAN** | **Por cliente en hora pico** | **Contención nominal** |
+|:---|---:|---:|---:|---:|:--:|
+| 1 | 250 | 140 Gbps | 5 Gbps | 20 Mbps | 1:28 |
+| 2 | 600 | 336 Gbps | 7.5 Gbps | 12.5 Mbps | 1:45 |
+| 3 | 960 | 538 Gbps | 10 Gbps | 10.4 Mbps | 1:54 |
+
+Dimensionamiento del enlace de tránsito IP mayorista según la curva de demanda.
+
+</div>
 
 En la red de acceso tampoco hay riesgo de saturación. La demanda nominal de un puerto lleno ($`32 \times \SI{560}{Mbps} \approx \SI{17.9}{Gbps}`$) supera los 10 Gbps del puerto, pero su tráfico en la hora pico es de unos $`32 \times \SI{3.4}{Mbps} \approx \SI{0.11}{Gbps}`$. Aun con los 10 Mbps por cliente del enlace WAN, son 0.32 Gbps, el 3% de la capacidad del puerto. Un puerto puede entregar la velocidad completa a 12 clientes de 800 Mbps al mismo tiempo.
 
@@ -379,7 +416,7 @@ Para interconectar la OLT (ubicada en el cuarto de equipos principal) con los pr
 
 Esta estructura de doble nivel (1:8 $`\times`$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $`\times`$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
 
-Para la meta de 1,000 clientes se requieren 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP (capacidad de 1,024 abonados por puerto). El diseño detallado de la ubicación de las cajas se presenta en la Sección ⟦ref:sec:nap⟧.
+Para la meta de unos 1,000 clientes se construyen 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP. Como cada caja lleva un splitter 1:4, la capacidad real de la red es de $`240 \times 4 = 960`$ clientes, y esa es la cifra que usan el presupuesto y el análisis de rentabilidad. El diseño detallado de la ubicación de las cajas se presenta en la Sección ⟦ref:sec:nap⟧.
 
 ## Ubicación de las Cajas NAP
 
@@ -395,6 +432,24 @@ Las cajas NAP se ubicaron sobre la capa de domicilios y la postería oficial de 
 
 Se evaluaron dos alternativas con la misma OLT y la misma relación 1:32 (Tabla ⟦ref:tab:opciones_nap⟧).
 
+<div id="tab:opciones_nap">
+
+| **Indicador** | **Opción A (descartada)** | **Opción B (adoptada)** |
+|:---|---:|---:|
+| Cajas NAP | 128 | 240 |
+| Splitters (primario $`\times`$ NAP) | 1:4 $`\times`$ 1:8 | 1:8 $`\times`$ 1:4 |
+| Cajas NAP por puerto PON | 4 | 6–8 |
+| Viviendas por caja (mín / prom / máx) | 18 / 59 / 71 | 7 / 32 / 37 |
+| Acometida mediana | 100 m | 71 m |
+| Acometida del percentil 90 | 150 m | 120 m |
+| Acometida máxima | 419 m | 228 m |
+| Viviendas a más de 150 m | 764 (10.1%) | 65 (0.9%) |
+| Cajas con alguna vivienda a más de 150 m | 89 | 30 |
+
+Comparación de las alternativas de ubicación de cajas NAP sobre 7,592 viviendas.
+
+</div>
+
 **Opción A (descartada):** 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10% de las viviendas queda a más de 150 m de su caja y la acometida mediana llega a 100 m (Figura ⟦ref:fig:nap_a⟧). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
 <figure id="fig:nap_a" data-latex-placement="htbp">
@@ -402,9 +457,9 @@ Se evaluaron dos alternativas con la misma OLT y la misma relación 1:32 (Tabla 
 <figcaption>Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.</figcaption>
 </figure>
 
-**Opción B (adoptada):** 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura ⟦ref:fig:nap_b⟧). El 78% de las viviendas queda a menos de 100 m de su caja y solo 65 viviendas (0.9%) superan 150 m, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con una penetración del 13%, cada caja atiende en promedio a 4 clientes, que coincide con la capacidad del splitter 1:4.
+**Opción B (adoptada):** 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura ⟦ref:fig:nap_b⟧). El 78% de las viviendas queda a menos de 100 m de su caja y solo 65 viviendas (0.9%) superan 150 m, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con 960 clientes (12.6% de las viviendas), cada caja atiende a 4 clientes, la capacidad de su splitter 1:4.
 
-El despliegue es progresivo: los sectores se construyen en dos fases (Sección ⟦ref:sec:fases⟧) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que superen 4 clientes. En todo caso, la capacidad de cada sector sigue limitada a 32 clientes por puerto PON.
+El despliegue es progresivo: los sectores se construyen en dos fases (Sección ⟦ref:sec:fases⟧) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que se llenen antes que el resto; no se cuentan en los 960 clientes ni en el presupuesto. Para superar los 960 clientes no hace falta tender cable. Las cajas presupuestadas son de 8 puertos y admiten un segundo splitter 1:4, la troncal lleva 2 hilos por sector y ninguna rama de distribución alimenta a más de 6 cajas con su cable de 12 hilos. Con un segundo puerto PON y un segundo splitter 1:8 por sector, la red puede llegar a 1,920 clientes. El costo de esa ampliación (OLT, módulos, splitters, fusiones y certificación) está en la hoja `Ampliacion` del libro de rentabilidad y se paga con las inversiones de los años 4 y 6, fuera del presupuesto de construcción.
 
 <figure id="fig:nap_b" data-latex-placement="htbp">
 <img src="Imgs/NAP_OpcionB.png" style="width:85.0%" />
@@ -500,6 +555,22 @@ En estricto cumplimiento con la normativa técnica de ARCOTEL, se elaborará un 
 De acuerdo con el Código Orgánico del Ambiente y su reglamento ⟦cite:codigo_ambiente⟧, el proyecto deberá regularizarse mediante un Registro Ambiental a través del Sistema Único de Información Ambiental (SUIA). Se formulará un Plan de Manejo Ambiental centrado en mitigar el impacto de las obras civiles y la gestión adecuada de residuos, tales como chatarra electrónica, sobrantes de fibra óptica y herrajes.
 
 **Identificación y valoración de impactos.** La Tabla ⟦ref:tab:matriz_ambiental⟧ cruza las actividades del proyecto con los factores ambientales y sociales que pueden afectar, en una matriz de Leopold simplificada. Cada celda indica el signo del impacto y su magnitud e importancia, en una escala de 1 a 5.
+
+<div id="tab:matriz_ambiental">
+
+| **Actividad** | **Aire y ruido** | **Suelo** | **Paisaje** | **Arbolado** | **Tránsito y seguridad** | **Residuos** | **Socioeconómico** |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Transporte y acopio de materiales | $`-`$<!-- -->2/2 |  |  |  | $`-`$<!-- -->2/2 |  | +1/2 |
+| Plantado de 7 postes | $`-`$<!-- -->2/2 | $`-`$<!-- -->2/2 | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/2 | +1/1 |
+| Tendido de 39.8 km de cable | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->2/3 | $`-`$<!-- -->3/3 | $`-`$<!-- -->1/2 | +2/2 |
+| Mufas, cajas NAP y fusiones |  |  | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->2/2 | +1/1 |
+| Cruces por puentes | $`-`$<!-- -->1/1 |  | $`-`$<!-- -->2/3 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/1 |  |
+| Acometidas a clientes |  |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/1 | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/2 | +2/3 |
+| Operación del nodo y de la red | $`-`$<!-- -->1/1 |  |  |  |  | $`-`$<!-- -->2/3 | +3/4 |
+
+Matriz de identificación y valoración de impactos (signo, magnitud/importancia, escala de 1 a 5). Las celdas vacías no tienen interacción significativa.
+
+</div>
 
 Los impactos negativos son bajos, puntuales y temporales, porque la red es aérea, usa postes existentes y solo requiere 7 postes nuevos. Los de mayor importancia son tres:
 
@@ -1028,7 +1099,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 
 </div>
 
-Además de la construcción, cada alta de cliente requiere una acometida de unos 80 m y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla ⟦ref:tab:captacion⟧, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 70,698 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
+Además de la construcción, cada alta de cliente requiere una acometida de unos 80 m y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla ⟦ref:tab:captacion⟧, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 64,980 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
 
 ## Fórmula Polinómica de Reajuste
 
@@ -1133,7 +1204,7 @@ Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA).
 
 # Organigrama para la Operación del ISP
 
-La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura ⟦ref:fig:organigrama⟧). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (1,000 clientes), unos 83 clientes por empleado.
+La estructura de operación es funcional y pequeña, acorde con un ISP de unos 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura ⟦ref:fig:organigrama⟧). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (960 clientes), unos 80 clientes por empleado.
 
 <figure id="fig:organigrama" data-latex-placement="htbp">
 <img src="Imgs/Organigrama_ISP.png" />
@@ -1142,13 +1213,13 @@ La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 
 
 La dotación de cada área se calculó con estos criterios:
 
-- **Instalaciones:** una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 1,000 clientes y unos 40 km de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
+- **Instalaciones:** una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 960 clientes y unos 40 km de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
 
 - **Atención al cliente:** el plan comercial ofrece soporte técnico local las 24 horas (Sección ⟦ref:sec:comercializacion⟧). En horario de oficina lo prestan los agentes de nivel 1; fuera de él, una guardia rotativa del área técnica atiende las alarmas de la OLT y las fallas masivas. El segundo agente se incorpora cuando la base supera los 600 clientes.
 
 - **Red y NOC:** el técnico de NOC se incorpora en el año 2, cuando entran en servicio los 32 sectores, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
 
-- **Ventas:** la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de 350 a 400 clientes por año.
+- **Ventas:** la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de unos 350 clientes netos por año.
 
 La Tabla ⟦ref:tab:funciones⟧ resume el manual de funciones y el perfil de cada cargo.
 
@@ -1349,7 +1420,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 - **Ingresos:** los clientes de la Tabla ⟦ref:tab:captacion⟧ en los años 1 a 3 y de la Tabla ⟦ref:tab:demanda⟧ en los años 4 y 5, con un ingreso medio de 19.89 USD sin IVA al mes (Tabla ⟦ref:tab:planes⟧) sobre los clientes promedio de cada año.
 
-- **Inversión:** la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1 (Sección ⟦ref:sec:presupuesto⟧). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (segunda OLT y densificación de los sectores con más demanda, 16,000 USD).
+- **Inversión:** la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1 (Sección ⟦ref:sec:presupuesto⟧). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (tercera OLT, 11 puertos PON y 85 splitters 1:4 adicionales para pasar de 960 a 1,300 clientes, 16,000 USD). Las dos primeras OLT están en el presupuesto de construcción.
 
 - **Altas de clientes:** 129.96 USD por cada cliente nuevo y por cada reposición de un cliente perdido, con un abandono del 1.5% mensual.
 
@@ -1430,7 +1501,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td style="text-align: left;">Ejecutivo de ventas</td>
@@ -1454,7 +1525,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Nómina mensual con cargas (USD)</strong></td>
@@ -1462,7 +1533,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">6,996</td>
 <td style="text-align: right;">10,751</td>
 <td style="text-align: right;">5,916</td>
-<td style="text-align: right;">8,278</td>
+<td style="text-align: right;">7,536</td>
 </tr>
 </tbody>
 </table>
@@ -1471,7 +1542,27 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 ## Resultados del Plan Actual
 
-La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-433,798`$ USD, la TIR es negativa ($`-7.6\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
+La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-438,755`$ USD, la TIR es negativa ($`-7.8\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
+
+<div id="tab:flujo_base">
+
+| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 123,289 | $`-`$<!-- -->123,289 | $`-`$<!-- -->123,289 |
+| 1 | 250 | 29,835 | 144,323 | $`-`$<!-- -->114,488 | 0 | 128,551 | $`-`$<!-- -->243,039 | $`-`$<!-- -->340,289 |
+| 2 | 600 | 101,439 | 193,976 | $`-`$<!-- -->92,537 | 0 | 55,428 | $`-`$<!-- -->147,965 | $`-`$<!-- -->458,245 |
+| 3 | 960 | 186,170 | 227,778 | $`-`$<!-- -->41,608 | 0 | 65,032 | $`-`$<!-- -->106,640 | $`-`$<!-- -->534,150 |
+| 4 | 1,150 | 251,807 | 238,917 | 12,891 | 0 | 65,372 | $`-`$<!-- -->52,481 | $`-`$<!-- -->567,502 |
+| 5 | 1,300 | 292,383 | 248,551 | 43,832 | 0 | 48,150 | $`-`$<!-- -->4,318 | $`-`$<!-- -->569,953 |
+| 6 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->554,628 |
+| 7 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->540,945 |
+| 8 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->528,728 |
+| 9 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->517,821 |
+| 10 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | $`-`$<!-- -->184,906 | 245,565 | $`-`$<!-- -->438,755 |
+
+Flujo de caja del plan actual (USD sin IVA). La inversión del año 10 es negativa porque incluye el valor residual de la red. La última columna es el flujo descontado al 12% y acumulado.
+
+</div>
 
 Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos son de unos 310,000 USD al año, pero la nómina de 12 personas consume el 42% y el tránsito IP el 20%. El margen EBITDA queda en un 20%, cuando un ISP de fibra en operación suele superar el 40%. Por cliente, el plan actual tiene una persona cada 108 clientes. El costo de construir la red, en cambio, no es el problema: equivale a unos 25 USD por vivienda pasada.
 
@@ -1479,24 +1570,55 @@ Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos 
 
 Se construyó un segundo escenario con seis cambios, todos al alcance de la empresa:
 
-1.  **Personal:** 6 personas en el año 1 y 8 en el año 3 (Tabla ⟦ref:tab:personal⟧). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Cada nueva contratación se activa al llegar a un umbral de clientes.
+1.  **Personal:** 6 personas en el año 1 y 8 en el año 3 (Tabla ⟦ref:tab:personal⟧). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Se mantienen los dos técnicos instaladores, con apoyo del contratista en los picos. Cada nueva contratación se activa al llegar a un umbral de clientes.
 
 2.  **Tránsito IP:** contratar 10 Mbps por cliente desde el año 1, en lugar de los mínimos de la Tabla ⟦ref:tab:wan⟧, a 0.30 USD por Mbps al mes, con un contrato de 3 años.
 
 3.  **Ingreso medio de 21 USD:** una mezcla de planes de 55%, 33% y 12% da 20.85 USD. Los servicios adicionales (IP fija, cambio de domicilio, reconexión) cubren el resto.
 
-4.  **Clientes:** 1,600 clientes en el año 7, una penetración del 21%. Para eso se densifican los sectores con dos ampliaciones de 16,000 USD en los años 4 y 6.
+4.  **Clientes:** 1,600 clientes en el año 7, una penetración del 21%. Como la red construida atiende a 960, se amplía con 160 splitters 1:4 y 21 puertos PON adicionales en dos etapas: 19,000 USD en el año 4 y 11,000 USD en el año 6, cada una con una OLT más (Sección ⟦ref:sec:nap⟧).
 
 5.  **ONT en comodato:** se recuperan en las bajas, de modo que reponer un cliente perdido cuesta la mitad de un alta nueva.
 
 6.  **Gastos fijos:** se bajan a 1,800 USD al mes, con un local más pequeño y el vehículo compartido con el contratista.
+
+<div id="tab:flujo_ajustado">
+
+| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 120,049 | $`-`$<!-- -->120,049 | $`-`$<!-- -->120,049 |
+| 1 | 250 | 31,500 | 112,263 | $`-`$<!-- -->80,763 | 0 | 127,089 | $`-`$<!-- -->207,852 | $`-`$<!-- -->305,631 |
+| 2 | 600 | 107,100 | 142,506 | $`-`$<!-- -->35,406 | 0 | 50,457 | $`-`$<!-- -->85,863 | $`-`$<!-- -->374,081 |
+| 3 | 960 | 196,560 | 172,173 | 24,387 | 0 | 55,909 | $`-`$<!-- -->31,522 | $`-`$<!-- -->396,518 |
+| 4 | 1,200 | 272,160 | 185,349 | 86,811 | 0 | 62,823 | 23,988 | $`-`$<!-- -->381,273 |
+| 5 | 1,400 | 327,600 | 195,876 | 131,724 | 0 | 41,197 | 90,527 | $`-`$<!-- -->329,905 |
+| 6 | 1,500 | 365,400 | 201,744 | 163,656 | 36,683 | 40,956 | 86,017 | $`-`$<!-- -->286,326 |
+| 7 | 1,600 | 390,600 | 206,856 | 183,744 | 48,537 | 31,125 | 104,081 | $`-`$<!-- -->239,245 |
+| 8 | 1,600 | 403,200 | 207,612 | 195,588 | 51,703 | 18,714 | 125,171 | $`-`$<!-- -->188,690 |
+| 9 | 1,600 | 403,200 | 207,612 | 195,588 | 51,024 | 18,714 | 125,850 | $`-`$<!-- -->143,308 |
+| 10 | 1,600 | 403,200 | 207,612 | 195,588 | 50,346 | $`-`$<!-- -->163,476 | 308,719 | $`-`$<!-- -->43,909 |
+
+Flujo de caja del plan ajustado (USD sin IVA), con las mismas convenciones de la Tabla ⟦ref:tab:flujo_base⟧.
+
+</div>
+
+<div id="tab:escenarios">
+
+| **Escenario** | **VAN al 12% (USD)** | **TIR** | **Recuperación** | **Margen EBITDA año 10** | **ARPU de equilibrio** |
+|:---|---:|---:|:---|---:|---:|
+| Plan actual | $`-`$<!-- -->438,755 | $`-`$<!-- -->7.8% | más de 10 años | 20% | 29.85 |
+| Plan ajustado | $`-`$<!-- -->43,909 | 10.1% | más de 10 años | 49% | 22.05 |
+
+Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.
+
+</div>
 
 <figure id="fig:flujo" data-latex-placement="htbp">
 <img src="Imgs/Flujo_Caja.png" style="width:85.0%" />
 <figcaption>Flujo de caja descontado acumulado de los dos escenarios.</figcaption>
 </figure>
 
-El plan ajustado mejora el VAN en unos 370,000 USD y lleva el margen EBITDA al 46% (Tabla ⟦ref:tab:escenarios⟧ y Figura ⟦ref:fig:flujo⟧). Su TIR es del 9.1%, todavía menor que la tasa del 12%. Es decir, el proyecto ajustado es rentable si se financia a un costo menor que 9.1%, o si el ingreso medio llega a 22.52 USD, un 13% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla ⟦ref:tab:competencia⟧).
+El plan ajustado mejora el VAN en unos 395,000 USD y lleva el margen EBITDA al 49% (Tabla ⟦ref:tab:escenarios⟧ y Figura ⟦ref:fig:flujo⟧). Su TIR es del 10.1%, todavía menor que la tasa del 12%, de modo que el plan ajustado por sí solo tampoco cumple el objetivo de VAN $`> 0`$. Es rentable si se financia a un costo menor que 10.1%, o si el ingreso medio llega a 22.05 USD, un 11% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla ⟦ref:tab:competencia⟧).
 
 ## Análisis de Sensibilidad
 
@@ -1521,45 +1643,45 @@ La Tabla ⟦ref:tab:sensibilidad⟧ muestra el VAN cuando cada variable cambia u
 </tr>
 <tr>
 <td style="text-align: left;">ARPU</td>
-<td style="text-align: right;"><span class="math inline">−</span>660,724</td>
-<td style="text-align: right;"><span class="math inline">−</span>226,458</td>
-<td style="text-align: right;"><span class="math inline">−</span>250,792</td>
-<td style="text-align: right;">111,966</td>
+<td style="text-align: right;"><span class="math inline">−</span>664,472</td>
+<td style="text-align: right;"><span class="math inline">−</span>231,208</td>
+<td style="text-align: right;"><span class="math inline">−</span>227,124</td>
+<td style="text-align: right;">131,095</td>
 </tr>
 <tr>
 <td style="text-align: left;">Clientes</td>
-<td style="text-align: right;"><span class="math inline">−</span>585,136</td>
-<td style="text-align: right;"><span class="math inline">−</span>291,069</td>
-<td style="text-align: right;"><span class="math inline">−</span>190,532</td>
-<td style="text-align: right;">56,114</td>
+<td style="text-align: right;"><span class="math inline">−</span>589,101</td>
+<td style="text-align: right;"><span class="math inline">−</span>294,547</td>
+<td style="text-align: right;"><span class="math inline">−</span>168,031</td>
+<td style="text-align: right;">75,704</td>
 </tr>
 <tr>
 <td style="text-align: left;">Nómina</td>
-<td style="text-align: right;"><span class="math inline">−</span>298,717</td>
-<td style="text-align: right;"><span class="math inline">−</span>568,880</td>
-<td style="text-align: right;">7,062</td>
-<td style="text-align: right;"><span class="math inline">−</span>138,007</td>
+<td style="text-align: right;"><span class="math inline">−</span>303,674</td>
+<td style="text-align: right;"><span class="math inline">−</span>573,837</td>
+<td style="text-align: right;">22,624</td>
+<td style="text-align: right;"><span class="math inline">−</span>111,953</td>
 </tr>
 <tr>
 <td style="text-align: left;">Precio del tránsito IP</td>
-<td style="text-align: right;"><span class="math inline">−</span>377,315</td>
-<td style="text-align: right;"><span class="math inline">−</span>490,282</td>
-<td style="text-align: right;"><span class="math inline">−</span>34,233</td>
-<td style="text-align: right;"><span class="math inline">−</span>94,816</td>
+<td style="text-align: right;"><span class="math inline">−</span>382,272</td>
+<td style="text-align: right;"><span class="math inline">−</span>495,239</td>
+<td style="text-align: right;"><span class="math inline">−</span>14,101</td>
+<td style="text-align: right;"><span class="math inline">−</span>74,048</td>
 </tr>
 <tr>
 <td style="text-align: left;">Inversión en red</td>
-<td style="text-align: right;"><span class="math inline">−</span>393,557</td>
-<td style="text-align: right;"><span class="math inline">−</span>474,040</td>
-<td style="text-align: right;"><span class="math inline">−</span>31,607</td>
-<td style="text-align: right;"><span class="math inline">−</span>97,443</td>
+<td style="text-align: right;"><span class="math inline">−</span>398,514</td>
+<td style="text-align: right;"><span class="math inline">−</span>478,997</td>
+<td style="text-align: right;"><span class="math inline">−</span>11,090</td>
+<td style="text-align: right;"><span class="math inline">−</span>76,827</td>
 </tr>
 </tbody>
 </table>
 
 </div>
 
-- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 111,966 USD, y un 20% más de clientes, 56,114 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
+- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 131,095 USD, y un 20% más de clientes, 75,704 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
 
 - La nómina es la tercera variable. En el plan ajustado, bajarla un 20% basta para que el VAN sea positivo.
 
@@ -1573,7 +1695,7 @@ Con los supuestos actuales no se recomienda invertir según el plan descrito en 
 
 1.  adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes;
 
-2.  confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.5 USD, o conseguir financiamiento a menos del 9%;
+2.  confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.1 USD, o conseguir financiamiento a menos del 10%;
 
 3.  cotizar el tránsito IP a 0.30 USD por Mbps o menos.
 
@@ -1587,13 +1709,13 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 
 - El uso de huellas de edificaciones derivadas de imágenes satelitales y la detección automática de la postería de CENTROSUR permitieron obtener capas georreferenciadas de domicilios y postes, que constituyen la base para ubicar las cajas NAP y trazar la red de distribución en la siguiente fase.
 
-- El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON que requiere la meta de 1,000 clientes, con un enlace de tránsito IP de 10 Gbps.
+- El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON con los que la red atiende a 960 clientes, la cifra real de la meta de unos 1,000, con un enlace de tránsito IP de 10 Gbps.
 
 - El trazado poste a poste conecta las 240 cajas NAP y las 32 mufas con 10.8 km de troncal y 29.1 km de distribución sobre 1,126 postes de CENTROSUR. Cumple siete de los ocho objetivos de diseño, con un peor caso de presupuesto óptico de 24.5 dB. Quedan 16 observaciones de obra para la inspección de campo (Sección ⟦ref:sec:observaciones⟧), entre ellas 7 postes intermedios y 2 cruces por puente; el permiso del puente Santa Lucía es el más urgente, porque de él depende la troncal hacia el sur.
 
 - Encender 16 de los 32 sectores en el año 1 y los restantes en el año 2 reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13% en el primer año.
 
-- Con los supuestos actuales el plan no es rentable (VAN de $`-433,798`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.1%, y llega al equilibrio con un ingreso medio de 22.52 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
+- Con los supuestos actuales el plan no es rentable (VAN de $`-438,755`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 10.1% y un VAN de $`-43,909`$ USD, y solo llega al equilibrio con un ingreso medio de 22.05 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
 
 - La planta externa es aérea, usa postes existentes y solo requiere 7 postes nuevos, por lo que sus impactos ambientales son bajos y temporales. Los más importantes, el riesgo en el tránsito durante el tendido y los residuos electrónicos, tienen medidas concretas en el Plan de Manejo Ambiental.
 

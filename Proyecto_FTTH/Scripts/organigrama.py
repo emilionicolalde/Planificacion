@@ -53,7 +53,7 @@ ax.plot([N['GG'][0] + W / 2, xb], [6.1, 6.1], color='#777777', ls='--', lw=1)
 ax.plot([xb, xb], [EXT['CO'][1], EXT['AL'][1]], color='#777777', ls='--', lw=1)
 for k in ['CO', 'AL']: ax.plot([xb, EXT[k][0] - 1.2], [EXT[k][1]] * 2, color='#777777', ls='--', lw=1)
 ax.plot([N['GG'][0] - W / 2, EXT['CP'][0] + 1.2], [6.1, 6.1], color='#777777', ls='--', lw=1)
-ax.text(5.0, 1.3, 'Personal de planta: 7 en el año 1 (250 clientes) y 12 en el año 3 (1,000 clientes). '
+ax.text(5.0, 1.3, 'Personal de planta: 7 en el año 1 (250 clientes) y 12 en el año 3 (960 clientes). '
         'Línea discontinua: servicios externos.', ha='center', fontsize=8.8, color='#444444')
 plt.tight_layout(); plt.savefig(IMGS + 'Organigrama_ISP.png', dpi=200); plt.close()
 print('ok')

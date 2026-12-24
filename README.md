@@ -1,8 +1,10 @@
 # Planificación de Proyectos de Telecomunicaciones – ISP FTTH en Cuenca
 
-Diseño, presupuesto y plan de negocios de un ISP FTTH XGS-PON para 1,000 clientes en un sector urbano de Cuenca (Universidad de Cuenca).
+Diseño, presupuesto y plan de negocios de un ISP FTTH XGS-PON para unos 1,000 clientes (960 con la red presupuestada) en un sector urbano de Cuenca (Universidad de Cuenca).
 
 Autores: Erick Cajamarca, Emilio Nicolalde, Diego Portilla.
+
+La carpeta `Rubrica/` tiene el enunciado del proyecto y la rúbrica de evaluación del curso.
 
 ## Contenido de `Proyecto_FTTH/`
 

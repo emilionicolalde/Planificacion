@@ -240,7 +240,7 @@ r = 5 + len(Q) + 1
 wc.cell(r, 1, 'Altas de clientes (rubro R18)').font = B; r += 1
 head(wc, r, ['Rubro', 'Descripción', 'Unidad', 'Año', 'Altas brutas', 'Origen del dato']); r += 1
 ALT = {}
-for y, n in ((1, 273), (2, 427), (3, 544)):
+for y, n in ((1, 273), (2, 427), (3, 500)):
     wc.cell(r, 1, 'R18'); wc.cell(r, 2, APU['R18']['desc']); wc.cell(r, 3, 'u'); wc.cell(r, 4, y)
     c = wc.cell(r, 5, n); c.fill = AM; wc.cell(r, 6, 'Informe, Tabla de metas de captación'); ALT[y] = 'Cantidades!$E$%d' % r; r += 1
 

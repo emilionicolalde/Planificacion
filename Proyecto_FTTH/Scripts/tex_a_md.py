@@ -7,6 +7,8 @@ t = re.sub(r'\\(?:eq)?ref\{([^}]+)\}', r'⟦ref:\1⟧', t)
 t = re.sub(r'\\cite\{([^}]+)\}', r'⟦cite:\1⟧', t)
 t = re.sub(r'\\begin\{thebibliography\}\{[^}]*\}', r'\\begin{itemize}', t)
 t = t.replace(r'\end{thebibliography}', r'\end{itemize}')
+# pandoc descarta las tablas envueltas en \resizebox: se quita la envoltura
+t = re.sub(r'\\resizebox\{\\textwidth\}\{!\}\{(\\begin\{tabular\}.*?\\end\{tabular\})\}', lambda m: m.group(1), t, flags=re.S)
 t = re.sub(r'\\bibitem\{([^}]+)\}', r'\\item ⟦bib:\1⟧', t)
 i0 = t.find('\n\\section{') + 1
 body = t[i0:]
