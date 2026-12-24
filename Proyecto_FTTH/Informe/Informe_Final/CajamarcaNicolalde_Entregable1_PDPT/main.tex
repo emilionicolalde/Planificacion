@@ -68,11 +68,11 @@ Este informe presenta el diseño técnico, el presupuesto y el plan de negocios 
 
 \textbf{Diseño técnico.} La red usa XGS-PON simétrico de \SI{10}{Gbps}, con división 1:32 en dos niveles (1:8 en 32 mufas de sector y 1:4 en 240 cajas NAP). El trazado, hecho en QGIS sobre los postes de CENTROSUR, suma unos \SI{39.8}{km} de cable ADSS, con 16 observaciones de obra (vanos largos, cruces a media cuadra, tramos fuera del corredor vial y dos puentes). El peor enlace tiene \SI{24.5}{dB} de pérdida, dentro de los \SI{29}{dB} de la clase N1. Dos OLT de 16 puertos, una por fase, y un enlace de tránsito IP de 5 a \SI{10}{Gbps} cubren la demanda de los tres primeros años.
 
-\textbf{Inversión y plazo.} El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios, es de 192,440 USD sin IVA (221,306 USD con IVA). La red se construye en dos fases: 16 sectores antes del lanzamiento (99,302 USD), que ocurre en la semana 22, y los 16 restantes durante el año 1 de operación (93,137 USD). Cada alta de cliente cuesta además 129.96 USD en acometida y ONT.
+\textbf{Inversión y plazo.} El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios, es de 192,440 USD sin IVA (221,306 USD con IVA), más una reserva de contingencia del 5\% (9,622 USD). La red se construye en dos fases: 16 sectores antes del lanzamiento (99,302 USD), que ocurre en la semana 22, y los 16 restantes durante el año 1 de operación (93,137 USD). Cada alta de cliente cuesta además 129.96 USD en acometida y ONT.
 
 \textbf{Operación.} La empresa arranca con 7 personas y llega a 12 en el año 3, con contabilidad, asesoría legal y construcción contratadas. Los procesos, los niveles de servicio y los indicadores de gestión están definidos en las Secciones \ref{sec:organigrama} y \ref{sec:operacion}.
 
-\textbf{Rentabilidad.} Con los supuestos de este informe, el plan no es rentable: a 10 años y con una tasa de descuento del 12\%, el VAN es de $-438,755$ USD. El margen de operación queda en un 20\%, porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado, con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes en el año 7, alcanza una TIR del 10.1\% y un VAN de $-43,909$ USD. Es decir, adoptar el plan ajustado tampoco basta para cumplir la meta de VAN $> 0$: el proyecto llega al equilibrio si, además, el ingreso medio sube a 22.05 USD o si se financia a un costo menor que esa TIR.
+\textbf{Rentabilidad.} Con los supuestos de este informe, el plan no es rentable: a 10 años y con una tasa de descuento del 12\%, el VAN es de $-447,728$ USD. El margen de operación queda en un 20\%, porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado, con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes en el año 7, alcanza una TIR del 9.8\% y un VAN de $-51,370$ USD. Es decir, adoptar el plan ajustado tampoco basta para cumplir la meta de VAN $> 0$: el proyecto llega al equilibrio si, además, el ingreso medio sube a 22.22 USD o si se financia a un costo menor que esa TIR.
 
 \textbf{Recomendación.} Antes de invertir, se recomienda aplicar la encuesta de la Sección \ref{sec:encuesta} para confirmar la disposición a pagar, cotizar el tránsito IP y los materiales principales, y adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes. Con esos datos se debe repetir la evaluación de la Sección \ref{sec:rentabilidad}.
 \newpage
@@ -92,7 +92,7 @@ El presente documento define la planificación integral del proyecto bajo el mar
 \textbf{Objetivos (SMART)} &
 \textbf{Alcance:} Diseñar red lógica/física y modelo de negocio para 1,000 clientes.\newline
 \textbf{Tiempo:} Entregar el expediente técnico y financiero en 16 semanas.\newline
-\textbf{Costos:} Diseñar una infraestructura que logre viabilidad financiera (VAN $> 0$) con unos 1,000 clientes activos al año 3 (960 según la capacidad de la red presupuestada, penetración del 13\%). \textit{Estado: no se cumple con los supuestos actuales. El VAN es de $-438,755$ USD en el plan actual y de $-43,909$ USD en el ajustado, que solo llega a VAN $> 0$ con un ingreso medio de al menos 22.05 USD al mes por cliente (Sección \ref{sec:rentabilidad}).} \\
+\textbf{Costos:} Diseñar una infraestructura que logre viabilidad financiera (VAN $> 0$) con unos 1,000 clientes activos al año 3 (960 según la capacidad de la red presupuestada, penetración del 13\%). \textit{Estado: no se cumple con los supuestos actuales. El VAN es de $-447,728$ USD en el plan actual y de $-51,370$ USD en el ajustado, que solo llega a VAN $> 0$ con un ingreso medio de al menos 22.22 USD al mes por cliente (Sección \ref{sec:rentabilidad}).} \\
 \hline
 \textbf{Director de Proyecto} & Erick Cajamarca / Emilio Nicolalde / Diego Portilla. \\
 \hline
@@ -143,7 +143,7 @@ Los planes han sido formulados bajo un principio de interdependencia y coherenci
 \begin{enumerate}
     \item \textbf{Gestión del Alcance:} Definido estrictamente por el Diccionario de la EDT. Los cambios en cobertura (ej. agregar más manzanas) requerirán aprobación mediante el Plan de Integración.
     \item \textbf{Gestión del Cronograma:} Se controla con los 4 hitos de revisión obligatorios, que coinciden con las entregas del curso: Entrega 1 (5 al 11 de octubre de 2026), Entrega 2 (2 al 8 de noviembre), Entrega 3 (4 al 6 de diciembre) y entrega final con sustentación (1 al 3 de enero de 2027). Se vincula con el Plan de Recursos para evitar sobrecarga en las semanas 6 a 10 (diseño técnico).
-    \item \textbf{Gestión de los Costos:} Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora reservas de contingencia calculadas desde el Plan de Riesgos.
+    \item \textbf{Gestión de los Costos:} Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora una reserva de contingencia del 5\% del costo de construcción (9,622 USD), separada del presupuesto, para cubrir los eventos del Plan de Riesgos (Sección \ref{sec:presupuesto}).
     \item \textbf{Gestión de la Calidad:} Asegura que el paquete EDT 3.0 cumpla la norma ARCOTEL y los parámetros de atenuación óptica en la red XGS-PON. Los diseños pasarán por una revisión de pares antes de la entrega final.
     \item \textbf{Gestión de los Recursos:} Define roles (Director de Proyecto, Especialista Planta Externa, Analista Financiero). Se alinea con el Cronograma para garantizar disponibilidad en los hitos críticos.
     \item \textbf{Gestión de las Comunicaciones:} Establece el flujo de información. Se generarán reportes ejecutivos para el "Cliente/Inversor" y actas técnicas tras cada hito de revisión.
@@ -377,7 +377,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (unos 1,000 clientes activos, 960 en la red presupuestada, equivalentes a una penetración del 13\% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
 
 \subsection{Fase de Arranque y Demanda Comercial}
-Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para \textbf{250 clientes activos en el primer año}, lo que representa un 3.3\% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6\% en la zona servida. Los 16 sectores restantes se construyen en el año 2 (Sección \ref{sec:fases}). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos, uno por sector, con los que la red atiende a 960 clientes (Tabla \ref{tab:demanda}).
+Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para \textbf{250 clientes activos en el primer año}, lo que representa un 3.3\% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6\% en la zona servida. Los 16 sectores restantes se construyen durante el primer año de operación y entran en servicio antes del año 2 (Sección \ref{sec:fases}). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos, uno por sector, con los que la red atiende a 960 clientes (Tabla \ref{tab:demanda}).
 
 \subsection{Perfiles de Velocidad y Planes Comerciales}
 Los perfiles comerciales se definieron en el plan de comercialización (Tabla \ref{tab:planes}) a partir de la oferta de la competencia: Hogar 400 (\SI{400}{Mbps} simétricos) para el consumo masivo de streaming, navegación y redes sociales; Hogar 800 (\SI{800}{Mbps}) para hogares con muchos dispositivos, teletrabajo y videojuegos en la nube; y PyME 1G (\SI{1}{Gbps}) para negocios que requieren baja latencia, IP fija y transacciones electrónicas estables. Los tres caben en la capacidad de \SI{10}{Gbps} simétricos del puerto XGS-PON.
@@ -499,10 +499,10 @@ Penetración necesaria para 250 clientes & 13.0\% & 6.6\% & 3.3\% \\
 \begin{itemize}
     \item \textbf{8 sectores:} es la opción de menor inversión inicial, unos 138,000 USD menos que el despliegue total, y reduce el arriendo a unos 270 postes. Sin embargo, alcanzar 250 clientes exigiría una penetración del 13\% en el primer año, que es la meta del año 3. Con una penetración realista de 3 a 5\% se obtendrían entre 60 y 100 clientes. A unos 240 USD anuales por cliente, los ingresos no percibidos están entre 36,000 y 46,000 USD, más que el ahorro financiero de diferir la inversión (14,000 a 28,000 USD). Además, construir en varias etapas encarece la obra diferida en un 5 a 10\% por movilizaciones adicionales.
     \item \textbf{32 sectores:} cubre toda la zona desde el inicio, pero obliga a invertir unos 186,000 USD y a pagar el arriendo de unos 1,126 postes desde el primer mes, con una penetración del 3.3\% que deja muchas cajas NAP sin clientes durante el primer año.
-    \item \textbf{16 sectores (adoptada):} se encienden en el año 1 los sectores PON01 a PON16, los más cercanos al Nodo PoP, y en el año 2 los sectores PON17 a PON32. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6\%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
+    \item \textbf{16 sectores (adoptada):} los sectores PON01 a PON16, los más cercanos al Nodo PoP, se construyen antes del lanzamiento, y los sectores PON17 a PON32, durante el primer año de operación. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6\%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
 \end{itemize}
 
-La tarifa de arrendamiento de postes de CENTROSUR no es pública y debe solicitarse a la distribuidora: con unos 1,126 postes ocupados, cada dólar mensual por poste representa unos 13,500 USD al año de OPEX. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo \texttt{fase} (1 o 2) en cada caja NAP para identificar su etapa de construcción.
+El arrendamiento de postes se calcula con la tarifa máxima regulada por ARCOTEL, 8.83 USD por poste al año \cite{arcotel_postes}; el valor final lo fija el contrato con CENTROSUR. Con 1,126 postes ocupados, el costo es de unos 9,900 USD al año. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo \texttt{fase} (1 o 2) en cada caja NAP para identificar su etapa de construcción.
 
 \section{Investigación Normativa y Permisos}
 Para garantizar la viabilidad y legalidad en la operación del ISP, es indispensable cumplir con los marcos regulatorios nacionales y locales, empezando por la Ley Orgánica de Telecomunicaciones y su reforma de 2025 \cite{ley_telecomunicaciones}. A continuación, se detalla la hoja de ruta de los requerimientos normativos exigidos para el despliegue de infraestructura y prestación del servicio.
@@ -525,7 +525,7 @@ ARCOTEL & Obtención del Registro de Servicio de Acceso a Internet (SAI), con vi
 \hline
 GAD Cuenca & Permisos de ocupación del espacio público, intervención en calzadas o aceras, y apertura de zanjas. & 30 - 45 días & Tasas municipales por uso de suelo; previsión ante futura ordenanza de soterramiento. \\
 \hline
-CENTROSUR & Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. & 20 - 30 días & Tarifas fijadas mediante el Acuerdo Ministerial 017-2017 por uso de postes de terceros. \\
+CENTROSUR & Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. & 20 - 30 días & Tarifa máxima regulada de 8.83 USD por poste al año \cite{arcotel_postes}, en el marco del Acuerdo Ministerial 017-2017; el valor final lo fija el contrato. \\
 \hline
 \end{tabularx}
 }
@@ -951,7 +951,7 @@ R18 & Instalación de acometida (80 m) y ONT por cliente & u & 74.40 & 19.85 & 2
 \end{itemize}
 
 \subsection{Presupuesto Referencial}
-La Tabla \ref{tab:presupuesto} presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. La planta externa representa el 88\% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
+La Tabla \ref{tab:presupuesto} presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. Aparte se reserva una contingencia del 5\% (9,622 USD), que solo se usa si ocurre alguno de los riesgos previstos. La planta externa representa el 88\% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
 
 \begin{table}[htbp]
 \centering
@@ -984,7 +984,7 @@ R17 & Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) & glb & 2,490.7
 \midrule
 \multicolumn{4}{l}{\textbf{Subtotal construcción}} & \textbf{99,302} & \textbf{93,137} \\
 \multicolumn{4}{l}{\textbf{IVA (15\%)}} & \textbf{14,895} & \textbf{13,971} \\
-\multicolumn{4}{l}{\textbf{Total con IVA}} & \textbf{114,198} & \textbf{107,108} \\
+\multicolumn{4}{l}{\textbf{Total con IVA}} & \textbf{114,198} & \textbf{107,108} \\ \midrule \multicolumn{4}{l}{Contingencia (5\% del subtotal, sin IVA; reserva aparte del presupuesto)} & 4,965 & 4,657 \\
 \bottomrule
 \end{tabularx}
 }
@@ -1112,7 +1112,7 @@ La dotación de cada área se calculó con estos criterios:
 \begin{itemize}
     \item \textbf{Instalaciones:} una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 960 clientes y unos \SI{40}{km} de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
     \item \textbf{Atención al cliente:} el plan comercial ofrece soporte técnico local las 24 horas (Sección \ref{sec:comercializacion}). En horario de oficina lo prestan los agentes de nivel 1; fuera de él, una guardia rotativa del área técnica atiende las alarmas de la OLT y las fallas masivas. El segundo agente se incorpora cuando la base supera los 600 clientes.
-    \item \textbf{Red y NOC:} el técnico de NOC se incorpora en el año 2, cuando entran en servicio los 32 sectores, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
+    \item \textbf{Red y NOC:} el técnico de NOC se incorpora en el año 2, cuando los 32 sectores ya están en servicio, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
     \item \textbf{Ventas:} la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de unos 350 clientes netos por año.
 \end{itemize}
 
@@ -1249,11 +1249,11 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 \begin{itemize}
     \item \textbf{Tasa de descuento:} 12\% anual, adoptada como rendimiento mínimo exigido por los socios. La TIR permite comparar el resultado con cualquier otra tasa, por ejemplo la de un crédito.
     \item \textbf{Ingresos:} los clientes de la Tabla \ref{tab:captacion} en los años 1 a 3 y de la Tabla \ref{tab:demanda} en los años 4 y 5, con un ingreso medio de 19.89 USD sin IVA al mes (Tabla \ref{tab:planes}) sobre los clientes promedio de cada año.
-    \item \textbf{Inversión:} la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1 (Sección \ref{sec:presupuesto}). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (tercera OLT, 11 puertos PON y 85 splitters 1:4 adicionales para pasar de 960 a 1,300 clientes, 16,000 USD). Las dos primeras OLT están en el presupuesto de construcción.
+    \item \textbf{Inversión:} la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1, ambas con su 5\% de contingencia (Sección \ref{sec:presupuesto}). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (tercera OLT, 11 puertos PON y 85 splitters 1:4 adicionales para pasar de 960 a 1,300 clientes, 16,000 USD). Las dos primeras OLT están en el presupuesto de construcción.
     \item \textbf{Altas de clientes:} 129.96 USD por cada cliente nuevo y por cada reposición de un cliente perdido, con un abandono del 1.5\% mensual.
     \item \textbf{Personal:} la dotación del organigrama de la Sección \ref{sec:organigrama} (Tabla \ref{tab:personal}), con un factor de 1.35 sobre el sueldo por aportes al IESS, décimos, vacaciones y fondos de reserva.
     \item \textbf{Tránsito IP:} la capacidad de la Tabla \ref{tab:wan} (5, 7.5 y \SI{10}{Gbps}, y \SI{10}{Mbps} por cliente desde el año 4) a 0.40 USD por Mbps al mes. Es un valor a cotizar. Los precios en Ecuador son de los más altos de la región \cite{bm_economia_digital}, aunque bajan cada año en los mercados competitivos \cite{telegeography_transit}.
-    \item \textbf{Arriendo de postes:} 8.83 USD por poste al año, la tarifa máxima fijada por ARCOTEL \cite{arcotel_postes}, sobre 559 postes en el año 1 y 1,126 desde el año 2.
+    \item \textbf{Arriendo de postes:} 8.83 USD por poste al año, la tarifa máxima regulada por ARCOTEL \cite{arcotel_postes} (el valor final lo fija el contrato con CENTROSUR), sobre 559 postes en el año 1 y 1,126 desde el año 2.
     \item \textbf{Otros gastos:} 2,150 USD al mes en gastos fijos (local y bodega, energía, vehículo, contador, asesoría legal, software comercial y telefonía), 6\% de los ingresos en gastos variables (publicidad, comisiones de cobro y contribuciones regulatorias) y 2\% de la inversión en red al año para mantenimiento de la planta externa.
     \item \textbf{Impuestos:} 15\% de participación de trabajadores y 25\% de impuesto a la renta sobre la utilidad, con amortización de pérdidas de años anteriores.
     \item \textbf{Depreciación y valor residual:} depreciación lineal a 10 años. Al final del horizonte se recupera el valor en libros de la inversión, porque la planta de fibra sigue en servicio.
@@ -1286,7 +1286,7 @@ Agente de atención al cliente & 482 & 1 & 2 & 1 & 1 \\
 \end{table}
 
 \subsection{Resultados del Plan Actual}
-La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $-438,755$ USD, la TIR es negativa ($-7.8\%$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $> 0$ del Acta de Constitución no se cumple.
+La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $-447,728$ USD, la TIR es negativa ($-7.9\%$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $> 0$ del Acta de Constitución no se cumple.
 
 \begin{table}[htbp]
 \centering
@@ -1295,17 +1295,17 @@ La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en est
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
-0 & 0 & 0 & 0 & 0 & 0 & 123,289 & $-$123,289 & $-$123,289 \\
-1 & 250 & 29,835 & 144,323 & $-$114,488 & 0 & 128,551 & $-$243,039 & $-$340,289 \\
-2 & 600 & 101,439 & 193,976 & $-$92,537 & 0 & 55,428 & $-$147,965 & $-$458,245 \\
-3 & 960 & 186,170 & 227,778 & $-$41,608 & 0 & 65,032 & $-$106,640 & $-$534,150 \\
-4 & 1,150 & 251,807 & 238,917 & 12,891 & 0 & 65,372 & $-$52,481 & $-$567,502 \\
-5 & 1,300 & 292,383 & 248,551 & 43,832 & 0 & 48,150 & $-$4,318 & $-$569,953 \\
-6 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$554,628 \\
-7 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$540,945 \\
-8 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$528,728 \\
-9 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$517,821 \\
-10 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & $-$184,906 & 245,565 & $-$438,755 \\
+0 & 0 & 0 & 0 & 0 & 0 & 128,254 & $-$128,254 & $-$128,254 \\
+1 & 250 & 29,835 & 144,323 & $-$114,488 & 0 & 133,208 & $-$247,696 & $-$349,412 \\
+2 & 600 & 101,439 & 193,976 & $-$92,537 & 0 & 55,428 & $-$147,965 & $-$467,368 \\
+3 & 960 & 186,170 & 227,778 & $-$41,608 & 0 & 65,032 & $-$106,640 & $-$543,273 \\
+4 & 1,150 & 251,807 & 238,917 & 12,891 & 0 & 65,372 & $-$52,481 & $-$576,625 \\
+5 & 1,300 & 292,383 & 248,551 & 43,832 & 0 & 48,150 & $-$4,318 & $-$579,076 \\
+6 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$563,751 \\
+7 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$550,068 \\
+8 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$537,851 \\
+9 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$526,944 \\
+10 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & $-$185,372 & 246,031 & $-$447,728 \\
 \bottomrule
 \end{tabular}}
 }
@@ -1333,17 +1333,17 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
-0 & 0 & 0 & 0 & 0 & 0 & 120,049 & $-$120,049 & $-$120,049 \\
-1 & 250 & 31,500 & 112,263 & $-$80,763 & 0 & 127,089 & $-$207,852 & $-$305,631 \\
-2 & 600 & 107,100 & 142,506 & $-$35,406 & 0 & 50,457 & $-$85,863 & $-$374,081 \\
-3 & 960 & 196,560 & 172,173 & 24,387 & 0 & 55,909 & $-$31,522 & $-$396,518 \\
-4 & 1,200 & 272,160 & 185,349 & 86,811 & 0 & 62,823 & 23,988 & $-$381,273 \\
-5 & 1,400 & 327,600 & 195,876 & 131,724 & 0 & 41,197 & 90,527 & $-$329,905 \\
-6 & 1,500 & 365,400 & 201,744 & 163,656 & 36,683 & 40,956 & 86,017 & $-$286,326 \\
-7 & 1,600 & 390,600 & 206,856 & 183,744 & 48,537 & 31,125 & 104,081 & $-$239,245 \\
-8 & 1,600 & 403,200 & 207,612 & 195,588 & 51,703 & 18,714 & 125,171 & $-$188,690 \\
-9 & 1,600 & 403,200 & 207,612 & 195,588 & 51,024 & 18,714 & 125,850 & $-$143,308 \\
-10 & 1,600 & 403,200 & 207,612 & 195,588 & 50,346 & $-$163,476 & 308,719 & $-$43,909 \\
+0 & 0 & 0 & 0 & 0 & 0 & 125,014 & $-$125,014 & $-$125,014 \\
+1 & 250 & 31,500 & 112,263 & $-$80,763 & 0 & 131,746 & $-$212,509 & $-$314,754 \\
+2 & 600 & 107,100 & 142,506 & $-$35,406 & 0 & 50,457 & $-$85,863 & $-$383,204 \\
+3 & 960 & 196,560 & 172,173 & 24,387 & 0 & 55,909 & $-$31,522 & $-$405,641 \\
+4 & 1,200 & 272,160 & 185,349 & 86,811 & 0 & 62,823 & 23,988 & $-$390,396 \\
+5 & 1,400 & 327,600 & 195,876 & 131,724 & 0 & 41,197 & 90,527 & $-$339,028 \\
+6 & 1,500 & 365,400 & 201,744 & 163,656 & 34,759 & 40,956 & 87,941 & $-$294,474 \\
+7 & 1,600 & 390,600 & 206,856 & 183,744 & 48,189 & 31,125 & 104,430 & $-$247,236 \\
+8 & 1,600 & 403,200 & 207,612 & 195,588 & 51,354 & 18,714 & 125,520 & $-$196,540 \\
+9 & 1,600 & 403,200 & 207,612 & 195,588 & 50,675 & 18,714 & 126,199 & $-$151,032 \\
+10 & 1,600 & 403,200 & 207,612 & 195,588 & 49,997 & $-$163,942 & 309,533 & $-$51,370 \\
 \bottomrule
 \end{tabular}}
 }
@@ -1357,8 +1357,8 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 \toprule
 \textbf{Escenario} & \textbf{VAN al 12\% (USD)} & \textbf{TIR} & \textbf{Recuperación} & \textbf{Margen EBITDA año 10} & \textbf{ARPU de equilibrio} \\
 \midrule
-Plan actual & $-$438,755 & $-$7.8\% & más de 10 años & 20\% & 29.85 \\
-Plan ajustado & $-$43,909 & 10.1\% & más de 10 años & 49\% & 22.05 \\
+Plan actual & $-$447,728 & $-$7.9\% & más de 10 años & 20\% & 30.05 \\
+Plan ajustado & $-$51,370 & 9.8\% & más de 10 años & 49\% & 22.22 \\
 \bottomrule
 \end{tabular}}
 \caption{Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.}
@@ -1372,7 +1372,7 @@ Plan ajustado & $-$43,909 & 10.1\% & más de 10 años & 49\% & 22.05 \\
     \label{fig:flujo}
 \end{figure}
 
-El plan ajustado mejora el VAN en unos 395,000 USD y lleva el margen EBITDA al 49\% (Tabla \ref{tab:escenarios} y Figura \ref{fig:flujo}). Su TIR es del 10.1\%, todavía menor que la tasa del 12\%, de modo que el plan ajustado por sí solo tampoco cumple el objetivo de VAN $> 0$. Es rentable si se financia a un costo menor que 10.1\%, o si el ingreso medio llega a 22.05 USD, un 11\% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla \ref{tab:competencia}).
+El plan ajustado mejora el VAN en unos 396,000 USD y lleva el margen EBITDA al 49\% (Tabla \ref{tab:escenarios} y Figura \ref{fig:flujo}). Su TIR es del 9.8\%, todavía menor que la tasa del 12\%, de modo que el plan ajustado por sí solo tampoco cumple el objetivo de VAN $> 0$. Es rentable si se financia a un costo menor que 9.8\%, o si el ingreso medio llega a 22.22 USD, un 12\% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla \ref{tab:competencia}).
 
 \subsection{Análisis de Sensibilidad}
 La Tabla \ref{tab:sensibilidad} muestra el VAN cuando cada variable cambia un 20\% hacia arriba o hacia abajo, con las demás fijas.
@@ -1384,11 +1384,11 @@ La Tabla \ref{tab:sensibilidad} muestra el VAN cuando cada variable cambia un 20
  & \multicolumn{2}{c}{\textbf{Plan actual}} & \multicolumn{2}{c}{\textbf{Plan ajustado}} \\
 \textbf{Variable} & \textbf{$-$20\%} & \textbf{+20\%} & \textbf{$-$20\%} & \textbf{+20\%} \\
 \midrule
-ARPU & $-$664,472 & $-$231,208 & $-$227,124 & 131,095 \\
-Clientes & $-$589,101 & $-$294,547 & $-$168,031 & 75,704 \\
-Nómina & $-$303,674 & $-$573,837 & 22,624 & $-$111,953 \\
-Precio del tránsito IP & $-$382,272 & $-$495,239 & $-$14,101 & $-$74,048 \\
-Inversión en red & $-$398,514 & $-$478,997 & $-$11,090 & $-$76,827 \\
+ARPU & $-$673,445 & $-$238,884 & $-$234,913 & 123,812 \\
+Clientes & $-$598,074 & $-$302,576 & $-$175,707 & 68,339 \\
+Nómina & $-$312,647 & $-$582,810 & 15,258 & $-$119,519 \\
+Precio del tránsito IP & $-$391,245 & $-$504,212 & $-$21,467 & $-$81,509 \\
+Inversión en red & $-$405,692 & $-$489,765 & $-$16,983 & $-$85,781 \\
 \bottomrule
 \end{tabular}
 \caption{Sensibilidad del VAN al 12\% (USD) a cambios de $\pm$20\% en cada variable.}
@@ -1396,9 +1396,9 @@ Inversión en red & $-$398,514 & $-$478,997 & $-$11,090 & $-$76,827 \\
 \end{table}
 
 \begin{itemize}
-    \item El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20\% más en el ingreso medio da un VAN de 131,095 USD, y un 20\% más de clientes, 75,704 USD. Por eso la encuesta de la Sección \ref{sec:encuesta} es el paso más importante antes de invertir.
+    \item El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20\% más en el ingreso medio da un VAN de 123,812 USD, y un 20\% más de clientes, 68,339 USD. Por eso la encuesta de la Sección \ref{sec:encuesta} es el paso más importante antes de invertir.
     \item La nómina es la tercera variable. En el plan ajustado, bajarla un 20\% basta para que el VAN sea positivo.
-    \item La inversión en red y el precio del tránsito pesan menos. Un error del 20\% en el presupuesto de la Sección \ref{sec:presupuesto} cambia el VAN en unos 33,000 USD.
+    \item La inversión en red y el precio del tránsito pesan menos. Un error del 20\% en el presupuesto de la Sección \ref{sec:presupuesto} cambia el VAN en unos 34,000 USD.
     \item Ninguna variable por sí sola hace rentable el plan actual. Para eso se necesitan los cambios combinados del plan ajustado.
 \end{itemize}
 
@@ -1406,7 +1406,7 @@ Inversión en red & $-$398,514 & $-$478,997 & $-$11,090 & $-$76,827 \\
 Con los supuestos actuales no se recomienda invertir según el plan descrito en el informe. La inversión se justifica si se cumplen tres condiciones:
 \begin{enumerate}
     \item adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes;
-    \item confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.1 USD, o conseguir financiamiento a menos del 10\%;
+    \item confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.3 USD, o conseguir financiamiento a menos del 9.8\%;
     \item cotizar el tránsito IP a 0.30 USD por Mbps o menos.
 \end{enumerate}
 Si la encuesta muestra una disposición a pagar menor, conviene reducir la primera fase a los sectores con mayor intención de compra y diferir la construcción del resto hasta tener clientes en lista de espera.
@@ -1418,8 +1418,8 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
     \item El uso de huellas de edificaciones derivadas de imágenes satelitales y la detección automática de la postería de CENTROSUR permitieron obtener capas georreferenciadas de domicilios y postes, que constituyen la base para ubicar las cajas NAP y trazar la red de distribución en la siguiente fase.
     \item El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON con los que la red atiende a 960 clientes, la cifra real de la meta de unos 1,000, con un enlace de tránsito IP de \SI{10}{Gbps}.
     \item El trazado poste a poste conecta las 240 cajas NAP y las 32 mufas con \SI{10.8}{km} de troncal y \SI{29.1}{km} de distribución sobre 1,126 postes de CENTROSUR. Cumple siete de los ocho objetivos de diseño, con un peor caso de presupuesto óptico de \SI{24.5}{dB}. Quedan 16 observaciones de obra para la inspección de campo (Sección \ref{sec:observaciones}), entre ellas 7 postes intermedios y 2 cruces por puente; el permiso del puente Santa Lucía es el más urgente, porque de él depende la troncal hacia el sur.
-    \item Encender 16 de los 32 sectores en el año 1 y los restantes en el año 2 reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6\% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13\% en el primer año.
-    \item Con los supuestos actuales el plan no es rentable (VAN de $-438,755$ USD al 12\%), porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 10.1\% y un VAN de $-43,909$ USD, y solo llega al equilibrio con un ingreso medio de 22.05 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
+    \item Construir 16 de los 32 sectores antes del lanzamiento y los restantes durante el primer año de operación reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6\% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13\% en el primer año.
+    \item Con los supuestos actuales el plan no es rentable (VAN de $-447,728$ USD al 12\%), porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.8\% y un VAN de $-51,370$ USD, y solo llega al equilibrio con un ingreso medio de 22.22 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
     \item La planta externa es aérea, usa postes existentes y solo requiere 7 postes nuevos, por lo que sus impactos ambientales son bajos y temporales. Los más importantes, el riesgo en el tránsito durante el tendido y los residuos electrónicos, tienen medidas concretas en el Plan de Manejo Ambiental.
     \item El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios sobre las cantidades del trazado, es de 192,440 USD sin IVA, repartidos en partes casi iguales entre las dos fases. Los vanos urbanos cortos hacen que los herrajes y accesorios pesen más que el propio cable, y la mayoría de los precios de materiales debe confirmarse con cotizaciones.
     \item La ubicación optimizada de las cajas NAP sobre la red vial mostró que 128 cajas de 8 puertos (Opción A) dejan al 10\% de las viviendas a más de \SI{150}{m} de su caja. Por ello se adoptó la Opción B: 240 cajas con splitter 1:4, una acometida mediana de \SI{71}{m} y solo el 0.9\% de las viviendas por encima del límite, sin cambiar el número de puertos PON ni el presupuesto óptico.

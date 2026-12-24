@@ -79,9 +79,9 @@ for r in ws.iter_rows(min_row=4, values_only=True):
         pre.append('\\multicolumn{6}{l}{\\textbf{%s}} \\\\' % ('Planta externa' if a == 'PLANTA EXTERNA' else 'Cabecera (Nodo PoP)'))
     elif a and str(a).startswith('R') and len(str(a)) == 3 and r[6] is not None and b and 'acometida' not in b:
         pre.append('%s & %s & %s & %s & %s & %s \\\\' % (a, esc(b), esc(r[2]), n(r[3]), n(r[6], 0), n(r[7], 0)))
-    elif b and str(b).startswith(('Subtotal', 'SUBTOTAL', 'IVA', 'TOTAL')):
+    elif b and str(b).startswith(('Subtotal', 'SUBTOTAL', 'IVA', 'TOTAL', 'Contingencia')):
         lab = {'IVA': 'IVA (15\\%)'}.get(b, b[0] + b[1:].lower() if b.isupper() else b)
-        lab = lab.replace('(nodo pop)', '(Nodo PoP)').replace('iva', 'IVA')
+        lab = lab.replace(' % ', '\\% ').replace('(nodo pop)', '(Nodo PoP)').replace('iva', 'IVA')
         bold = b.isupper()
         f = (lambda s: '\\textbf{%s}' % s) if bold else (lambda s: s)
         if b.startswith(('SUBTOTAL',)): pre.append('\\midrule')

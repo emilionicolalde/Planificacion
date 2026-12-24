@@ -28,7 +28,7 @@ ESC = {
     'Ajustado': dict(desc='Plan ajustado propuesto', arpu=21.00, cli=[250, 600, 960, 1200, 1400, 1500] + [1600] * 4,
                      dot=DOT_ADJ, wan_p=0.30, wan_min=[0, 0, 0], wan_mbps=10, otros=1800, recon=0.5, ampl4=19000, ampl6=11000),
 }
-COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99302, fase2=93137, preop=3000, mant=0.02, var=0.06,
+COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99302, fase2=93137, conting=0.05, preop=3000, mant=0.02, var=0.06,
            poste=8.83, postes1=559, postes2=1126, carga=1.35, part=0.15, ir=0.25, vida=10)
 
 
@@ -48,8 +48,8 @@ def modelo(e, **over):
     altas_n = [0] + [max(0, cli[i] - cli[i - 1]) for i in range(1, N + 1)]
     altas_r = [0] + [c['churn'] * 12 * avg[i] for i in range(1, N + 1)]
     capex = [0] * (N + 1)
-    capex[0] = c['fase1'] * e.get('k_capex', 1) + c['preop'] + nomina(e['dot'], 1) * 3 * c['carga']
-    capex[1] += c['fase2'] * e.get('k_capex', 1); capex[4] += e['ampl4']; capex[6] += e['ampl6']
+    capex[0] = c['fase1'] * (1 + c['conting']) * e.get('k_capex', 1) + c['preop'] + nomina(e['dot'], 1) * 3 * c['carga']
+    capex[1] += c['fase2'] * (1 + c['conting']) * e.get('k_capex', 1); capex[4] += e['ampl4']; capex[6] += e['ampl6']
     for i in range(N + 1): capex[i] += (altas_n[i] + altas_r[i] * e['recon']) * c['alta']
     dep = [sum(capex[:i]) / c['vida'] for i in range(N + 1)]
     fc, tax, loss, filas = [], [], 0, []
@@ -116,11 +116,11 @@ def hoja(wb, nombre, e):
            ('Arriendo de poste (USD por poste al año)', c['poste']), ('Otros gastos fijos (USD al mes)', e['otros']),
            ('Gastos variables (% de ingresos)', c['var']), ('Mantenimiento de planta externa (% de la inversión)', c['mant']),
            ('Factor de carga social sobre sueldos', c['carga']), ('Participación de trabajadores', c['part']),
-           ('Impuesto a la renta', c['ir']), ('Vida útil para depreciación (años)', c['vida'])]
+           ('Impuesto a la renta', c['ir']), ('Vida útil para depreciación (años)', c['vida']), ('Contingencia sobre la construcción', c['conting'])]
     P = {}
     for j, (t, v) in enumerate(sup):
         r = 3 + j; ws.cell(r, 1, t); ws.cell(r, 2, v).fill = Y; P[t.split(' (')[0]] = 'B%d' % r
-        if isinstance(v, float) and v < 1: ws.cell(r, 2).number_format = '0.0%' if t.startswith(('Tasa', 'Abandono', 'Gastos var', 'Mant', 'Particip', 'Impuesto')) else '0.00'
+        if isinstance(v, float) and v < 1: ws.cell(r, 2).number_format = '0.0%' if t.startswith(('Tasa', 'Abandono', 'Gastos var', 'Mant', 'Particip', 'Impuesto', 'Contingencia')) else '0.00'
     p = lambda k: '$' + P[k][0] + '$' + P[k][1:]
     # Nómina
     r0 = 25; ws.cell(r0, 1, 'Personal: sueldo mensual y dotación por año').font = B
@@ -152,7 +152,7 @@ def hoja(wb, nombre, e):
         if i == 0:
             for n in rows[1:]:
                 s(n, 0)
-            s('Inversión en red y altas', '=%s+%s+3*%s*%s%d' % (p('Inversión fase 1'), p('Gastos preoperativos: constitución y trámites'), p('Factor de carga social sobre sueldos'), L(col0 + 1), nom))
+            s('Inversión en red y altas', '=%s*(1+%s)+%s+3*%s*%s%d' % (p('Inversión fase 1'), p('Contingencia sobre la construcción'), p('Gastos preoperativos: constitución y trámites'), p('Factor de carga social sobre sueldos'), L(col0 + 1), nom))
             s('Flujo de caja neto', '=%s%d-%s%d-%s%d+%s%d' % (C, R_['EBITDA'], C, R_['Participación e impuesto a la renta'], C, R_['Inversión en red y altas'], C, R_['Valor residual']))
             s('Flujo descontado', '=%s%d/(1+%s)^%s%d' % (C, R_['Flujo de caja neto'], p('Tasa de descuento'), C, R_['Año']))
             s('Flujo descontado acumulado', '=%s%d' % (C, R_['Flujo descontado']))
@@ -178,7 +178,7 @@ def hoja(wb, nombre, e):
         s('Pérdida acumulada por amortizar', '=MAX(0,%s%d-%s%d)' % (Pv, R_['Pérdida acumulada por amortizar'], C, R_['Utilidad antes de impuestos']))
         s('Participación e impuesto a la renta', '=%s%d*(%s+(1-%s)*%s)' % (C, R_['Base imponible'], p('Participación de trabajadores'), p('Participación de trabajadores'), p('Impuesto a la renta')))
         inv = '=(%s%d+%s%d*%s)*%s' % (C, R_['Altas nuevas'], C, R_['Reposiciones por abandono'], p('Fracción del costo de alta en reposiciones'), p('Costo de alta: acometida + ONT'))
-        if i == 1: inv += '+' + p('Inversión fase 2')
+        if i == 1: inv += '+%s*(1+%s)' % (p('Inversión fase 2'), p('Contingencia sobre la construcción'))
         if i == 4: inv += '+' + p('Ampliación año 4: 3.ª OLT y segundos splitters')
         if i == 6: inv += '+' + p('Ampliación año 6: 4.ª OLT y segundos splitters')
         s('Inversión en red y altas', inv)

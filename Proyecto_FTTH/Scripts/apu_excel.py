@@ -270,7 +270,10 @@ wq.cell(r, 2, 'IVA')
 for col in 'GHI': wq.cell(r, ' GHI'.index(col) + 6, '=%s%d*%s' % (col, rS, IVA)).number_format = USD
 r += 1; wq.cell(r, 2, 'TOTAL CON IVA').font = B
 for col in 'GHI': c = wq.cell(r, ' GHI'.index(col) + 6, '=%s%d+%s%d' % (col, rS, col, r - 1)); c.font = B; c.fill = GR; c.number_format = USD
-rT = r; r += 3
+rT = r; r += 1
+wq.cell(r, 2, 'Contingencia (5 % del subtotal, sin IVA; reserva aparte del presupuesto)')
+for col in 'GHI': wq.cell(r, ' GHI'.index(col) + 6, '=%s%d*0.05' % (col, rS)).number_format = USD
+rC = r; r += 3
 wq.cell(r, 1, 'COSTO DE ALTAS DE CLIENTES (acometida y ONT, rubro R18)').font = B; r += 1
 head(wq, r, ['Rubro', 'Descripción', 'Unidad', 'PU', 'Año', 'Altas', 'Total sin IVA']); r += 1; ra0 = r
 for y in (1, 2, 3):
@@ -345,13 +348,13 @@ wr = wb.create_sheet('Resumen', 0)
 wr['A1'] = 'APU Y PRESUPUESTO REFERENCIAL — RED FTTH XGS-PON, CUENCA'; wr['A1'].font = Font(bold=True, size=15)
 wr['A2'] = 'Proyecto de la materia de Planificación. Valores en USD; los precios marcados "Por cotizar" en la hoja Insumos deben reemplazarse por cotizaciones.'
 head(wr, 4, ['Concepto', 'Fase 1', 'Fase 2', 'Total'], [46, 15, 15, 15])
-lin = [('Planta externa', sub[0]), ('Cabecera (Nodo PoP)', sub[1]), ('Subtotal construcción', rS), ('Total con IVA', rT)]
+lin = [('Planta externa', sub[0]), ('Cabecera (Nodo PoP)', sub[1]), ('Subtotal construcción', rS), ('Total con IVA', rT), ('Contingencia (5 %, sin IVA, aparte)', rC)]
 for i, (n, rr) in enumerate(lin, 5):
     wr.cell(i, 1, n)
     for j, col in enumerate('GHI', 2): wr.cell(i, j, '=Presupuesto!%s%d' % (col, rr)).number_format = USD
     if i >= 7: wr.cell(i, 1).font = B
-wr['A10'] = 'Costo por alta de cliente (R18, sin IVA)'; wr['B10'] = '=' + APU['R18']['PU']; wr['B10'].number_format = USD
-wr['A12'] = 'Hojas del libro'; wr['A12'].font = B
+wr['A11'] = 'Costo por alta de cliente (R18, sin IVA)'; wr['B11'] = '=' + APU['R18']['PU']; wr['B11'].number_format = USD
+wr['A13'] = 'Hojas del libro'; wr['A13'].font = B
 hojas = [('Presupuesto', 'Cantidades × PU por fase, con IVA, y costo de altas de clientes'),
          ('Cantidades', 'Memoria de cálculo: origen de cada cantidad en las capas de QGIS'),
          ('Cronograma_valorado', 'Presupuesto repartido en periodos de 4 semanas según el Gantt'),
@@ -360,6 +363,6 @@ hojas = [('Presupuesto', 'Cantidades × PU por fase, con IVA, y costo de altas d
          ('Mano_de_obra', 'Costo horario real (SBU 2026) y jornales por categoría'),
          ('Insumos', 'Banco de precios con estado y fuente de cada precio'),
          ('R01 a R18', 'Un APU por rubro, formato del curso: materiales, mano de obra, equipos, CD, CI, U y PU')]
-for i, (h, d) in enumerate(hojas, 13): wr.cell(i, 1, h).font = B; wr.cell(i, 2, d)
+for i, (h, d) in enumerate(hojas, 14): wr.cell(i, 1, h).font = B; wr.cell(i, 2, d)
 wb.save(OUT + 'APU_Presupuesto_FTTH.xlsx')
 print('ok', OUT + 'APU_Presupuesto_FTTH.xlsx')
