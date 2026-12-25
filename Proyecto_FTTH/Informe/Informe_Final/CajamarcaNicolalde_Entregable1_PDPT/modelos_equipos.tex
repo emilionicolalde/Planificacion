@@ -25,11 +25,14 @@ Splitters PLC, ODF, rack y conectores & Sin marca fija & Splitters según Telcor
 \end{table}
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.82\textwidth]{Imgs/Ilustracion_Equipos.png}
-    \caption{Equipos de acceso y de planta externa. Ilustraciones propias, no a escala.}
-    \label{fig:equipos}
+    \centering\footnotesize
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Router_CCR2116.jpg}\par Router de borde MikroTik CCR2116-12G-4S+\end{minipage}\hfill
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Servidor_R350.jpg}\par Servidor Dell PowerEdge (en la foto, el R350, generación anterior al R360)\end{minipage}\par\vspace{8pt}
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_UPS_3kVA.jpg}\par UPS en línea APC de 3 kVA (en la foto, un Smart-UPS SRT)\end{minipage}\hfill
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Panel_Fibra.jpg}\par Distribuidor de fibra (en la foto, un panel Panduit)\end{minipage}
+    \caption{Equipos del Nodo PoP. Fotos de la NetBox Device Type Library, de dominio público (CC0).}
+    \label{fig:equipos_pop}
 \end{figure}
 
-La Figura \ref{fig:equipos} ilustra los equipos de acceso y de planta externa. Tres puntos deben cerrarse antes de comprar. El UPS cuesta unos 100 USD más de lo presupuestado y el servidor puede superar los 2,500 USD según la memoria y los discos; la contingencia del 5\% cubre ambos casos. La ficha de la OLT anuncia alimentación doble, pero el proveedor debe confirmar que las fuentes sean redundantes y reemplazables. Y hay que probar una OLT con dos o tres ONT antes de pedir el lote completo.
+La Figura \ref{fig:equipos_pop} muestra los equipos del Nodo PoP y la Figura \ref{fig:equipos} ilustra los equipos de acceso y de planta externa. Tres puntos deben cerrarse antes de comprar. El UPS cuesta unos 100 USD más de lo presupuestado y el servidor puede superar los 2,500 USD según la memoria y los discos; la contingencia del 5\% cubre ambos casos. La ficha de la OLT anuncia alimentación doble, pero el proveedor debe confirmar que las fuentes sean redundantes y reemplazables. Y hay que probar una OLT con dos o tres ONT antes de pedir el lote completo.
 

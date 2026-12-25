@@ -38,16 +38,16 @@ for c in cods:
         if r[0] and str(r[0]).startswith('Utilidad'): sub['Up'] = r[3]; sub['U'] = r[4]
     res.append('%s & %s & %s & %s & %s & %s & %s & %s \\\\' % (c, esc(desc), esc(uni), n(sub['M']), n(sub['MO']), n(sub['EQ']), n(sub['CD']), n(sub['PU'])))
     # anexo: tabla completa
-    L = ['\\begin{table}[htbp]', '\\centering', '{\\footnotesize', '\\begin{tabularx}{\\textwidth}{Xrrrr}', '\\toprule']
+    L = ['\\begin{apu}', '\\begin{tabularx}{\\linewidth}{>{\\raggedright\\arraybackslash}Xrrrr}', '\\toprule']
     sec = None
     for r in rows:
         a = r[0]
         if a is None: continue
         a = str(a)
         if a.startswith(('A. MATERIALES', 'B. MANO', 'C. EQUIPOS')):
-            hdr = {'A': ('Unidad', 'Cantidad', 'Precio', 'Total'), 'B': ('Número', 'USD/h', 'h/u', 'Total'), 'C': ('Número', 'USD/h', 'h/u', 'Total')}[a[0]]
+            hdr = {'A': ('Un.', 'Cant.', 'Precio', 'Total'), 'B': ('N.º', 'USD/h', 'h/u', 'Total'), 'C': ('N.º', 'USD/h', 'h/u', 'Total')}[a[0]]
             if sec: L.append('\\midrule')
-            L.append('\\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} \\\\' % ((esc(a.title() if False else a),) + hdr)); L.append('\\midrule'); sec = a[0]
+            L.append('\\mbox{\\textbf{%s}} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} & \\textbf{%s} \\\\' % ((esc(a.split(',')[0]),) + hdr)); sec = a[0]
             continue
         if a.startswith('Subtotal'):
             L.append('\\multicolumn{4}{l}{\\textit{%s}} & \\textit{%s} \\\\' % (esc(a), n(r[4], 4))); continue
@@ -57,19 +57,19 @@ for c in cods:
             pct = '' if r[3] in (None, '') else '%.0f\\%%' % (100 * r[3])
             val = n(r[4], 2) if a.startswith('PRECIO') else n(r[4], 4)
             fmt = '\\textbf{%s}' if a.startswith(('COSTO', 'PRECIO')) else '%s'
-            L.append('%s & & & %s & %s \\\\' % (fmt % esc(a), pct, fmt % val)); continue
+            L.append(('\\multicolumn{3}{l}{%s} & %s & %s \\\\' % (esc(a), pct, val)) if pct else ('\\multicolumn{4}{l}{%s} & %s \\\\' % (fmt % esc(a.replace('CD = M + MO + EQ', 'CD')), fmt % val))); continue
         if sec == 'A':
             L.append('%s & %s & %s & %s & %s \\\\' % (esc(a), esc(r[1]), n(r[2], 4), n(r[3]), n(r[4], 4)))
         elif sec in 'BC':
             if a.startswith('Herramienta menor'):
-                L.append('%s & & %.0f\\%% & & %s \\\\' % (esc(a), 100 * r[2], n(r[4], 4)))
+                L.append('\\multicolumn{3}{l}{%s} & %.0f\\%% & %s \\\\' % (esc(a), 100 * r[2], n(r[4], 4)))
             else:
                 L.append('%s & %s & %s & %s & %s \\\\' % (esc(a), r[1], n(r[2]), n(r[3], 4), n(r[4], 4)))
-    L += ['\\bottomrule', '\\end{tabularx}', '}', '\\caption{APU del rubro %s: %s. Unidad: %s.}' % (c, esc(desc), esc(uni)),
-          '\\label{tab:apu_%s}' % c.lower(), '\\end{table}', '']
+    L += ['\\bottomrule', '\\end{tabularx}', '\\caption{APU %s: %s. Unidad: %s.}' % (c, esc(desc), esc(uni)),
+          '\\label{tab:apu_%s}' % c.lower(), '\\end{apu}', '']
     anexo.append('\n'.join(L))
 open(DAT + 'apu_resumen.tex', 'w').write('\n'.join(res) + '\n')
-open(DAT + 'apu_anexo.tex', 'w').write('\n'.join(anexo))
+open(DAT + 'apu_anexo.tex', 'w').write('% Generado por Scripts/apu_latex.py: no editar a mano\n\\begin{multicols}{2}\n' + '\n'.join(anexo).strip() + '\n\\end{multicols}\n')  # copiar como anexo_apu.tex junto a main.tex
 
 # --- presupuesto ---
 ws = wb['Presupuesto']; pre = []
