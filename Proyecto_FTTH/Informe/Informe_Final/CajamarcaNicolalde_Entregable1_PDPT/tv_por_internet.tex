@@ -1,0 +1,31 @@
+\subsection{Televisión por Internet como Servicio Adicional}
+\label{sec:tv}
+La red de fibra puede llevar televisión sin cable coaxial, porque el servicio viaja como tráfico IP y se ve en una aplicación del televisor o del teléfono. Hay dos formas de ofrecerla:
+\begin{itemize}
+    \item \textbf{IPTV propia:} el ISP opera la plataforma y compra los derechos de los canales. Requiere cabecera o plataforma alquilada, contratos con los programadores y un título habilitante de audio y video por suscripción, distinto del Registro SAI, que debe consultarse con ARCOTEL. Una referencia para 10,000 suscriptores suma unos 28,000 EUR mensuales entre plataforma, distribución y contenido básico \cite{iptv_costos}. Con 960 clientes ese gasto se reparte entre muy pocos abonados.
+    \item \textbf{Alianza con una plataforma autorizada:} el ISP vende o empaqueta el servicio de un tercero que ya tiene los derechos. Es lo que hace Xtrim con Zapping (Tabla \ref{tab:competencia}). No exige equipos nuevos en el Nodo PoP ni decodificador si el cliente tiene un televisor con aplicaciones.
+\end{itemize}
+
+La Tabla \ref{tab:tv} estima el efecto de la alianza sobre el plan ajustado de la Sección \ref{sec:rentabilidad}. Se parte del precio público de 5.99 USD mensuales del plan básico de Zapping en 2025 \cite{zapping_precio}, 5.21 USD sin IVA, y se supone que el ISP paga el 80\% de ese valor (4.17 USD) por suscriptor. El descuento y la adopción son supuestos que deben confirmarse con una cotización.
+
+\begin{table}[htbp]
+\centering
+{\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Forma de ofrecer la televisión} & \textbf{VAN} & \textbf{Cambio} & \textbf{Equilibrio} \\
+\midrule
+Sin televisión (plan ajustado) & $-$51,370 & -- & 22.22 \\
+Incluida sin costo para todos los clientes & $-$245,794 & $-$194,424 & 26.66 \\
+Incluida para todos, con 3 USD más en el plan & $-$112,382 & $-$61,012 & 23.66 \\
+\textbf{Opcional a 5.21 USD, contratada por el 30\%} & \textbf{$-$41,466} & \textbf{+9,904} & \textbf{21.99} \\
+\bottomrule
+\end{tabular}}
+\caption{Efecto de la televisión por internet en el VAN del plan ajustado, en USD. El equilibrio es el ingreso medio mensual por cliente que lleva el VAN a cero. Precios sin IVA; se descuenta el 6\% de contribuciones y cobranza sobre el ingreso adicional. Cálculo en \texttt{Scripts/tv\_por\_internet.py}.}
+\label{tab:tv}
+\end{table}
+
+Regalar la televisión no es viable: con 960 clientes costaría unos 4,000 USD cada mes. Se recomienda ofrecerla como \textbf{adicional opcional}, mediante alianza, a partir del segundo año. Su aporte directo es pequeño, unos 0.73 USD por suscriptor al mes, y su valor principal es comercial, porque iguala la oferta de la competencia y ayuda a retener clientes. No se incluye en el caso base hasta tener una cotización y la respuesta de ARCOTEL.
+
+En la red no hace falta ampliar equipos. Una transmisión en alta definición ocupa unos \SI{5}{Mbps}. Si el 30\% de los clientes ve televisión a la vez, el tráfico medio en la hora pico sube de 3.4 a unos \SI{4.9}{Mbps} por cliente, por debajo de los \SI{10}{Mbps} con los que se dimensiona el enlace (Tabla \ref{tab:wan}).
+

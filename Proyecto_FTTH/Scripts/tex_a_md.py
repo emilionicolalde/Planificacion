@@ -1,8 +1,9 @@
 # Convierte main.tex en informe.md conservando referencias (⟦ref:x⟧, ⟦cite:x⟧) y la bibliografía.
 # Uso: uv run --no-project --with pypandoc-binary python -I tex_a_md.py main.tex informe.md
-import re, sys, pypandoc
+import os, re, sys, pypandoc
 src, dst = sys.argv[1], sys.argv[2]
 t = open(src, encoding='utf-8').read()
+t = re.sub(r'^\\input\{([^}]+)\}', lambda m: open(os.path.join(os.path.dirname(os.path.abspath(src)), m.group(1) + '.tex'), encoding='utf-8').read(), t, flags=re.M)  # incluye los archivos de \input
 t = re.sub(r'\\(?:eq)?ref\{([^}]+)\}', r'⟦ref:\1⟧', t)
 t = re.sub(r'\\cite\{([^}]+)\}', r'⟦cite:\1⟧', t)
 t = re.sub(r'\\begin\{thebibliography\}\{[^}]*\}', r'\\begin{itemize}', t)

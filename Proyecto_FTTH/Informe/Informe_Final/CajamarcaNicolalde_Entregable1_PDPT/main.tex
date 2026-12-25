@@ -342,7 +342,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 \textbf{Plaza (canales de venta).}
 \begin{itemize}
     \item \textbf{Venta directa por sector encendido:} la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa \texttt{Asignacion\_\allowbreak OpcionB} del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
-    \item \textbf{Canales digitales:} anuncios en Facebook e Instagram segmentados al radio de \SI{1}{km} del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
+    \item \textbf{Canales digitales:} TikTok como canal principal de alcance, con videos cortos de instalaciones reales, pruebas de velocidad en vivo y testimonios de vecinos. Es la red social más usada del país, con 15.5 millones de usuarios en febrero de 2025, y concentra a los adultos de 18 a 34 años \cite{tiktok_ecuador}. Se complementa con anuncios en Facebook e Instagram segmentados al radio de \SI{1}{km} del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección. Como TikTok no garantiza una segmentación tan precisa como ese radio, cada video lleva a la página de cobertura para no vender donde no hay red.
     \item \textbf{Alianzas locales:} tiendas y negocios del barrio como puntos de referencia y de pago, y acuerdos con administradores de conjuntos residenciales y edificios.
 \end{itemize}
 
@@ -372,7 +372,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 \caption{Metas de captación. Bajas estimadas con una tasa del 1.5\% mensual sobre la base media de cada año.}
 \label{tab:captacion}
 \end{table}
-
+\input{tv_por_internet}
 \section{Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)}
 Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (unos 1,000 clientes activos, 960 en la red presupuestada, equivalentes a una penetración del 13\% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
 
@@ -411,8 +411,8 @@ Para interconectar la OLT (ubicada en el cuarto de equipos principal) con los pr
 \begin{enumerate}
     \item \textbf{Primer Nivel (Splitter 1:8 en mufa de sector):} Ubicado en una mufa de empalme sobre la postería, en el centro de cada sector PON. Deriva la fibra que llega desde la OLT hacia las cajas NAP del sector, que son entre 6 y 8.
     \item \textbf{Segundo Nivel (Splitter 1:4 en caja NAP):} Ubicado en las cajas herméticas de distribución aérea, instaladas en postes de CENTROSUR. Cada salida alimenta a un abonado mediante una acometida de fibra individual (\textit{drop cable}).
-\end{enumerate}
-Esta estructura de doble nivel (1:8 $\times$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $\times$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
+\end{enumerate} \begin{figure}[htbp] \centering \includegraphics[width=0.95\textwidth]{Imgs/Esquema_Division_Optica.png} \caption{División óptica de un puerto PON en dos niveles y cantidades totales de la red.} \label{fig:splitters} \end{figure}
+La Figura \ref{fig:splitters} muestra la división completa de un puerto. Esta estructura de doble nivel (1:8 $\times$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $\times$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
 
 Para la meta de unos 1,000 clientes se construyen 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP. Como cada caja lleva un splitter 1:4, la capacidad real de la red es de $240 \times 4 = 960$ clientes, y esa es la cifra que usan el presupuesto y el análisis de rentabilidad. El diseño detallado de la ubicación de las cajas se presenta en la Sección \ref{sec:nap}.
 
@@ -451,23 +451,23 @@ Cajas con alguna vivienda a más de \SI{150}{m} & 89 & 30 \\
 
 \textbf{Opción A (descartada):} 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10\% de las viviendas queda a más de \SI{150}{m} de su caja y la acometida mediana llega a \SI{100}{m} (Figura \ref{fig:nap_a}). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
     \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/NAP_OpcionA.png}
-    \caption{Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.}
-    \label{fig:nap_a}
-\end{figure}
+    \includegraphics[width=0.74\textwidth]{Imgs/NAP_OpcionA_Zona.png}
+    \caption{Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.} \label{fig:nap_a}
+    \par\vspace{10pt} \includegraphics[width=0.74\textwidth]{Imgs/NAP_OpcionB_Zona.png}
+    \caption{Opción B (adoptada): 240 cajas NAP codificadas \texttt{PONxx-Nyy}. Cada color corresponde a un sector PON de 6 a 8 cajas.} \label{fig:nap_b} \end{figure}
 
 \textbf{Opción B (adoptada):} 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura \ref{fig:nap_b}). El 78\% de las viviendas queda a menos de \SI{100}{m} de su caja y solo 65 viviendas (0.9\%) superan \SI{150}{m}, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con 960 clientes (12.6\% de las viviendas), cada caja atiende a 4 clientes, la capacidad de su splitter 1:4.
 
 El despliegue es progresivo: los sectores se construyen en dos fases (Sección \ref{sec:fases}) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que se llenen antes que el resto; no se cuentan en los 960 clientes ni en el presupuesto. Para superar los 960 clientes no hace falta tender cable. Las cajas presupuestadas son de 8 puertos y admiten un segundo splitter 1:4, la troncal lleva 2 hilos por sector y ninguna rama de distribución alimenta a más de 6 cajas con su cable de 12 hilos. Con un segundo puerto PON y un segundo splitter 1:8 por sector, la red puede llegar a 1,920 clientes. El costo de esa ampliación (OLT, módulos, splitters, fusiones y certificación) está en la hoja \texttt{Ampliacion} del libro de rentabilidad y se paga con las inversiones de los años 4 y 6, fuera del presupuesto de construcción.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/NAP_OpcionB.png}
-    \caption{Opción B (adoptada): 240 cajas NAP codificadas \texttt{PONxx-Nyy}. Cada color corresponde a un sector PON de 6 a 8 cajas.}
-    \label{fig:nap_b}
-\end{figure}
+% La figura de la opción B está en la misma hoja que la de la opción A (arriba).
+%
+%
+%
+%
+%
 
 \subsection{Estrategia de Despliegue por Fases}
 \label{sec:fases}
@@ -500,7 +500,7 @@ Penetración necesaria para 250 clientes & 13.0\% & 6.6\% & 3.3\% \\
     \item \textbf{8 sectores:} es la opción de menor inversión inicial, unos 138,000 USD menos que el despliegue total, y reduce el arriendo a unos 270 postes. Sin embargo, alcanzar 250 clientes exigiría una penetración del 13\% en el primer año, que es la meta del año 3. Con una penetración realista de 3 a 5\% se obtendrían entre 60 y 100 clientes. A unos 240 USD anuales por cliente, los ingresos no percibidos están entre 36,000 y 46,000 USD, más que el ahorro financiero de diferir la inversión (14,000 a 28,000 USD). Además, construir en varias etapas encarece la obra diferida en un 5 a 10\% por movilizaciones adicionales.
     \item \textbf{32 sectores:} cubre toda la zona desde el inicio, pero obliga a invertir unos 186,000 USD y a pagar el arriendo de unos 1,126 postes desde el primer mes, con una penetración del 3.3\% que deja muchas cajas NAP sin clientes durante el primer año.
     \item \textbf{16 sectores (adoptada):} los sectores PON01 a PON16, los más cercanos al Nodo PoP, se construyen antes del lanzamiento, y los sectores PON17 a PON32, durante el primer año de operación. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6\%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
-\end{itemize}
+\end{itemize} La Figura \ref{fig:fases} resume la secuencia. \begin{figure}[htbp] \centering \includegraphics[width=0.95\textwidth]{Imgs/Esquema_Fases.png} \caption{Secuencia de despliegue de los sectores y de ampliación de la capacidad.} \label{fig:fases} \end{figure}
 
 El arrendamiento de postes se calcula con la tarifa máxima regulada por ARCOTEL, 8.83 USD por poste al año \cite{arcotel_postes}; el valor final lo fija el contrato con CENTROSUR. Con 1,126 postes ocupados, el costo es de unos 9,900 USD al año. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo \texttt{fase} (1 o 2) en cada caja NAP para identificar su etapa de construcción.
 
@@ -628,7 +628,7 @@ Para garantizar una gestión ordenada, segura y escalable del tráfico de los ab
             \item \textit{VLAN 20:} Tráfico de datos de abonados residenciales (Internet de banda ancha).
             \item \textit{VLAN 30:} Tráfico corporativo / PyME (con QOS priorizado).
         \end{itemize}
-\end{itemize}
+\end{itemize} La Figura \ref{fig:topologia} reúne estos elementos en el recorrido del tráfico, desde el proveedor de tránsito hasta el cliente. \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Topologia.png} \caption{Topología lógica de la red. El segundo proveedor de tránsito es una mejora prevista, no incluida en el presupuesto.} \label{fig:topologia} \end{figure}\par \textbf{Gestión del tráfico y evaluación de MPLS.} Se evaluó usar MPLS para priorizar y separar el tráfico. El router de borde previsto lo admite por software (LDP y VPLS en RouterOS \cite{mikrotik_mpls}), pero no se adopta en el lanzamiento, porque MPLS conmuta etiquetas entre varios enrutadores y esta red tiene un solo Nodo PoP con un solo enrutador. No habría caminos alternativos que elegir, y sí más configuración, una MTU mayor en los enlaces y personal con esa formación. Con la red prevista, el mismo objetivo se cumple con herramientas más simples: \begin{itemize} \item las VLAN 10, 20 y 30 separan la gestión, los hogares y las PyME; \item la prioridad 802.1p y DSCP atiende primero la gestión y la VLAN 30 cuando el enlace WAN se congestiona; \item la asignación dinámica de ancho de banda (DBA) de la OLT garantiza una subida mínima a cada ONT; \item el límite de velocidad por plan se aplica desde el servidor RADIUS. \end{itemize} MPLS se incorporará cuando exista un segundo Nodo PoP o un anillo entre nodos, o cuando se vendan enlaces privados entre sucursales (L2VPN o L3VPN) a empresas. Antes de activarlo hay que probar en laboratorio el rendimiento del router, porque el tráfico con MPLS puede perder la aceleración por hardware.
 
 \subsection{Red Física y Arquitectura de la ODN (Optical Distribution Network)}
 La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología de red óptica pasiva simétrica de 10 Gbps (\textbf{XGS-PON}), interconectando el cuarto de equipos principal (Nodo PoP) con la zona de cobertura de \SI{267}{ha} mediante una red aérea apoyada en la postería de CENTROSUR.
@@ -645,7 +645,7 @@ La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología d
         L_{\text{total}} = 2.05(0.35) + 10.5 + 7.2 + 4(0.5) + 11(0.1) + 3 = \SI{24.5}{dB} < \SI{29}{dB}
     \end{equation}
     La holgura de \SI{4.5}{dB} asegura que la potencia recibida en las ONTs se mantenga dentro del rango de sensibilidad de recepción (entre \SI{-8}{dBm} y \SI{-27}{dBm}), garantizando una transmisión libre de errores incluso en los domicilios más alejados del Nodo PoP.
-\end{itemize}
+\end{itemize} La Figura \ref{fig:presupuesto_optico} muestra cuánto aporta cada elemento. Los dos splitters suman \SI{17.7}{dB}, el 72\% de la pérdida del peor enlace, mientras que la fibra aporta menos de \SI{1}{dB}: el límite de la red lo fija la división y no la distancia. \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Presupuesto_Optico.png} \caption{Presupuesto óptico del peor enlace (caja PON27-N2) frente al límite de la clase N1.} \label{fig:presupuesto_optico} \end{figure}
 
 \subsection{Selección y Justificación de Componentes}
 \label{sec:componentes}
@@ -697,7 +697,7 @@ NOC & Supervisión de la red y atención de fallas & Estación de monitoreo en l
 \caption{Componentes del sistema, función, especificación mínima y rubro del presupuesto.}
 \label{tab:componentes}
 \end{table}
-
+\input{modelos_equipos}
 \subsection{Trazado de la Red de Fibra Óptica}
 \label{sec:ruteo}
 La red troncal (Nodo PoP a mufas de sector) y la red de distribución (mufa a cajas NAP) se trazaron poste a poste sobre los 2,672 postes en calle de CENTROSUR, siguiendo los lineamientos de la norma de ARCOTEL (Sección \ref{sec:norma_aerea}).
@@ -741,49 +741,49 @@ Mufas fuera de postes con transformador & 0 & 0 & Cumple \\
 
 La red resultante ocupa 1,216 vanos (Figura \ref{fig:red_fibra}). De ellos, 401 son cruces aéreos junto a una esquina; este conteo incluye los vanos que pasan frente a la boca de una calle transversal. La troncal sale del Nodo PoP y cruza el río por el puente peatonal Santa Lucía, a unos \SI{180}{m} del nodo; la distribución del sector PON23 usa el puente de la Av. Max Uhle (Figura \ref{fig:red_detalle}). Las cantidades de obra se resumen en la Tabla \ref{tab:materiales_red}.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_General.png}
-    \caption{Despliegue final de la red de fibra de la Opción B (32 sectores). Troncal en tonos naranja y rojo (más oscuro a mayor número de hilos), distribución en azul (fase 1, continua) y turquesa (fase 2, discontinua), mufas de sector (rombos amarillos), mangas de derivación (círculos blancos), postes ocupados (puntos) y observaciones de obra OB-01 a OB-16 (Tabla \ref{tab:observaciones}).}
-    \label{fig:red_fibra}
-\end{figure}
+Para revisar el trazado calle por calle, las Figuras \ref{fig:red_no} a \ref{fig:red_se} dividen la zona de cobertura en cuatro cuadrantes, con un solape de unos \SI{120}{m} entre ellos. Las seis vistas comparten la leyenda de la Figura \ref{fig:red_leyenda} y conservan la resolución original, de modo que los códigos se leen al ampliar el PDF. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{Imgs/Red_Fibra_Detalle.png}
-    \caption{Detalle de la salida de la troncal desde el Nodo PoP (estrella), con las mangas de derivación MG-06, MG-09 y MG-17 y el cruce del río por el puente Santa Lucía.}
-    \label{fig:red_detalle}
+\begin{figure}[p]\vspace*{-1.3cm}\centering\footnotesize\setlength{\abovecaptionskip}{3pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_General.jpg}
+    \caption{Red completa (32 sectores) y observaciones de obra (Tabla \ref{tab:observaciones}).}\label{fig:red_fibra}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_Detalle.jpg}
+    \caption{Salida de la troncal desde el Nodo PoP (estrella) y cruce del puente Santa Lucía.}\label{fig:red_detalle}
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_NO.jpg}
+    \caption{Noroeste: sectores PON04, PON14 a PON16 y PON28 a PON32.}\label{fig:red_no}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_NE.jpg}
+    \caption{Noreste: sectores PON01, PON05 a PON07 y PON17 a PON21.}\label{fig:red_ne}
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_SO.jpg}
+    \caption{Suroeste: PON02, PON03, PON12, PON13 y PON22 a PON27; puente Max Uhle (OB-16).}\label{fig:red_so}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_SE.jpg}
+    \caption{Sureste: PON08 a PON11; puente Santa Lucía \mbox{(OB-15)}.}\label{fig:red_se}
+\end{minipage}\par\vspace{5pt}
+\includegraphics[width=\textwidth]{Imgs/Red_Leyenda.png}
+\caption{Leyenda común de las Figuras \ref{fig:red_fibra} a \ref{fig:red_se}.}\label{fig:red_leyenda}
 \end{figure}
-
-Para revisar el trazado calle por calle, las Figuras \ref{fig:red_no} a \ref{fig:red_se} muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos \SI{120}{m} entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_NO.png}
-    \caption{Despliegue final, cuadrante noroeste: mufas de los sectores PON04, PON14 a PON16 y PON28 a PON32.}
-    \label{fig:red_no}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_NE.png}
-    \caption{Despliegue final, cuadrante noreste: mufas de los sectores PON01, PON05 a PON07 y PON17 a PON21, con la salida de la troncal desde el Nodo PoP.}
-    \label{fig:red_ne}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_SO.png}
-    \caption{Despliegue final, cuadrante suroeste: mufas de los sectores PON02, PON03, PON12, PON13 y PON22 a PON27, con el cruce por el puente de la Av. Max Uhle (OB-16).}
-    \label{fig:red_so}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_SE.png}
-    \caption{Despliegue final, cuadrante sureste: mufas de los sectores PON08 a PON11, junto a la Av. 24 de Mayo, con el cruce por el puente Santa Lucía (OB-15).}
-    \label{fig:red_se}
-\end{figure}
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
 
 \begin{table}[htbp]
 \centering
@@ -1018,7 +1018,7 @@ La Tabla \ref{tab:cronograma} detalla las actividades, sus dependencias y los re
 \begin{table}[htbp]
 \centering
 {\footnotesize
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrlrrr>{\raggedright\arraybackslash}p{3.1cm}}
+\setlength{\tabcolsep}{3.5pt}\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrlrrr>{\raggedright\arraybackslash}p{3.0cm}}
 \toprule
 \textbf{ID} & \textbf{Actividad} & \textbf{Dur.} & \textbf{Pred.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Holg.} & \textbf{Recursos} \\
 \midrule
@@ -1158,7 +1158,7 @@ El plan de operación define cómo el personal de la Sección \ref{sec:organigra
     \item \textbf{Aceptación:} la potencia medida en la ONT debe quedar dentro de \SI{2}{dB} del valor calculado con el presupuesto óptico de su caja NAP.
     \item \textbf{Registro:} se registran la caja, el puerto, el splitter y la potencia medida en la ficha del cliente y en el inventario de red.
     \item \textbf{Verificación:} el área comercial llama al cliente a los 7 días para confirmar la calidad del servicio.
-\end{enumerate}
+\end{enumerate} \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Alta_Cliente.png} \caption{Proceso de alta de un cliente y responsable de cada paso.} \label{fig:alta} \end{figure}
 
 \textbf{Soporte técnico en tres niveles.}
 \begin{itemize}
@@ -1448,7 +1448,7 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
     \bibitem{centrosur_geo} Empresa Eléctrica Regional Centro Sur C.A. (CENTROSUR). \textit{Geoportal - Servicio de Redes de Distribución (capa Poste)}. Disponible en: \url{https://geoportal.centrosur.gob.ec}.
     \bibitem{arcotel_postes} Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL). \textit{Resolución Nro. ARCOTEL-2024-0253}. 2024. Disponible en: \url{https://www.arcotel.gob.ec/wp-content/uploads/2024/12/ARCOTEL-2024-0253.pdf}.
     \bibitem{bm_economia_digital} Banco Mundial. \textit{Economía Digital para América Latina y el Caribe}. Disponible en: \url{https://documents1.worldbank.org/curated/en/099028101262416449/pdf/IDU1814d30001e2a814b741bbf711771cfdc3a0b.pdf}.
-    \bibitem{telegeography_transit} TeleGeography. \textit{IP Transit Pricing in 2026: More Competition, More Price Erosion}. 2026. Disponible en: \url{https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain}.
+    \bibitem{telegeography_transit} TeleGeography. \textit{IP Transit Pricing in 2026: More Competition, More Price Erosion}. 2026. Disponible en: \url{https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain}. \bibitem{tiktok_ecuador} Diario El Mercurio, con datos de Mentinno. \textit{Usuarios de TikTok en Ecuador}. 2025. Disponible en: \url{https://elmercurio.com.ec/?p=1198486}. \bibitem{iptv_costos} S. Kerstens. \textit{White-Label IPTV for ISPs: Total Cost of Ownership Breakdown}. Disponible en: \url{https://dev.to/sander_kerstens_0582734f2/white-label-iptv-for-isps-total-cost-of-ownership-breakdown-4589} (consultado el 25 de diciembre de 2026). \bibitem{zapping_precio} Primicias. \textit{Zapping: transmisión de la LigaPro 2025 y nuevo plan Plus}. 2025. Disponible en: \url{https://www.primicias.ec/deportes/zapping-transmision-partidos-ligapro2025-nuevo-plan-plus-98827/}. \bibitem{mikrotik_mpls} MikroTik. \textit{RouterOS: MPLS Overview}. Disponible en: \url{https://help.mikrotik.com/docs/display/ROS/Mpls+Overview} (consultado el 25 de diciembre de 2026). \bibitem{vsol_olt} V-SOL. \textit{16 Port 10G Combo PON OLT V3600G2-R}. Disponible en: \url{https://www.vsolcn.com/product/16-port-10g-combo-pon-olt-v3600g2-r} (consultado el 25 de diciembre de 2026). \bibitem{vsol_ont} V-SOL. \textit{10G PON HGU ONT with 2.5GE Port and Wi-Fi 6, HG3110AX}. Disponible en: \url{https://www.vsolcn.com/product/xgspon-25ge-3ge-1pots-usb30-wifi6-hgu-ont-hg3110ax} (consultado el 25 de diciembre de 2026). \bibitem{ccr2116} MikroTik. \textit{CCR2116-12G-4S+}. Disponible en: \url{https://mikrotik.com/product/ccr2116_12g_4splus} (consultado el 25 de diciembre de 2026). \bibitem{dell_r360} Dell. \textit{PowerEdge R360 Rack Server}. Disponible en: \url{https://www.dell.com/en-us/shop/ipovw/poweredge-r360} (consultado el 25 de diciembre de 2026). \bibitem{apc_srv} Schneider Electric. \textit{APC Easy UPS SRV RM 3000VA 120V, SRV3KRA}. Disponible en: \url{https://www.se.com/pe/es/product/SRV3KRA/apc-easy-ups-srv-rm-3000va-120v} (consultado el 25 de diciembre de 2026). \bibitem{fdp420} Syscom. \textit{Caja de distribución FiberHome FDP-420E-8}. Disponible en: \url{https://syscom.mx/products/177347} (consultado el 25 de diciembre de 2026). \bibitem{lpscv48} Syscom. \textit{Cierre de empalme LinkedPRO LP-SCV-48}. Disponible en: \url{https://www.syscom.mx/producto/LP-SCV-48-LINKEDPRO-BY-EPCOM-227653.html} (consultado el 25 de diciembre de 2026). \bibitem{corning_adss} Corning. \textit{ADSS Aramid Single Jacket Cable up to 100 m span}. Disponible en: \url{https://www.corning.com/catalog/coc/documents/product-family-specifications/pfss/a/es-ES/adss-aramid-single-jacket-cable-up-to-100m-span-lt-2.3_CALA_ESS.pdf} (consultado el 25 de diciembre de 2026).
 \end{thebibliography}
 
 \clearpage

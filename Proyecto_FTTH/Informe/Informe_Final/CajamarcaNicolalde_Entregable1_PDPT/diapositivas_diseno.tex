@@ -1,0 +1,72 @@
+% Se incluye desde presentacion.tex
+\begin{frame}{División óptica en dos niveles}
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.8\textheight,keepaspectratio]{Imgs/Esquema_Division_Optica.png}
+\end{frame}
+
+\begin{frame}{¿Por qué 32 sectores?}
+  \begin{columns}[c]
+    \column{0.56\textwidth}
+    \textbf{Un sector es un puerto PON con su mufa.}
+    \begin{itemize}
+      \item \textbf{Mínimo:} $960 \div 32$ clientes por puerto $=$ 30 puertos.
+      \item \textbf{Se usan 32} porque son 2 OLT de 16 puertos, una por fase, y porque ningún sector debe quedar muy extenso.
+      \item Cada sector reúne entre 162 y 296 viviendas y tiene de 6 a 8 cajas.
+      \item La acometida mediana es de \SI{71}{m} y solo el 0.9\% de las viviendas queda a más de \SI{150}{m} de su caja.
+      \item Una falla en una mufa afecta a un solo sector.
+    \end{itemize}
+    \vspace{4pt}
+    \textbf{Al lanzamiento funcionan 16} y los otros 16 se construyen en el año 1.
+    \column{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Imgs/NAP_OpcionB_Zona.png}\\
+    {\scriptsize Cada color es un sector.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{¿Alcanza la señal? Presupuesto óptico del peor enlace}
+  \centering
+  \includegraphics[width=\textwidth]{Imgs/Esquema_Presupuesto_Optico.png}
+
+  Los dos splitters suman \SI{17.7}{dB}, el 72\% de la pérdida. La distancia casi no pesa.
+\end{frame}
+
+\begin{frame}{Recorrido del tráfico}
+  \begin{columns}[c]
+    \column{0.68\textwidth}
+    \includegraphics[width=\linewidth]{Imgs/Esquema_Topologia.png}
+    \column{0.3\textwidth}
+    {\small
+    \textbf{Gestión del tráfico}
+    \begin{itemize}
+      \item Tres VLAN separadas.
+      \item Prioridad para gestión y PyME.
+      \item Límite de velocidad por plan.
+    \end{itemize}
+    \textbf{¿Y MPLS?} Conmuta etiquetas entre varios routers y aquí hay uno solo. Se activa con un segundo nodo o al vender enlaces privados a empresas.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Equipos del Nodo PoP}
+  \centering\footnotesize
+  \begin{tabular}{@{}m{0.46\textwidth}@{\hspace{14pt}}m{0.46\textwidth}@{}}
+    \includegraphics[width=\linewidth]{Imgs/Equipo_Router_CCR2116.jpg}\par\vspace{2pt}
+    \textbf{Router de borde: MikroTik CCR2116-12G-4S+}\par Salida a internet, BGP y CGNAT. 995 USD sugeridos. &
+    \includegraphics[width=\linewidth]{Imgs/Equipo_Servidor_R350.jpg}\par\vspace{2pt}
+    \textbf{Servidor: Dell PowerEdge R360}\par RADIUS, DHCP, DNS y monitoreo. Foto del R350, la generación anterior. \\[46pt]
+    \includegraphics[width=\linewidth]{Imgs/Equipo_UPS_3kVA.jpg}\par\vspace{2pt}
+    \textbf{UPS en línea de 3 kVA: APC SRV3KRA}\par Mantiene el nodo en un corte de luz. Foto de un APC SRT de igual potencia. &
+    \includegraphics[width=\linewidth]{Imgs/Equipo_Panel_Fibra.jpg}\par\vspace{2pt}
+    \textbf{Distribuidor de fibra (ODF)}\par Ordena los 64 hilos de la troncal. Foto de un panel Panduit. \\
+  \end{tabular}
+
+  \vfill
+  {\scriptsize Modelos de referencia, sujetos a cotización. Fotos: NetBox Device Type Library (CC0).}
+\end{frame}
+
+\begin{frame}{Equipos de acceso y planta externa}
+  \centering
+  \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{Imgs/Ilustracion_Equipos.png}
+
+  {\scriptsize Ilustraciones propias, no a escala. Modelos de referencia, sujetos a cotización.}
+\end{frame}

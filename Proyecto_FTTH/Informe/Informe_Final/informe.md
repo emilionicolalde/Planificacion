@@ -1,7 +1,7 @@
 <!-- GENERADO desde main.tex con Scripts/tex_a_md.py: no editar a mano (main.tex es la fuente).
      Marcas: ⟦ref:label⟧ = \ref, ⟦cite:clave⟧ = \cite, ⟦bib:clave⟧ = \bibitem.
      Portada, preámbulo y estilos viven solo en main.tex. Unidades: en el .tex van con \SI{}{}.
-     Etiquetas existentes: sec:resumen, tab:trazabilidad, sec:zona, fig:zona, fig:zona_ampliada, tab:zonas, fig:domicilios, fig:postes, tab:competencia, tab:demanda, sec:encuesta, sec:comercializacion, tab:planes, tab:captacion, tab:wan, sec:nap, tab:opciones_nap, fig:nap_a, fig:nap_b, sec:fases, tab:fases, sec:norma_aerea, tab:matriz_ambiental, tab:pma, sec:componentes, tab:tecnologias, tab:componentes, sec:ruteo, tab:objetivos_red, fig:red_fibra, fig:red_detalle, fig:red_no, fig:red_ne, fig:red_so, fig:red_se, tab:materiales_red, sec:observaciones, tab:observaciones, sec:presupuesto, tab:volumenes, tab:apu_resumen, tab:presupuesto, sec:cronograma, tab:cronograma, fig:gantt, tab:valorado, sec:organigrama, fig:organigrama, tab:funciones, sec:operacion, tab:sla, tab:kpi, sec:rentabilidad, tab:personal, tab:flujo_base, tab:flujo_ajustado, tab:escenarios, fig:flujo, tab:sensibilidad, sec:anexo_apu, tab:apu_r01, tab:apu_r02, tab:apu_r03, tab:apu_r04, tab:apu_r05, tab:apu_r06, tab:apu_r07, tab:apu_r08, tab:apu_r09, tab:apu_r10, tab:apu_r11, tab:apu_r12, tab:apu_r13, tab:apu_r14, tab:apu_r15, tab:apu_r16, tab:apu_r17, tab:apu_r18 -->
+     Etiquetas existentes: sec:resumen, tab:trazabilidad, sec:zona, fig:zona, fig:zona_ampliada, tab:zonas, fig:domicilios, fig:postes, tab:competencia, tab:demanda, sec:encuesta, sec:comercializacion, tab:planes, tab:captacion, sec:tv, tab:tv, tab:wan, fig:splitters, sec:nap, tab:opciones_nap, fig:nap_a, fig:nap_b, sec:fases, tab:fases, fig:fases, sec:norma_aerea, tab:matriz_ambiental, tab:pma, fig:topologia, fig:presupuesto_optico, sec:componentes, tab:tecnologias, tab:componentes, tab:modelos, fig:equipos, sec:ruteo, tab:objetivos_red, fig:red_fibra, fig:red_detalle, fig:red_no, fig:red_ne, fig:red_so, fig:red_se, fig:red_leyenda, tab:materiales_red, sec:observaciones, tab:observaciones, sec:presupuesto, tab:volumenes, tab:apu_resumen, tab:presupuesto, sec:cronograma, tab:cronograma, fig:gantt, tab:valorado, sec:organigrama, fig:organigrama, tab:funciones, sec:operacion, fig:alta, tab:sla, tab:kpi, sec:rentabilidad, tab:personal, tab:flujo_base, tab:flujo_ajustado, tab:escenarios, fig:flujo, tab:sensibilidad, sec:anexo_apu, tab:apu_r01, tab:apu_r02, tab:apu_r03, tab:apu_r04, tab:apu_r05, tab:apu_r06, tab:apu_r07, tab:apu_r08, tab:apu_r09, tab:apu_r10, tab:apu_r11, tab:apu_r12, tab:apu_r13, tab:apu_r14, tab:apu_r15, tab:apu_r16, tab:apu_r17, tab:apu_r18 -->
 
 # Plan de Gestión del Proyecto (Metodología PMI)
 
@@ -342,7 +342,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 
 - **Venta directa por sector encendido:** la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa `Asignacion_``OpcionB` del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
 
-- **Canales digitales:** anuncios en Facebook e Instagram segmentados al radio de 1 km del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
+- **Canales digitales:** TikTok como canal principal de alcance, con videos cortos de instalaciones reales, pruebas de velocidad en vivo y testimonios de vecinos. Es la red social más usada del país, con 15.5 millones de usuarios en febrero de 2025, y concentra a los adultos de 18 a 34 años ⟦cite:tiktok_ecuador⟧. Se complementa con anuncios en Facebook e Instagram segmentados al radio de 1 km del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección. Como TikTok no garantiza una segmentación tan precisa como ese radio, cada video lleva a la página de cobertura para no vender donde no hay red.
 
 - **Alianzas locales:** tiendas y negocios del barrio como puntos de referencia y de pago, y acuerdos con administradores de conjuntos residenciales y edificios.
 
@@ -371,6 +371,33 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 Metas de captación. Bajas estimadas con una tasa del 1.5% mensual sobre la base media de cada año.
 
 </div>
+
+## Televisión por Internet como Servicio Adicional
+
+La red de fibra puede llevar televisión sin cable coaxial, porque el servicio viaja como tráfico IP y se ve en una aplicación del televisor o del teléfono. Hay dos formas de ofrecerla:
+
+- **IPTV propia:** el ISP opera la plataforma y compra los derechos de los canales. Requiere cabecera o plataforma alquilada, contratos con los programadores y un título habilitante de audio y video por suscripción, distinto del Registro SAI, que debe consultarse con ARCOTEL. Una referencia para 10,000 suscriptores suma unos 28,000 EUR mensuales entre plataforma, distribución y contenido básico ⟦cite:iptv_costos⟧. Con 960 clientes ese gasto se reparte entre muy pocos abonados.
+
+- **Alianza con una plataforma autorizada:** el ISP vende o empaqueta el servicio de un tercero que ya tiene los derechos. Es lo que hace Xtrim con Zapping (Tabla ⟦ref:tab:competencia⟧). No exige equipos nuevos en el Nodo PoP ni decodificador si el cliente tiene un televisor con aplicaciones.
+
+La Tabla ⟦ref:tab:tv⟧ estima el efecto de la alianza sobre el plan ajustado de la Sección ⟦ref:sec:rentabilidad⟧. Se parte del precio público de 5.99 USD mensuales del plan básico de Zapping en 2025 ⟦cite:zapping_precio⟧, 5.21 USD sin IVA, y se supone que el ISP paga el 80% de ese valor (4.17 USD) por suscriptor. El descuento y la adopción son supuestos que deben confirmarse con una cotización.
+
+<div id="tab:tv">
+
+| **Forma de ofrecer la televisión** | **VAN** | **Cambio** | **Equilibrio** |
+|:---|---:|---:|---:|
+| Sin televisión (plan ajustado) | $`-`$<!-- -->51,370 | – | 22.22 |
+| Incluida sin costo para todos los clientes | $`-`$<!-- -->245,794 | $`-`$<!-- -->194,424 | 26.66 |
+| Incluida para todos, con 3 USD más en el plan | $`-`$<!-- -->112,382 | $`-`$<!-- -->61,012 | 23.66 |
+| **Opcional a 5.21 USD, contratada por el 30%** | **$`-`$<!-- -->41,466** | **+9,904** | **21.99** |
+
+Efecto de la televisión por internet en el VAN del plan ajustado, en USD. El equilibrio es el ingreso medio mensual por cliente que lleva el VAN a cero. Precios sin IVA; se descuenta el 6% de contribuciones y cobranza sobre el ingreso adicional. Cálculo en `Scripts/tv_por_internet.py`.
+
+</div>
+
+Regalar la televisión no es viable: con 960 clientes costaría unos 4,000 USD cada mes. Se recomienda ofrecerla como **adicional opcional**, mediante alianza, a partir del segundo año. Su aporte directo es pequeño, unos 0.73 USD por suscriptor al mes, y su valor principal es comercial, porque iguala la oferta de la competencia y ayuda a retener clientes. No se incluye en el caso base hasta tener una cotización y la respuesta de ARCOTEL.
+
+En la red no hace falta ampliar equipos. Una transmisión en alta definición ocupa unos 5 Mbps. Si el 30% de los clientes ve televisión a la vez, el tráfico medio en la hora pico sube de 3.4 a unos 4.9 Mbps por cliente, por debajo de los 10 Mbps con los que se dimensiona el enlace (Tabla ⟦ref:tab:wan⟧).
 
 # Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)
 
@@ -414,7 +441,12 @@ Para interconectar la OLT (ubicada en el cuarto de equipos principal) con los pr
 
 2.  **Segundo Nivel (Splitter 1:4 en caja NAP):** Ubicado en las cajas herméticas de distribución aérea, instaladas en postes de CENTROSUR. Cada salida alimenta a un abonado mediante una acometida de fibra individual (*drop cable*).
 
-Esta estructura de doble nivel (1:8 $`\times`$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $`\times`$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
+<figure id="fig:splitters" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Division_Optica.png" style="width:95.0%" alt="image" /></p>
+<figcaption>División óptica de un puerto PON en dos niveles y cantidades totales de la red.</figcaption>
+</figure>
+
+La Figura ⟦ref:fig:splitters⟧ muestra la división completa de un puerto. Esta estructura de doble nivel (1:8 $`\times`$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $`\times`$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
 
 Para la meta de unos 1,000 clientes se construyen 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP. Como cada caja lleva un splitter 1:4, la capacidad real de la red es de $`240 \times 4 = 960`$ clientes, y esa es la cifra que usan el presupuesto y el análisis de rentabilidad. El diseño detallado de la ubicación de las cajas se presenta en la Sección ⟦ref:sec:nap⟧.
 
@@ -452,19 +484,15 @@ Comparación de las alternativas de ubicación de cajas NAP sobre 7,592 vivienda
 
 **Opción A (descartada):** 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10% de las viviendas queda a más de 150 m de su caja y la acometida mediana llega a 100 m (Figura ⟦ref:fig:nap_a⟧). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
-<figure id="fig:nap_a" data-latex-placement="htbp">
-<img src="Imgs/NAP_OpcionA.png" style="width:85.0%" />
-<figcaption>Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.</figcaption>
+<figure id="fig:nap_b" data-latex-placement="p">
+<img src="Imgs/NAP_OpcionA_Zona.png" style="width:74.0%" />
+<img src="Imgs/NAP_OpcionB_Zona.png" style="width:74.0%" />
+<figcaption>Opción B (adoptada): 240 cajas NAP codificadas <code>PONxx-Nyy</code>. Cada color corresponde a un sector PON de 6 a 8 cajas.</figcaption>
 </figure>
 
 **Opción B (adoptada):** 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura ⟦ref:fig:nap_b⟧). El 78% de las viviendas queda a menos de 100 m de su caja y solo 65 viviendas (0.9%) superan 150 m, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con 960 clientes (12.6% de las viviendas), cada caja atiende a 4 clientes, la capacidad de su splitter 1:4.
 
 El despliegue es progresivo: los sectores se construyen en dos fases (Sección ⟦ref:sec:fases⟧) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que se llenen antes que el resto; no se cuentan en los 960 clientes ni en el presupuesto. Para superar los 960 clientes no hace falta tender cable. Las cajas presupuestadas son de 8 puertos y admiten un segundo splitter 1:4, la troncal lleva 2 hilos por sector y ninguna rama de distribución alimenta a más de 6 cajas con su cable de 12 hilos. Con un segundo puerto PON y un segundo splitter 1:8 por sector, la red puede llegar a 1,920 clientes. El costo de esa ampliación (OLT, módulos, splitters, fusiones y certificación) está en la hoja `Ampliacion` del libro de rentabilidad y se paga con las inversiones de los años 4 y 6, fuera del presupuesto de construcción.
-
-<figure id="fig:nap_b" data-latex-placement="htbp">
-<img src="Imgs/NAP_OpcionB.png" style="width:85.0%" />
-<figcaption>Opción B (adoptada): 240 cajas NAP codificadas <code>PONxx-Nyy</code>. Cada color corresponde a un sector PON de 6 a 8 cajas.</figcaption>
-</figure>
 
 ## Estrategia de Despliegue por Fases
 
@@ -493,6 +521,13 @@ Comparación de estrategias de despliegue en el año 1. Costos calculados con lo
 - **32 sectores:** cubre toda la zona desde el inicio, pero obliga a invertir unos 186,000 USD y a pagar el arriendo de unos 1,126 postes desde el primer mes, con una penetración del 3.3% que deja muchas cajas NAP sin clientes durante el primer año.
 
 - **16 sectores (adoptada):** los sectores PON01 a PON16, los más cercanos al Nodo PoP, se construyen antes del lanzamiento, y los sectores PON17 a PON32, durante el primer año de operación. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
+
+La Figura ⟦ref:fig:fases⟧ resume la secuencia.
+
+<figure id="fig:fases" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Fases.png" style="width:95.0%" alt="image" /></p>
+<figcaption>Secuencia de despliegue de los sectores y de ampliación de la capacidad.</figcaption>
+</figure>
 
 El arrendamiento de postes se calcula con la tarifa máxima regulada por ARCOTEL, 8.83 USD por poste al año ⟦cite:arcotel_postes⟧; el valor final lo fija el contrato con CENTROSUR. Con 1,126 postes ocupados, el costo es de unos 9,900 USD al año. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo `fase` (1 o 2) en cada caja NAP para identificar su etapa de construcción.
 
@@ -619,6 +654,25 @@ Para garantizar una gestión ordenada, segura y escalable del tráfico de los ab
 
   - *VLAN 30:* Tráfico corporativo / PyME (con QOS priorizado).
 
+La Figura ⟦ref:fig:topologia⟧ reúne estos elementos en el recorrido del tráfico, desde el proveedor de tránsito hasta el cliente.
+
+<figure id="fig:topologia" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Topologia.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Topología lógica de la red. El segundo proveedor de tránsito es una mejora prevista, no incluida en el presupuesto.</figcaption>
+</figure>
+
+**Gestión del tráfico y evaluación de MPLS.** Se evaluó usar MPLS para priorizar y separar el tráfico. El router de borde previsto lo admite por software (LDP y VPLS en RouterOS ⟦cite:mikrotik_mpls⟧), pero no se adopta en el lanzamiento, porque MPLS conmuta etiquetas entre varios enrutadores y esta red tiene un solo Nodo PoP con un solo enrutador. No habría caminos alternativos que elegir, y sí más configuración, una MTU mayor en los enlaces y personal con esa formación. Con la red prevista, el mismo objetivo se cumple con herramientas más simples:
+
+- las VLAN 10, 20 y 30 separan la gestión, los hogares y las PyME;
+
+- la prioridad 802.1p y DSCP atiende primero la gestión y la VLAN 30 cuando el enlace WAN se congestiona;
+
+- la asignación dinámica de ancho de banda (DBA) de la OLT garantiza una subida mínima a cada ONT;
+
+- el límite de velocidad por plan se aplica desde el servidor RADIUS.
+
+MPLS se incorporará cuando exista un segundo Nodo PoP o un anillo entre nodos, o cuando se vendan enlaces privados entre sucursales (L2VPN o L3VPN) a empresas. Antes de activarlo hay que probar en laboratorio el rendimiento del router, porque el tráfico con MPLS puede perder la aceleración por hardware.
+
 ## Red Física y Arquitectura de la ODN (Optical Distribution Network)
 
 La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología de red óptica pasiva simétrica de 10 Gbps (**XGS-PON**), interconectando el cuarto de equipos principal (Nodo PoP) con la zona de cobertura de 267 ha mediante una red aérea apoyada en la postería de CENTROSUR.
@@ -638,6 +692,13 @@ La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología d
   \end{equation}
   ```
   La holgura de 4.5 dB asegura que la potencia recibida en las ONTs se mantenga dentro del rango de sensibilidad de recepción (entre −8 dBm y −27 dBm), garantizando una transmisión libre de errores incluso en los domicilios más alejados del Nodo PoP.
+
+La Figura ⟦ref:fig:presupuesto_optico⟧ muestra cuánto aporta cada elemento. Los dos splitters suman 17.7 dB, el 72% de la pérdida del peor enlace, mientras que la fibra aporta menos de 1 dB: el límite de la red lo fija la división y no la distancia.
+
+<figure id="fig:presupuesto_optico" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Presupuesto_Optico.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Presupuesto óptico del peor enlace (caja PON27-N2) frente al límite de la clase N1.</figcaption>
+</figure>
 
 ## Selección y Justificación de Componentes
 
@@ -681,6 +742,34 @@ Componentes del sistema, función, especificación mínima y rubro del presupues
 
 </div>
 
+**Marcas y modelos de referencia.** La Tabla ⟦ref:tab:modelos⟧ propone una marca y un modelo comercial para cada componente. Se eligieron con tres criterios: cumplir la especificación mínima de la Tabla ⟦ref:tab:componentes⟧, acercarse al precio usado en el presupuesto y usar OLT y ONT del mismo fabricante para evitar problemas de compatibilidad. Son la base para pedir cotizaciones. El Plan de Adquisiciones exige dos proveedores, de modo que se acepta un equipo equivalente que cumpla lo mismo.
+
+<div id="tab:modelos">
+
+| **Componente** |  **Marca y modelo** |  **Características que lo justifican** |  **Precio usado** |  **Precio publicado** |
+|:---|:---|:---|:---|:---|
+| OLT (2) |  V-SOL V3600G2-R ⟦cite:vsol_olt⟧ |  puertos combo XGS-PON y GPON, 4 enlaces de 25 Gbps y 1 de 100 Gbps, chasis de 1U | ,000 | ,500 a 3,000 en equipos similares |
+| ONT |  V-SOL HG3110AX ⟦cite:vsol_ont⟧ |  XGS-PON, Wi-Fi 6, 1 puerto de 2.5 Gbps y 3 de 1 Gbps, TR-069 |  |  a 60 al por mayor en equipos similares |
+| Router de borde |  MikroTik CCR2116-12G-4S+ ⟦cite:ccr2116⟧ |  núcleos, 4 puertos SFP+ de 10 Gbps (2 OLT, tránsito y 1 libre), doble fuente | ,000 |  sugerido por el fabricante |
+| Servidor |  Dell PowerEdge R360 ⟦cite:dell_r360⟧ |  Rack de 1U, un procesador Xeon E, administración remota iDRAC | ,500 | ,527 a 4,399 según la configuración |
+| Software de gestión |  Proxmox VE, FreeRADIUS, Unbound y Zabbix |  Virtualización, autenticación, DNS caché y monitoreo, todos de código abierto |  Sin licencia |  Gratuito; el soporte es opcional |
+| UPS |  APC Easy UPS SRV3KRA ⟦cite:apc_srv⟧ |  En línea de doble conversión, 3 kVA y 2,400 W, 120 V, rack de 2U |  |  Unos 1,000 en Ecuador |
+| Caja NAP |  FiberHome FDP-420E-8 ⟦cite:fdp420⟧ |  IP65, 8 salidas SC/APC, espacio para 2 splitters 1:4, como exige la ampliación |  |  Por cotizar |
+| Mufa de sector |  LinkedPRO LP-SCV-48 ⟦cite:lpscv48⟧ |  Domo IP68, 48 empalmes, montaje en poste, admite splitter en bandeja |  |  Por cotizar |
+| Cable ADSS |  Corning ADSS de chaqueta sencilla ⟦cite:corning_adss⟧ |  Vano de hasta 100 m, hasta 96 fibras; los vanos del proyecto miden 33 m en promedio |  a 2.10 /m |  Por cotizar |
+| Splitters PLC, ODF, rack y conectores |  Sin marca fija |  Splitters según Telcordia GR-1209 y GR-1221; ODF de 96 puertos SC/APC; rack de 42U |  Banco de precios |  Por cotizar |
+
+Marcas y modelos de referencia, con el precio unitario del presupuesto y el publicado, en USD (consulta de diciembre de 2026).
+
+</div>
+
+<figure id="fig:equipos" data-latex-placement="htbp">
+<img src="Imgs/Ilustracion_Equipos.png" style="width:82.0%" />
+<figcaption>Equipos de acceso y de planta externa. Ilustraciones propias, no a escala.</figcaption>
+</figure>
+
+La Figura ⟦ref:fig:equipos⟧ ilustra los equipos de acceso y de planta externa. Tres puntos deben cerrarse antes de comprar. El UPS cuesta unos 100 USD más de lo presupuestado y el servidor puede superar los 2,500 USD según la memoria y los discos; la contingencia del 5% cubre ambos casos. La ficha de la OLT anuncia alimentación doble, pero el proveedor debe confirmar que las fuentes sean redundantes y reemplazables. Y hay que probar una OLT con dos o tres ONT antes de pedir el lote completo.
+
 ## Trazado de la Red de Fibra Óptica
 
 La red troncal (Nodo PoP a mufas de sector) y la red de distribución (mufa a cajas NAP) se trazaron poste a poste sobre los 2,672 postes en calle de CENTROSUR, siguiendo los lineamientos de la norma de ARCOTEL (Sección ⟦ref:sec:norma_aerea⟧).
@@ -722,36 +811,29 @@ Objetivos de diseño del trazado de la red de fibra y su verificación.
 
 La red resultante ocupa 1,216 vanos (Figura ⟦ref:fig:red_fibra⟧). De ellos, 401 son cruces aéreos junto a una esquina; este conteo incluye los vanos que pasan frente a la boca de una calle transversal. La troncal sale del Nodo PoP y cruza el río por el puente peatonal Santa Lucía, a unos 180 m del nodo; la distribución del sector PON23 usa el puente de la Av. Max Uhle (Figura ⟦ref:fig:red_detalle⟧). Las cantidades de obra se resumen en la Tabla ⟦ref:tab:materiales_red⟧.
 
-<figure id="fig:red_fibra" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_General.png" />
-<figcaption>Despliegue final de la red de fibra de la Opción B (32 sectores). Troncal en tonos naranja y rojo (más oscuro a mayor número de hilos), distribución en azul (fase 1, continua) y turquesa (fase 2, discontinua), mufas de sector (rombos amarillos), mangas de derivación (círculos blancos), postes ocupados (puntos) y observaciones de obra OB-01 a OB-16 (Tabla ⟦ref:tab:observaciones⟧).</figcaption>
-</figure>
+Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ dividen la zona de cobertura en cuatro cuadrantes, con un solape de unos 120 m entre ellos. Las seis vistas comparten la leyenda de la Figura ⟦ref:fig:red_leyenda⟧ y conservan la resolución original, de modo que los códigos se leen al ampliar el PDF. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
 
-<figure id="fig:red_detalle" data-latex-placement="htbp">
-<img src="Imgs/Red_Fibra_Detalle.png" style="width:95.0%" />
-<figcaption>Detalle de la salida de la troncal desde el Nodo PoP (estrella), con las mangas de derivación MG-06, MG-09 y MG-17 y el cruce del río por el puente Santa Lucía.</figcaption>
-</figure>
-
-Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos 120 m entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
-
-<figure id="fig:red_no" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_NO.png" />
-<figcaption>Despliegue final, cuadrante noroeste: mufas de los sectores PON04, PON14 a PON16 y PON28 a PON32.</figcaption>
-</figure>
-
-<figure id="fig:red_ne" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_NE.png" />
-<figcaption>Despliegue final, cuadrante noreste: mufas de los sectores PON01, PON05 a PON07 y PON17 a PON21, con la salida de la troncal desde el Nodo PoP.</figcaption>
-</figure>
-
-<figure id="fig:red_so" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_SO.png" />
-<figcaption>Despliegue final, cuadrante suroeste: mufas de los sectores PON02, PON03, PON12, PON13 y PON22 a PON27, con el cruce por el puente de la Av. Max Uhle (OB-16).</figcaption>
-</figure>
-
-<figure id="fig:red_se" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_SE.png" />
-<figcaption>Despliegue final, cuadrante sureste: mufas de los sectores PON08 a PON11, junto a la Av. 24 de Mayo, con el cruce por el puente Santa Lucía (OB-15).</figcaption>
+<figure id="fig:red_leyenda" data-latex-placement="p">
+<div class="minipage">
+<img src="Imgs/Red_Mapa_General.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_Detalle.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_NO.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_NE.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_SO.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_SE.jpg" style="width:86.0%" />
+</div>
+<img src="Imgs/Red_Leyenda.png" />
+<figcaption>Leyenda común de las Figuras ⟦ref:fig:red_fibra⟧ a ⟦ref:fig:red_se⟧.</figcaption>
 </figure>
 
 <div id="tab:materiales_red">
@@ -1334,6 +1416,11 @@ El plan de operación define cómo el personal de la Sección ⟦ref:sec:organig
 
 7.  **Verificación:** el área comercial llama al cliente a los 7 días para confirmar la calidad del servicio.
 
+<figure id="fig:alta" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Alta_Cliente.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Proceso de alta de un cliente y responsable de cada paso.</figcaption>
+</figure>
+
 **Soporte técnico en tres niveles.**
 
 - **Nivel 1:** los agentes atienden por teléfono, WhatsApp y redes sociales de lunes a sábado de 08:00 a 20:00. Registran el ticket y resuelven problemas básicos como la configuración del Wi-Fi o el reinicio de la ONT.
@@ -1773,6 +1860,30 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 - ⟦bib:bm_economia_digital⟧ Banco Mundial. *Economía Digital para América Latina y el Caribe*. Disponible en: <https://documents1.worldbank.org/curated/en/099028101262416449/pdf/IDU1814d30001e2a814b741bbf711771cfdc3a0b.pdf>.
 
 - ⟦bib:telegeography_transit⟧ TeleGeography. *IP Transit Pricing in 2026: More Competition, More Price Erosion*. 2026. Disponible en: <https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain>.
+
+- ⟦bib:tiktok_ecuador⟧ Diario El Mercurio, con datos de Mentinno. *Usuarios de TikTok en Ecuador*. 2025. Disponible en: <https://elmercurio.com.ec/?p=1198486>.
+
+- ⟦bib:iptv_costos⟧ S. Kerstens. *White-Label IPTV for ISPs: Total Cost of Ownership Breakdown*. Disponible en: <https://dev.to/sander_kerstens_0582734f2/white-label-iptv-for-isps-total-cost-of-ownership-breakdown-4589> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:zapping_precio⟧ Primicias. *Zapping: transmisión de la LigaPro 2025 y nuevo plan Plus*. 2025. Disponible en: <https://www.primicias.ec/deportes/zapping-transmision-partidos-ligapro2025-nuevo-plan-plus-98827/>.
+
+- ⟦bib:mikrotik_mpls⟧ MikroTik. *RouterOS: MPLS Overview*. Disponible en: <https://help.mikrotik.com/docs/display/ROS/Mpls+Overview> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:vsol_olt⟧ V-SOL. *16 Port 10G Combo PON OLT V3600G2-R*. Disponible en: <https://www.vsolcn.com/product/16-port-10g-combo-pon-olt-v3600g2-r> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:vsol_ont⟧ V-SOL. *10G PON HGU ONT with 2.5GE Port and Wi-Fi 6, HG3110AX*. Disponible en: <https://www.vsolcn.com/product/xgspon-25ge-3ge-1pots-usb30-wifi6-hgu-ont-hg3110ax> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:ccr2116⟧ MikroTik. *CCR2116-12G-4S+*. Disponible en: <https://mikrotik.com/product/ccr2116_12g_4splus> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:dell_r360⟧ Dell. *PowerEdge R360 Rack Server*. Disponible en: <https://www.dell.com/en-us/shop/ipovw/poweredge-r360> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:apc_srv⟧ Schneider Electric. *APC Easy UPS SRV RM 3000VA 120V, SRV3KRA*. Disponible en: <https://www.se.com/pe/es/product/SRV3KRA/apc-easy-ups-srv-rm-3000va-120v> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:fdp420⟧ Syscom. *Caja de distribución FiberHome FDP-420E-8*. Disponible en: <https://syscom.mx/products/177347> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:lpscv48⟧ Syscom. *Cierre de empalme LinkedPRO LP-SCV-48*. Disponible en: <https://www.syscom.mx/producto/LP-SCV-48-LINKEDPRO-BY-EPCOM-227653.html> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:corning_adss⟧ Corning. *ADSS Aramid Single Jacket Cable up to 100 m span*. Disponible en: <https://www.corning.com/catalog/coc/documents/product-family-specifications/pfss/a/es-ES/adss-aramid-single-jacket-cable-up-to-100m-span-lt-2.3_CALA_ESS.pdf> (consultado el 25 de diciembre de 2026).
 
 # Análisis de Precios Unitarios por Rubro
 
