@@ -16,12 +16,12 @@
 \usepackage{colortbl}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{multirow}
+\usepackage{multirow,multicol}
 \usepackage{hyperref}
 \usepackage{amsmath}
 \usepackage{siunitx}
 
-% Configuración de hipervínculos
+\makeatletter\newenvironment{apu}{\noindent\begin{minipage}{\columnwidth}\let\normalsize\footnotesize\scriptsize\def\@captype{table}\setlength{\abovecaptionskip}{3pt}\setlength{\tabcolsep}{2.5pt}\setlength{\aboverulesep}{0.8pt}\setlength{\belowrulesep}{0.8pt}\renewcommand{\arraystretch}{0.92}}{\end{minipage}\par\vspace{7pt plus 8pt}}\makeatother % tablas del anexo
 \hypersetup{
     colorlinks=true,
     linkcolor=blue!70!black,
@@ -34,7 +34,7 @@
 \titleformat{\subsection}{\large\bfseries\color{blue!60!black}}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
 
-\setlength{\emergencystretch}{2em} % evita líneas que se salen del margen por nombres largos
+\setlength{\emergencystretch}{2em}\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}\setcounter{totalnumber}{5}\setcounter{topnumber}{3} % evita líneas fuera del margen y páginas solo con figuras
 \begin{document}
 
 % Portada
@@ -62,17 +62,17 @@
 \section*{Resumen Ejecutivo}
 \addcontentsline{toc}{section}{Resumen Ejecutivo}
 \label{sec:resumen}
-Este informe presenta el diseño técnico, el presupuesto y el plan de negocios de un proveedor de internet por fibra óptica hasta el hogar (FTTH) para un sector urbano de Cuenca, con una meta de 1,000 clientes en el tercer año de operación.
+Este informe presenta el diseño técnico, el presupuesto y el plan de negocios de un proveedor de internet por fibra óptica hasta el hogar (FTTH) para un sector urbano de Cuenca, con una meta de unos 1,000 clientes en el tercer año de operación. La red presupuestada tiene 960 puertos de cliente, de modo que la meta se calcula con 960 clientes reales.
 
-\textbf{Mercado.} La zona de cobertura tiene \SI{267}{ha} y unas 7,592 viviendas, servidas por postería de CENTROSUR. En ella ya compiten ETAPA, Netlife y Xtrim, con planes de fibra de 350 a \SI{850}{Mbps} por unos 15 a 26 USD al mes sin IVA. El proyecto entra con planes de 400 y \SI{800}{Mbps} y \SI{1}{Gbps} para PyMEs, con un ingreso medio por cliente de 19.89 USD sin IVA, y prevé 250, 600 y 1,000 clientes en los años 1 a 3, es decir, una penetración del 13\% al final del año 3.
+\textbf{Mercado.} La zona de cobertura tiene \SI{267}{ha} y unas 7,592 viviendas, servidas por postería de CENTROSUR. En ella ya compiten ETAPA, Netlife y Xtrim, con planes de fibra de 350 a \SI{850}{Mbps} por unos 15 a 26 USD al mes sin IVA. El proyecto entra con planes de 400 y \SI{800}{Mbps} y \SI{1}{Gbps} para PyMEs, con un ingreso medio por cliente de 19.89 USD sin IVA, y prevé 250, 600 y 960 clientes en los años 1 a 3, es decir, una penetración del 13\% al final del año 3.
 
-\textbf{Diseño técnico.} La red usa XGS-PON simétrico de \SI{10}{Gbps}, con división 1:32 en dos niveles (1:8 en 32 mufas de sector y 1:4 en 240 cajas NAP). El trazado, hecho en QGIS sobre los postes de CENTROSUR, suma unos \SI{39.8}{km} de cable ADSS, con 16 observaciones de obra (vanos largos, cruces de media tensión y dos puentes). El peor enlace tiene \SI{24.5}{dB} de pérdida, dentro de los \SI{29}{dB} de la clase N1. Una OLT de 16 puertos y un enlace de tránsito IP de 5 a \SI{10}{Gbps} cubren la demanda de los tres primeros años.
+\textbf{Diseño técnico.} La red usa XGS-PON simétrico de \SI{10}{Gbps}, con división 1:32 en dos niveles (1:8 en 32 mufas de sector y 1:4 en 240 cajas NAP). El trazado, hecho en QGIS sobre los postes de CENTROSUR, suma unos \SI{39.8}{km} de cable ADSS, con 16 observaciones de obra (vanos largos, cruces a media cuadra, tramos fuera del corredor vial y dos puentes). El peor enlace tiene \SI{24.5}{dB} de pérdida, dentro de los \SI{29}{dB} de la clase N1. Dos OLT de 16 puertos, una por fase, y un enlace de tránsito IP de 5 a \SI{10}{Gbps} cubren la demanda de los tres primeros años.
 
-\textbf{Inversión y plazo.} El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios, es de 192,440 USD sin IVA (221,306 USD con IVA). La red se construye en dos fases: 16 sectores antes del lanzamiento (99,302 USD), que ocurre en la semana 22, y los 16 restantes durante el año 1 de operación (93,137 USD). Cada alta de cliente cuesta además 129.96 USD en acometida y ONT.
+\textbf{Inversión y plazo.} El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios, es de 192,440 USD sin IVA (221,306 USD con IVA), más una reserva de contingencia del 5\% (9,622 USD). La red se construye en dos fases: 16 sectores antes del lanzamiento (99,302 USD), que ocurre en la semana 22, y los 16 restantes durante el año 1 de operación (93,137 USD). Cada alta de cliente cuesta además 129.96 USD en acometida y ONT.
 
 \textbf{Operación.} La empresa arranca con 7 personas y llega a 12 en el año 3, con contabilidad, asesoría legal y construcción contratadas. Los procesos, los niveles de servicio y los indicadores de gestión están definidos en las Secciones \ref{sec:organigrama} y \ref{sec:operacion}.
 
-\textbf{Rentabilidad.} Con los supuestos de este informe, el plan no es rentable: a 10 años y con una tasa de descuento del 12\%, el VAN es de $-433,798$ USD. El margen de operación queda en un 20\%, porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado, con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes en el año 7, alcanza una TIR del 9.1\% y un VAN de $-64,525$ USD. El proyecto llega al equilibrio si el ingreso medio sube a 22.52 USD o si se financia a un costo menor que esa TIR.
+\textbf{Rentabilidad.} Con los supuestos de este informe, el plan no es rentable: a 10 años y con una tasa de descuento del 12\%, el VAN es de $-447,728$ USD. El margen de operación queda en un 20\%, porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado, con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes en el año 7, alcanza una TIR del 9.8\% y un VAN de $-51,370$ USD. Es decir, adoptar el plan ajustado tampoco basta para cumplir la meta de VAN $> 0$: el proyecto llega al equilibrio si, además, el ingreso medio sube a 22.22 USD o si se financia a un costo menor que esa TIR.
 
 \textbf{Recomendación.} Antes de invertir, se recomienda aplicar la encuesta de la Sección \ref{sec:encuesta} para confirmar la disposición a pagar, cotizar el tránsito IP y los materiales principales, y adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes. Con esos datos se debe repetir la evaluación de la Sección \ref{sec:rentabilidad}.
 \newpage
@@ -92,7 +92,7 @@ El presente documento define la planificación integral del proyecto bajo el mar
 \textbf{Objetivos (SMART)} &
 \textbf{Alcance:} Diseñar red lógica/física y modelo de negocio para 1,000 clientes.\newline
 \textbf{Tiempo:} Entregar el expediente técnico y financiero en 16 semanas.\newline
-\textbf{Costos:} Diseñar una infraestructura que logre viabilidad financiera (VAN $> 0$) con 1,000 clientes activos (penetración aproximada del 13\%) al año 3. \\
+\textbf{Costos:} Diseñar una infraestructura que logre viabilidad financiera (VAN $> 0$) con unos 1,000 clientes activos al año 3 (960 según la capacidad de la red presupuestada, penetración del 13\%). \textit{Estado: no se cumple con los supuestos actuales. El VAN es de $-447,728$ USD en el plan actual y de $-51,370$ USD en el ajustado, que solo llega a VAN $> 0$ con un ingreso medio de al menos 22.22 USD al mes por cliente (Sección \ref{sec:rentabilidad}).} \\
 \hline
 \textbf{Director de Proyecto} & Erick Cajamarca / Emilio Nicolalde / Diego Portilla. \\
 \hline
@@ -143,7 +143,7 @@ Los planes han sido formulados bajo un principio de interdependencia y coherenci
 \begin{enumerate}
     \item \textbf{Gestión del Alcance:} Definido estrictamente por el Diccionario de la EDT. Los cambios en cobertura (ej. agregar más manzanas) requerirán aprobación mediante el Plan de Integración.
     \item \textbf{Gestión del Cronograma:} Se controla con los 4 hitos de revisión obligatorios, que coinciden con las entregas del curso: Entrega 1 (5 al 11 de octubre de 2026), Entrega 2 (2 al 8 de noviembre), Entrega 3 (4 al 6 de diciembre) y entrega final con sustentación (1 al 3 de enero de 2027). Se vincula con el Plan de Recursos para evitar sobrecarga en las semanas 6 a 10 (diseño técnico).
-    \item \textbf{Gestión de los Costos:} Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora reservas de contingencia calculadas desde el Plan de Riesgos.
+    \item \textbf{Gestión de los Costos:} Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora una reserva de contingencia del 5\% del costo de construcción (9,622 USD), separada del presupuesto, para cubrir los eventos del Plan de Riesgos (Sección \ref{sec:presupuesto}).
     \item \textbf{Gestión de la Calidad:} Asegura que el paquete EDT 3.0 cumpla la norma ARCOTEL y los parámetros de atenuación óptica en la red XGS-PON. Los diseños pasarán por una revisión de pares antes de la entrega final.
     \item \textbf{Gestión de los Recursos:} Define roles (Director de Proyecto, Especialista Planta Externa, Analista Financiero). Se alinea con el Cronograma para garantizar disponibilidad en los hitos críticos.
     \item \textbf{Gestión de las Comunicaciones:} Establece el flujo de información. Se generarán reportes ejecutivos para el "Cliente/Inversor" y actas técnicas tras cada hito de revisión.
@@ -182,10 +182,10 @@ El análisis de este polígono arrojó los resultados de la Tabla \ref{tab:zonas
 La zona definitiva se trazó como un radio de \SI{1}{km} alrededor del Nodo PoP (\ang{-2.9015}, \ang{-78.9814}), recortado al sur por la Circunvalación Sur (E35), pues al otro lado de esta vía el territorio es de ladera con baja densidad habitacional. El polígono resultante (Figura \ref{fig:zona_ampliada}) tiene unas \textbf{267 ha} y abarca, además de la zona inicial, los sectores de Totoracocha, Monay, Cañaribamba, la Ciudadela La Prensa y el margen sur del río Tomebamba hasta la Av. 24 de Mayo.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{Imgs/Zona_Ampliada.jpg}
-    \caption{Zona de cobertura ampliada (contorno celeste) frente a la zona inicial (contorno amarillo). En rojo, las edificaciones identificadas; la estrella blanca marca el Nodo PoP.}
-    \label{fig:zona_ampliada}
+    \centering\small
+    \begin{minipage}[t]{0.455\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Zona_Ampliada.jpg} \caption{Zona ampliada (celeste) frente a la inicial (amarillo), con las edificaciones en rojo y el Nodo PoP como estrella blanca.}\label{fig:zona_ampliada}\end{minipage}\hfill
+    %
+    \begin{minipage}[t]{0.515\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Domicilios_Detalle.jpg} \caption{Detalle de edificaciones (polígonos rojos) y domicilios estimados (puntos amarillos), calles Pablo Neruda y Constancio Vigil.}\label{fig:domicilios}\end{minipage}
 \end{figure}
 
 \begin{table}[htbp]
@@ -207,12 +207,12 @@ Penetración requerida para 1,000 clientes & 68\% & 13\% \\
 
 La estimación de viviendas no considera el número de pisos: en edificaciones de dos o tres plantas con departamentos de arriendo, frecuentes en el sector, el número real de hogares será mayor, por lo que la cifra de 7,592 viviendas debe entenderse como un valor conservador.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/Domicilios_Detalle.jpg}
-    \caption{Detalle de las edificaciones (polígonos rojos) y de los domicilios estimados (puntos amarillos) en el sector de las calles Pablo Neruda y Constancio Vigil.}
-    \label{fig:domicilios}
-\end{figure}
+% La figura del detalle de domicilios está al lado de la zona ampliada (arriba).
+%
+%
+%
+%
+%
 
 \subsection{Infraestructura de Postería}
 La capa oficial de CENTROSUR registra \textbf{3,065 postes} dentro de la zona de cobertura. Tras la clasificación, \textbf{2,672 postes} se ubican en calle y son aptos para el tendido aéreo y la instalación de cajas NAP, lo que equivale a unas 2.8 viviendas por poste. Los 393 restantes, ubicados en parques e interiores de manzana, corresponden mayoritariamente a alumbrado ornamental y se descartaron. La detección automática sobre imágenes sirvió además como validación: 1,854 de los 1,865 postes detectados coinciden con un poste de la capa oficial, con un error posicional mediano de \SI{0.44}{m}.
@@ -231,7 +231,7 @@ La postería identificada permite planificar tendidos aéreos mediante arrendami
 Para dar cumplimiento a los requerimientos de la fase de análisis de mercado y determinar la viabilidad comercial del ISP en la zona de cobertura definida en la sección anterior (radio de \SI{1}{km} alrededor del Nodo PoP, que abarca sectores como el Barrio La Policía, la Ciudadela El Cisne, Totoracocha, Monay y la Ciudadela La Prensa), se ha estructurado un estudio de demanda fundamentado en fuentes estadísticas secundarias de ARCOTEL, perfiles socioeconómicos locales y tendencias de adopción de banda ancha fija en el Ecuador.
 
 \subsection{Universo de Mercado y Población Objetivo}
-El universo de mercado corresponde a las \textbf{7,592 viviendas estimadas} en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar \textbf{1,000 clientes activos}, equivalentes a una penetración aproximada del 13\% de este universo.
+El universo de mercado corresponde a las \textbf{7,592 viviendas estimadas} en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar \textbf{unos 1,000 clientes activos}, 960 con la red presupuestada (Sección \ref{sec:nap}), equivalentes a una penetración aproximada del 13\% de este universo.
 \begin{itemize}
     \item \textbf{Crecimiento Habitacional:} De acuerdo con las tasas demográficas del cantón Cuenca, el sector presenta una tasa de crecimiento anual compuesta (CAGR) de nuevos predios residenciales estimada en un $2.5\%$ anual.
     \item \textbf{Segmentación de Clientes:} Por el carácter predominantemente residencial del sector, se estima que alrededor del 85\% del universo corresponde a hogares (con alta demanda de streaming, educación en línea y redes sociales) y el 15\% restante a pequeños negocios locales y tiendas que requieren facturación electrónica y transacciones POS estables. Esta proporción es referencial y deberá validarse mediante un levantamiento de campo en las manzanas seleccionadas para las cajas NAP.
@@ -269,8 +269,8 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 \begin{itemize}
     \item \textbf{Año 1 (Fase de Lanzamiento):} Penetración estimada del $3.3\%$, equivalente a \textbf{250 clientes activos}. Esta cifra permite calibrar la red y optimizar el flujo de caja inicial.
     \item \textbf{Año 2:} Penetración del $7.9\%$, alcanzando \textbf{600 abonados} gracias a campañas de marketing local y portabilidad sin costo de instalación.
-    \item \textbf{Año 3 (Meta del Proyecto):} Penetración del $13.2\%$, alcanzando \textbf{1,000 clientes activos} (meta que la Sección \ref{sec:rentabilidad} evalúa frente al objetivo SMART de VAN $>0$).
-    \item \textbf{Años 4 y 5 (Madurez y Expansión):} Estabilización del crecimiento con una penetración objetivo del $15\%$ al $17\%$ ($1{,}150$ a $1{,}300$ clientes), valor que se cubre con la reserva de puertos PON prevista en el dimensionamiento.
+    \item \textbf{Año 3 (Meta del Proyecto):} Penetración del $12.6\%$, alcanzando \textbf{960 clientes activos}, el máximo de la red presupuestada (240 cajas NAP de 4 clientes) y la cifra real de la meta de unos 1,000 (meta que la Sección \ref{sec:rentabilidad} evalúa frente al objetivo SMART de VAN $>0$).
+    \item \textbf{Años 4 y 5 (Madurez y Expansión):} Estabilización del crecimiento con una penetración objetivo del $15\%$ al $17\%$ ($1{,}150$ a $1{,}300$ clientes), valor que supera los 960 puertos de la red y se cubre con la ampliación del año 4 (Sección \ref{sec:nap}).
 \end{itemize}
 
 \begin{table}[htbp]
@@ -281,11 +281,11 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 \midrule
 1 & 250 & 3.3\% & 8 & 16 & 63 \\
 2 & 600 & 7.9\% & 19 & 32 & 150 \\
-3 & 1,000 & 13.2\% & 32 & 32 & 250 \\
+3 & 960 & 12.6\% & 30 & 32 & 240 \\
 4--5 & 1,150--1,300 & 15--17\% & 36--41 & 32$^{*}$ & 288--325 \\
 \bottomrule
 \end{tabular}}
-\caption{Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección \ref{sec:nap}). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección \ref{sec:fases}. $^{*}$Sobre 1,024 clientes se requiere densificar los sectores con mayor demanda.}
+\caption{Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección \ref{sec:nap}). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección \ref{sec:fases}. $^{*}$Sobre 960 clientes se requiere un segundo splitter 1:4 en las cajas llenas y un segundo puerto PON en su sector (Sección \ref{sec:nap}).}
 \label{tab:demanda}
 \end{table}
 
@@ -342,7 +342,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 \textbf{Plaza (canales de venta).}
 \begin{itemize}
     \item \textbf{Venta directa por sector encendido:} la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa \texttt{Asignacion\_\allowbreak OpcionB} del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
-    \item \textbf{Canales digitales:} anuncios en Facebook e Instagram segmentados al radio de \SI{1}{km} del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
+    \item \textbf{Canales digitales:} TikTok como canal principal de alcance, con videos cortos de instalaciones reales, pruebas de velocidad en vivo y testimonios de vecinos. Es la red social más usada del país, con 15.5 millones de usuarios en febrero de 2025, y concentra a los adultos de 18 a 34 años \cite{tiktok_ecuador}. Se complementa con anuncios en Facebook e Instagram segmentados al radio de \SI{1}{km} del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección. Como TikTok no garantiza una segmentación tan precisa como ese radio, cada video lleva a la página de cobertura para no vender donde no hay red.
     \item \textbf{Alianzas locales:} tiendas y negocios del barrio como puntos de referencia y de pago, y acuerdos con administradores de conjuntos residenciales y edificios.
 \end{itemize}
 
@@ -356,7 +356,7 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 
 \textbf{Fidelización.} Precio estable, soporte técnico local las 24 horas, aviso proactivo de fallas y mantenimientos por WhatsApp, y una revisión gratuita de la red Wi-Fi del hogar a los 6 meses. La meta es mantener la tasa de bajas por debajo del 1.5\% mensual (Sección \ref{sec:operacion}).
 
-\textbf{Metas de captación.} Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla \ref{tab:captacion} calcula las altas brutas con una tasa de bajas supuesta del 1.5\% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 45 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección \ref{sec:organigrama}).
+\textbf{Metas de captación.} Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla \ref{tab:captacion} calcula las altas brutas con una tasa de bajas supuesta del 1.5\% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 42 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección \ref{sec:organigrama}).
 
 \begin{table}[htbp]
 \centering
@@ -366,18 +366,18 @@ PyME 1G & \SI{1}{Gbps} & 39.99 & 45.99 & 10\% & IP pública fija, reparación en
 \midrule
 1 & 250 & 250 & 23 & 273 & 23 \\
 2 & 600 & 350 & 77 & 427 & 36 \\
-3 & 1,000 & 400 & 144 & 544 & 45 \\
+3 & 960 & 360 & 140 & 500 & 42 \\
 \bottomrule
 \end{tabular}}
 \caption{Metas de captación. Bajas estimadas con una tasa del 1.5\% mensual sobre la base media de cada año.}
 \label{tab:captacion}
 \end{table}
-
+\input{tv_por_internet}
 \section{Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)}
-Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (1,000 clientes activos, equivalentes a una penetración del 13\% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
+Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (unos 1,000 clientes activos, 960 en la red presupuestada, equivalentes a una penetración del 13\% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
 
 \subsection{Fase de Arranque y Demanda Comercial}
-Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para \textbf{250 clientes activos en el primer año}, lo que representa un 3.3\% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6\% en la zona servida. Los 16 sectores restantes se construyen en el año 2 (Sección \ref{sec:fases}). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos que demanda la meta de 1,000 clientes (Tabla \ref{tab:demanda}).
+Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para \textbf{250 clientes activos en el primer año}, lo que representa un 3.3\% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6\% en la zona servida. Los 16 sectores restantes se construyen durante el primer año de operación y entran en servicio antes del año 2 (Sección \ref{sec:fases}). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos, uno por sector, con los que la red atiende a 960 clientes (Tabla \ref{tab:demanda}).
 
 \subsection{Perfiles de Velocidad y Planes Comerciales}
 Los perfiles comerciales se definieron en el plan de comercialización (Tabla \ref{tab:planes}) a partir de la oferta de la competencia: Hogar 400 (\SI{400}{Mbps} simétricos) para el consumo masivo de streaming, navegación y redes sociales; Hogar 800 (\SI{800}{Mbps}) para hogares con muchos dispositivos, teletrabajo y videojuegos en la nube; y PyME 1G (\SI{1}{Gbps}) para negocios que requieren baja latencia, IP fija y transacciones electrónicas estables. Los tres caben en la capacidad de \SI{10}{Gbps} simétricos del puerto XGS-PON.
@@ -386,7 +386,7 @@ Los perfiles comerciales se definieron en el plan de comercialización (Tabla \r
 Para evitar la ineficiencia financiera de contratar un enlace de internet dedicado equivalente a la suma aritmética de las velocidades máximas de los abonados, se aplica una tasa de sobresuscripción (contención). Estadísticamente, los usuarios no utilizan el 100\% de su ancho de banda contratado de manera simultánea.
 \begin{itemize}
     \item \textbf{Demanda nominal:} con la mezcla de planes de la Tabla \ref{tab:planes} (65\% de \SI{400}{Mbps}, 25\% de \SI{800}{Mbps} y 10\% de \SI{1}{Gbps}), la velocidad contratada promedio es de \SI{560}{Mbps} por cliente, y la demanda nominal es $D = N \times \SI{560}{Mbps}$, donde $N$ es el número de clientes activos.
-    \item \textbf{Criterio de dimensionamiento:} el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos \SI{3.4}{Mbps} sostenidos \cite{openvault}. El enlace se dimensiona para ofrecer al menos \SI{10}{Mbps} por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (\SI{20}{Mbps} por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:56 (Tabla \ref{tab:wan}). El enlace se amplía cuando su utilización en la hora pico supera el 70\% (Sección \ref{sec:operacion}).
+    \item \textbf{Criterio de dimensionamiento:} el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos \SI{3.4}{Mbps} sostenidos \cite{openvault}. El enlace se dimensiona para ofrecer al menos \SI{10}{Mbps} por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (\SI{20}{Mbps} por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:54 (Tabla \ref{tab:wan}). El enlace se amplía cuando su utilización en la hora pico supera el 70\% (Sección \ref{sec:operacion}).
 \end{itemize}
 
 \begin{table}[htbp]
@@ -397,7 +397,7 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 \midrule
 1 & 250 & \SI{140}{Gbps} & \SI{5}{Gbps} & \SI{20}{Mbps} & 1:28 \\
 2 & 600 & \SI{336}{Gbps} & \SI{7.5}{Gbps} & \SI{12.5}{Mbps} & 1:45 \\
-3 & 1,000 & \SI{560}{Gbps} & \SI{10}{Gbps} & \SI{10}{Mbps} & 1:56 \\
+3 & 960 & \SI{538}{Gbps} & \SI{10}{Gbps} & \SI{10.4}{Mbps} & 1:54 \\
 \bottomrule
 \end{tabular}}
 \caption{Dimensionamiento del enlace de tránsito IP mayorista según la curva de demanda.}
@@ -411,10 +411,10 @@ Para interconectar la OLT (ubicada en el cuarto de equipos principal) con los pr
 \begin{enumerate}
     \item \textbf{Primer Nivel (Splitter 1:8 en mufa de sector):} Ubicado en una mufa de empalme sobre la postería, en el centro de cada sector PON. Deriva la fibra que llega desde la OLT hacia las cajas NAP del sector, que son entre 6 y 8.
     \item \textbf{Segundo Nivel (Splitter 1:4 en caja NAP):} Ubicado en las cajas herméticas de distribución aérea, instaladas en postes de CENTROSUR. Cada salida alimenta a un abonado mediante una acometida de fibra individual (\textit{drop cable}).
-\end{enumerate}
-Esta estructura de doble nivel (1:8 $\times$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $\times$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
+\end{enumerate} \begin{figure}[htbp] \centering \includegraphics[width=0.95\textwidth]{Imgs/Esquema_Division_Optica.png} \caption{División óptica de un puerto PON en dos niveles y cantidades totales de la red.} \label{fig:splitters} \end{figure}
+La Figura \ref{fig:splitters} muestra la división completa de un puerto. Esta estructura de doble nivel (1:8 $\times$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $\times$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
 
-Para la meta de 1,000 clientes se requieren 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP (capacidad de 1,024 abonados por puerto). El diseño detallado de la ubicación de las cajas se presenta en la Sección \ref{sec:nap}.
+Para la meta de unos 1,000 clientes se construyen 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP. Como cada caja lleva un splitter 1:4, la capacidad real de la red es de $240 \times 4 = 960$ clientes, y esa es la cifra que usan el presupuesto y el análisis de rentabilidad. El diseño detallado de la ubicación de las cajas se presenta en la Sección \ref{sec:nap}.
 
 \subsection{Ubicación de las Cajas NAP}
 \label{sec:nap}
@@ -451,23 +451,23 @@ Cajas con alguna vivienda a más de \SI{150}{m} & 89 & 30 \\
 
 \textbf{Opción A (descartada):} 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10\% de las viviendas queda a más de \SI{150}{m} de su caja y la acometida mediana llega a \SI{100}{m} (Figura \ref{fig:nap_a}). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
     \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/NAP_OpcionA.png}
-    \caption{Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.}
-    \label{fig:nap_a}
-\end{figure}
+    \includegraphics[width=0.74\textwidth]{Imgs/NAP_OpcionA_Zona.png}
+    \caption{Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.} \label{fig:nap_a}
+    \par\vspace{10pt} \includegraphics[width=0.74\textwidth]{Imgs/NAP_OpcionB_Zona.png}
+    \caption{Opción B (adoptada): 240 cajas NAP codificadas \texttt{PONxx-Nyy}. Cada color corresponde a un sector PON de 6 a 8 cajas.} \label{fig:nap_b} \end{figure}
 
-\textbf{Opción B (adoptada):} 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura \ref{fig:nap_b}). El 78\% de las viviendas queda a menos de \SI{100}{m} de su caja y solo 65 viviendas (0.9\%) superan \SI{150}{m}, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con una penetración del 13\%, cada caja atiende en promedio a 4 clientes, que coincide con la capacidad del splitter 1:4.
+\textbf{Opción B (adoptada):} 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura \ref{fig:nap_b}). El 78\% de las viviendas queda a menos de \SI{100}{m} de su caja y solo 65 viviendas (0.9\%) superan \SI{150}{m}, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con 960 clientes (12.6\% de las viviendas), cada caja atiende a 4 clientes, la capacidad de su splitter 1:4.
 
-El despliegue es progresivo: los sectores se construyen en dos fases (Sección \ref{sec:fases}) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que superen 4 clientes. En todo caso, la capacidad de cada sector sigue limitada a 32 clientes por puerto PON.
+El despliegue es progresivo: los sectores se construyen en dos fases (Sección \ref{sec:fases}) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que se llenen antes que el resto; no se cuentan en los 960 clientes ni en el presupuesto. Para superar los 960 clientes no hace falta tender cable. Las cajas presupuestadas son de 8 puertos y admiten un segundo splitter 1:4, la troncal lleva 2 hilos por sector y ninguna rama de distribución alimenta a más de 6 cajas con su cable de 12 hilos. Con un segundo puerto PON y un segundo splitter 1:8 por sector, la red puede llegar a 1,920 clientes. El costo de esa ampliación (OLT, módulos, splitters, fusiones y certificación) está en la hoja \texttt{Ampliacion} del libro de rentabilidad y se paga con las inversiones de los años 4 y 6, fuera del presupuesto de construcción.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/NAP_OpcionB.png}
-    \caption{Opción B (adoptada): 240 cajas NAP codificadas \texttt{PONxx-Nyy}. Cada color corresponde a un sector PON de 6 a 8 cajas.}
-    \label{fig:nap_b}
-\end{figure}
+% La figura de la opción B está en la misma hoja que la de la opción A (arriba).
+%
+%
+%
+%
+%
 
 \subsection{Estrategia de Despliegue por Fases}
 \label{sec:fases}
@@ -499,10 +499,10 @@ Penetración necesaria para 250 clientes & 13.0\% & 6.6\% & 3.3\% \\
 \begin{itemize}
     \item \textbf{8 sectores:} es la opción de menor inversión inicial, unos 138,000 USD menos que el despliegue total, y reduce el arriendo a unos 270 postes. Sin embargo, alcanzar 250 clientes exigiría una penetración del 13\% en el primer año, que es la meta del año 3. Con una penetración realista de 3 a 5\% se obtendrían entre 60 y 100 clientes. A unos 240 USD anuales por cliente, los ingresos no percibidos están entre 36,000 y 46,000 USD, más que el ahorro financiero de diferir la inversión (14,000 a 28,000 USD). Además, construir en varias etapas encarece la obra diferida en un 5 a 10\% por movilizaciones adicionales.
     \item \textbf{32 sectores:} cubre toda la zona desde el inicio, pero obliga a invertir unos 186,000 USD y a pagar el arriendo de unos 1,126 postes desde el primer mes, con una penetración del 3.3\% que deja muchas cajas NAP sin clientes durante el primer año.
-    \item \textbf{16 sectores (adoptada):} se encienden en el año 1 los sectores PON01 a PON16, los más cercanos al Nodo PoP, y en el año 2 los sectores PON17 a PON32. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6\%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
-\end{itemize}
+    \item \textbf{16 sectores (adoptada):} los sectores PON01 a PON16, los más cercanos al Nodo PoP, se construyen antes del lanzamiento, y los sectores PON17 a PON32, durante el primer año de operación. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6\%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
+\end{itemize} La Figura \ref{fig:fases} resume la secuencia. \begin{figure}[htbp] \centering \includegraphics[width=0.95\textwidth]{Imgs/Esquema_Fases.png} \caption{Secuencia de despliegue de los sectores y de ampliación de la capacidad.} \label{fig:fases} \end{figure}
 
-La tarifa de arrendamiento de postes de CENTROSUR no es pública y debe solicitarse a la distribuidora: con unos 1,126 postes ocupados, cada dólar mensual por poste representa unos 13,500 USD al año de OPEX. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo \texttt{fase} (1 o 2) en cada caja NAP para identificar su etapa de construcción.
+El arrendamiento de postes se calcula con la tarifa máxima regulada por ARCOTEL, 8.83 USD por poste al año \cite{arcotel_postes}; el valor final lo fija el contrato con CENTROSUR. Con 1,126 postes ocupados, el costo es de unos 9,900 USD al año. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo \texttt{fase} (1 o 2) en cada caja NAP para identificar su etapa de construcción.
 
 \section{Investigación Normativa y Permisos}
 Para garantizar la viabilidad y legalidad en la operación del ISP, es indispensable cumplir con los marcos regulatorios nacionales y locales, empezando por la Ley Orgánica de Telecomunicaciones y su reforma de 2025 \cite{ley_telecomunicaciones}. A continuación, se detalla la hoja de ruta de los requerimientos normativos exigidos para el despliegue de infraestructura y prestación del servicio.
@@ -525,7 +525,7 @@ ARCOTEL & Obtención del Registro de Servicio de Acceso a Internet (SAI), con vi
 \hline
 GAD Cuenca & Permisos de ocupación del espacio público, intervención en calzadas o aceras, y apertura de zanjas. & 30 - 45 días & Tasas municipales por uso de suelo; previsión ante futura ordenanza de soterramiento. \\
 \hline
-CENTROSUR & Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. & 20 - 30 días & Tarifas fijadas mediante el Acuerdo Ministerial 017-2017 por uso de postes de terceros. \\
+CENTROSUR & Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. & 20 - 30 días & Tarifa máxima regulada de 8.83 USD por poste al año \cite{arcotel_postes}, en el marco del Acuerdo Ministerial 017-2017; el valor final lo fija el contrato. \\
 \hline
 \end{tabularx}
 }
@@ -628,7 +628,7 @@ Para garantizar una gestión ordenada, segura y escalable del tráfico de los ab
             \item \textit{VLAN 20:} Tráfico de datos de abonados residenciales (Internet de banda ancha).
             \item \textit{VLAN 30:} Tráfico corporativo / PyME (con QOS priorizado).
         \end{itemize}
-\end{itemize}
+\end{itemize} La Figura \ref{fig:topologia} reúne estos elementos en el recorrido del tráfico, desde el proveedor de tránsito hasta el cliente. \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Topologia.png} \caption{Topología lógica de la red. El segundo proveedor de tránsito es una mejora prevista, no incluida en el presupuesto.} \label{fig:topologia} \end{figure}\par \textbf{Gestión del tráfico y evaluación de MPLS.} Se evaluó usar MPLS para priorizar y separar el tráfico. El router de borde previsto lo admite por software (LDP y VPLS en RouterOS \cite{mikrotik_mpls}), pero no se adopta en el lanzamiento, porque MPLS conmuta etiquetas entre varios enrutadores y esta red tiene un solo Nodo PoP con un solo enrutador. No habría caminos alternativos que elegir, y sí más configuración, una MTU mayor en los enlaces y personal con esa formación. Con la red prevista, el mismo objetivo se cumple con herramientas más simples: \begin{itemize} \item las VLAN 10, 20 y 30 separan la gestión, los hogares y las PyME; \item la prioridad 802.1p y DSCP atiende primero la gestión y la VLAN 30 cuando el enlace WAN se congestiona; \item la asignación dinámica de ancho de banda (DBA) de la OLT garantiza una subida mínima a cada ONT; \item el límite de velocidad por plan se aplica desde el servidor RADIUS. \end{itemize} MPLS se incorporará cuando exista un segundo Nodo PoP o un anillo entre nodos, o cuando se vendan enlaces privados entre sucursales (L2VPN o L3VPN) a empresas. Antes de activarlo hay que probar en laboratorio el rendimiento del router, porque el tráfico con MPLS puede perder la aceleración por hardware.
 
 \subsection{Red Física y Arquitectura de la ODN (Optical Distribution Network)}
 La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología de red óptica pasiva simétrica de 10 Gbps (\textbf{XGS-PON}), interconectando el cuarto de equipos principal (Nodo PoP) con la zona de cobertura de \SI{267}{ha} mediante una red aérea apoyada en la postería de CENTROSUR.
@@ -645,7 +645,7 @@ La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología d
         L_{\text{total}} = 2.05(0.35) + 10.5 + 7.2 + 4(0.5) + 11(0.1) + 3 = \SI{24.5}{dB} < \SI{29}{dB}
     \end{equation}
     La holgura de \SI{4.5}{dB} asegura que la potencia recibida en las ONTs se mantenga dentro del rango de sensibilidad de recepción (entre \SI{-8}{dBm} y \SI{-27}{dBm}), garantizando una transmisión libre de errores incluso en los domicilios más alejados del Nodo PoP.
-\end{itemize}
+\end{itemize} La Figura \ref{fig:presupuesto_optico} muestra cuánto aporta cada elemento. Los dos splitters suman \SI{17.7}{dB}, el 72\% de la pérdida del peor enlace, mientras que la fibra aporta menos de \SI{1}{dB}: el límite de la red lo fija la división y no la distancia. \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Presupuesto_Optico.png} \caption{Presupuesto óptico del peor enlace (caja PON27-N2) frente al límite de la clase N1.} \label{fig:presupuesto_optico} \end{figure}
 
 \subsection{Selección y Justificación de Componentes}
 \label{sec:componentes}
@@ -697,7 +697,7 @@ NOC & Supervisión de la red y atención de fallas & Estación de monitoreo en l
 \caption{Componentes del sistema, función, especificación mínima y rubro del presupuesto.}
 \label{tab:componentes}
 \end{table}
-
+\input{modelos_equipos}
 \subsection{Trazado de la Red de Fibra Óptica}
 \label{sec:ruteo}
 La red troncal (Nodo PoP a mufas de sector) y la red de distribución (mufa a cajas NAP) se trazaron poste a poste sobre los 2,672 postes en calle de CENTROSUR, siguiendo los lineamientos de la norma de ARCOTEL (Sección \ref{sec:norma_aerea}).
@@ -713,7 +713,7 @@ Nueve postes o grupos de postes aislados se enlazaron mediante tramos marcados p
 
 \textbf{Mufas de sector.} En cada uno de los 32 sectores, la mufa con el splitter 1:8 se ubicó en el poste sin transformador que minimiza la suma de las distancias por la red hasta las cajas NAP del sector, más la distancia al Nodo PoP.
 
-\textbf{Troncal y distribución.} Ambas redes se trazaron como árboles de Steiner aproximados mediante el algoritmo de Takahashi--Matsuyama. En la troncal, la conexión de cada mufa se penaliza según la profundidad del punto de enganche en el árbol, para evitar rodeos: sin esta penalización, el árbol de menor longitud obligaba a recorrer hasta \SI{4.8}{km} para llegar a sectores a menos de \SI{1}{km} del PoP. La red de distribución de cada sector se trazó desde su mufa, con un costo adicional en los vanos que ya llevan cables propios, para no acumular cables en los mismos postes. Cada vano hereda la fase constructiva más temprana de los sectores que sirve, de modo que la fase 1 queda completa sin depender de vanos de la fase 2.
+\input{figura_equipos_acceso}\textbf{Troncal y distribución.} Ambas redes se trazaron como árboles de Steiner aproximados mediante el algoritmo de Takahashi--Matsuyama. En la troncal, la conexión de cada mufa se penaliza según la profundidad del punto de enganche en el árbol, para evitar rodeos: sin esta penalización, el árbol de menor longitud obligaba a recorrer hasta \SI{4.8}{km} para llegar a sectores a menos de \SI{1}{km} del PoP. La red de distribución de cada sector se trazó desde su mufa, con un costo adicional en los vanos que ya llevan cables propios, para no acumular cables en los mismos postes. Cada vano hereda la fase constructiva más temprana de los sectores que sirve, de modo que la fase 1 queda completa sin depender de vanos de la fase 2.
 
 Antes del trazado se fijaron ocho objetivos de diseño. La Tabla \ref{tab:objetivos_red} resume su cumplimiento.
 
@@ -741,49 +741,49 @@ Mufas fuera de postes con transformador & 0 & 0 & Cumple \\
 
 La red resultante ocupa 1,216 vanos (Figura \ref{fig:red_fibra}). De ellos, 401 son cruces aéreos junto a una esquina; este conteo incluye los vanos que pasan frente a la boca de una calle transversal. La troncal sale del Nodo PoP y cruza el río por el puente peatonal Santa Lucía, a unos \SI{180}{m} del nodo; la distribución del sector PON23 usa el puente de la Av. Max Uhle (Figura \ref{fig:red_detalle}). Las cantidades de obra se resumen en la Tabla \ref{tab:materiales_red}.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_General.png}
-    \caption{Despliegue final de la red de fibra de la Opción B (32 sectores). Troncal en tonos naranja y rojo (más oscuro a mayor número de hilos), distribución en azul (fase 1, continua) y turquesa (fase 2, discontinua), mufas de sector (rombos amarillos), mangas de derivación (círculos blancos), postes ocupados (puntos) y observaciones de obra OB-01 a OB-16 (Tabla \ref{tab:observaciones}).}
-    \label{fig:red_fibra}
-\end{figure}
+Para revisar el trazado calle por calle, las Figuras \ref{fig:red_no} a \ref{fig:red_se} dividen la zona de cobertura en cuatro cuadrantes, con un solape de unos \SI{120}{m} entre ellos. Las seis vistas comparten la leyenda de la Figura \ref{fig:red_leyenda} y conservan la resolución original, de modo que los códigos se leen al ampliar el PDF. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{Imgs/Red_Fibra_Detalle.png}
-    \caption{Detalle de la salida de la troncal desde el Nodo PoP (estrella), con las mangas de derivación MG-06, MG-09 y MG-17 y el cruce del río por el puente Santa Lucía.}
-    \label{fig:red_detalle}
+\begin{figure}[p]\vspace*{-1.3cm}\centering\footnotesize\setlength{\abovecaptionskip}{3pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_General.jpg}
+    \caption{Red completa (32 sectores) y observaciones de obra (Tabla \ref{tab:observaciones}).}\label{fig:red_fibra}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_Detalle.jpg}
+    \caption{Salida de la troncal desde el Nodo PoP (estrella) y cruce del puente Santa Lucía.}\label{fig:red_detalle}
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_NO.jpg}
+    \caption{Noroeste: sectores PON04, PON14 a PON16 y PON28 a PON32.}\label{fig:red_no}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_NE.jpg}
+    \caption{Noreste: sectores PON01, PON05 a PON07 y PON17 a PON21.}\label{fig:red_ne}
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_SO.jpg}
+    \caption{Suroeste: PON02, PON03, PON12, PON13 y PON22 a PON27; puente Max Uhle (OB-16).}\label{fig:red_so}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+    \includegraphics[width=0.86\linewidth]{Imgs/Red_Mapa_SE.jpg}
+    \caption{Sureste: PON08 a PON11; puente Santa Lucía \mbox{(OB-15)}.}\label{fig:red_se}
+\end{minipage}\par\vspace{5pt}
+\includegraphics[width=\textwidth]{Imgs/Red_Leyenda.png}
+\caption{Leyenda común de las Figuras \ref{fig:red_fibra} a \ref{fig:red_se}.}\label{fig:red_leyenda}
 \end{figure}
-
-Para revisar el trazado calle por calle, las Figuras \ref{fig:red_no} a \ref{fig:red_se} muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos \SI{120}{m} entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_NO.png}
-    \caption{Despliegue final, cuadrante noroeste: mufas de los sectores PON04, PON14 a PON16 y PON28 a PON32.}
-    \label{fig:red_no}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_NE.png}
-    \caption{Despliegue final, cuadrante noreste: mufas de los sectores PON01, PON05 a PON07 y PON17 a PON21, con la salida de la troncal desde el Nodo PoP.}
-    \label{fig:red_ne}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_SO.png}
-    \caption{Despliegue final, cuadrante suroeste: mufas de los sectores PON02, PON03, PON12, PON13 y PON22 a PON27, con el cruce por el puente de la Av. Max Uhle (OB-16).}
-    \label{fig:red_so}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{Imgs/Red_Final_SE.png}
-    \caption{Despliegue final, cuadrante sureste: mufas de los sectores PON08 a PON11, junto a la Av. 24 de Mayo, con el cruce por el puente Santa Lucía (OB-15).}
-    \label{fig:red_se}
-\end{figure}
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
 
 \begin{table}[htbp]
 \centering
@@ -951,7 +951,7 @@ R18 & Instalación de acometida (80 m) y ONT por cliente & u & 74.40 & 19.85 & 2
 \end{itemize}
 
 \subsection{Presupuesto Referencial}
-La Tabla \ref{tab:presupuesto} presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. La planta externa representa el 88\% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
+La Tabla \ref{tab:presupuesto} presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. Aparte se reserva una contingencia del 5\% (9,622 USD), que solo se usa si ocurre alguno de los riesgos previstos. La planta externa representa el 88\% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
 
 \begin{table}[htbp]
 \centering
@@ -984,7 +984,7 @@ R17 & Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) & glb & 2,490.7
 \midrule
 \multicolumn{4}{l}{\textbf{Subtotal construcción}} & \textbf{99,302} & \textbf{93,137} \\
 \multicolumn{4}{l}{\textbf{IVA (15\%)}} & \textbf{14,895} & \textbf{13,971} \\
-\multicolumn{4}{l}{\textbf{Total con IVA}} & \textbf{114,198} & \textbf{107,108} \\
+\multicolumn{4}{l}{\textbf{Total con IVA}} & \textbf{114,198} & \textbf{107,108} \\ \midrule \multicolumn{4}{l}{Contingencia (5\% del subtotal, sin IVA; reserva aparte del presupuesto)} & 4,965 & 4,657 \\
 \bottomrule
 \end{tabularx}
 }
@@ -992,7 +992,7 @@ R17 & Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) & glb & 2,490.7
 \label{tab:presupuesto}
 \end{table}
 
-Además de la construcción, cada alta de cliente requiere una acometida de unos \SI{80}{m} y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla \ref{tab:captacion}, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 70,698 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
+Además de la construcción, cada alta de cliente requiere una acometida de unos \SI{80}{m} y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla \ref{tab:captacion}, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 64,980 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
 
 \subsection{Fórmula Polinómica de Reajuste}
 La obra de planta externa se contrataría por precios unitarios, de modo que su valor se reajusta con la fórmula polinómica. Sus coeficientes salen de la participación de cada componente en el costo directo de los rubros R01 a R12:
@@ -1018,7 +1018,7 @@ La Tabla \ref{tab:cronograma} detalla las actividades, sus dependencias y los re
 \begin{table}[htbp]
 \centering
 {\footnotesize
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrlrrr>{\raggedright\arraybackslash}p{3.1cm}}
+\setlength{\tabcolsep}{3.5pt}\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrlrrr>{\raggedright\arraybackslash}p{3.0cm}}
 \toprule
 \textbf{ID} & \textbf{Actividad} & \textbf{Dur.} & \textbf{Pred.} & \textbf{Inicio} & \textbf{Fin} & \textbf{Holg.} & \textbf{Recursos} \\
 \midrule
@@ -1099,7 +1099,7 @@ P17 & 64--68 & 25,286 & 192,440 & 100.0\% \\
 
 \section{Organigrama para la Operación del ISP}
 \label{sec:organigrama}
-La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura \ref{fig:organigrama}). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (1,000 clientes), unos 83 clientes por empleado.
+La estructura de operación es funcional y pequeña, acorde con un ISP de unos 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura \ref{fig:organigrama}). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (960 clientes), unos 80 clientes por empleado.
 
 \begin{figure}[htbp]
     \centering
@@ -1110,10 +1110,10 @@ La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 
 
 La dotación de cada área se calculó con estos criterios:
 \begin{itemize}
-    \item \textbf{Instalaciones:} una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 1,000 clientes y unos \SI{40}{km} de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
+    \item \textbf{Instalaciones:} una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 960 clientes y unos \SI{40}{km} de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
     \item \textbf{Atención al cliente:} el plan comercial ofrece soporte técnico local las 24 horas (Sección \ref{sec:comercializacion}). En horario de oficina lo prestan los agentes de nivel 1; fuera de él, una guardia rotativa del área técnica atiende las alarmas de la OLT y las fallas masivas. El segundo agente se incorpora cuando la base supera los 600 clientes.
-    \item \textbf{Red y NOC:} el técnico de NOC se incorpora en el año 2, cuando entran en servicio los 32 sectores, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
-    \item \textbf{Ventas:} la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de 350 a 400 clientes por año.
+    \item \textbf{Red y NOC:} el técnico de NOC se incorpora en el año 2, cuando los 32 sectores ya están en servicio, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
+    \item \textbf{Ventas:} la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de unos 350 clientes netos por año.
 \end{itemize}
 
 La Tabla \ref{tab:funciones} resume el manual de funciones y el perfil de cada cargo.
@@ -1158,7 +1158,7 @@ El plan de operación define cómo el personal de la Sección \ref{sec:organigra
     \item \textbf{Aceptación:} la potencia medida en la ONT debe quedar dentro de \SI{2}{dB} del valor calculado con el presupuesto óptico de su caja NAP.
     \item \textbf{Registro:} se registran la caja, el puerto, el splitter y la potencia medida en la ficha del cliente y en el inventario de red.
     \item \textbf{Verificación:} el área comercial llama al cliente a los 7 días para confirmar la calidad del servicio.
-\end{enumerate}
+\end{enumerate} \begin{figure}[htbp] \centering \includegraphics[width=0.98\textwidth]{Imgs/Esquema_Alta_Cliente.png} \caption{Proceso de alta de un cliente y responsable de cada paso.} \label{fig:alta} \end{figure}
 
 \textbf{Soporte técnico en tres niveles.}
 \begin{itemize}
@@ -1249,11 +1249,11 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 \begin{itemize}
     \item \textbf{Tasa de descuento:} 12\% anual, adoptada como rendimiento mínimo exigido por los socios. La TIR permite comparar el resultado con cualquier otra tasa, por ejemplo la de un crédito.
     \item \textbf{Ingresos:} los clientes de la Tabla \ref{tab:captacion} en los años 1 a 3 y de la Tabla \ref{tab:demanda} en los años 4 y 5, con un ingreso medio de 19.89 USD sin IVA al mes (Tabla \ref{tab:planes}) sobre los clientes promedio de cada año.
-    \item \textbf{Inversión:} la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1 (Sección \ref{sec:presupuesto}). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (segunda OLT y densificación de los sectores con más demanda, 16,000 USD).
+    \item \textbf{Inversión:} la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1, ambas con su 5\% de contingencia (Sección \ref{sec:presupuesto}). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (tercera OLT, 11 puertos PON y 85 splitters 1:4 adicionales para pasar de 960 a 1,300 clientes, 16,000 USD). Las dos primeras OLT están en el presupuesto de construcción.
     \item \textbf{Altas de clientes:} 129.96 USD por cada cliente nuevo y por cada reposición de un cliente perdido, con un abandono del 1.5\% mensual.
     \item \textbf{Personal:} la dotación del organigrama de la Sección \ref{sec:organigrama} (Tabla \ref{tab:personal}), con un factor de 1.35 sobre el sueldo por aportes al IESS, décimos, vacaciones y fondos de reserva.
     \item \textbf{Tránsito IP:} la capacidad de la Tabla \ref{tab:wan} (5, 7.5 y \SI{10}{Gbps}, y \SI{10}{Mbps} por cliente desde el año 4) a 0.40 USD por Mbps al mes. Es un valor a cotizar. Los precios en Ecuador son de los más altos de la región \cite{bm_economia_digital}, aunque bajan cada año en los mercados competitivos \cite{telegeography_transit}.
-    \item \textbf{Arriendo de postes:} 8.83 USD por poste al año, la tarifa máxima fijada por ARCOTEL \cite{arcotel_postes}, sobre 559 postes en el año 1 y 1,126 desde el año 2.
+    \item \textbf{Arriendo de postes:} 8.83 USD por poste al año, la tarifa máxima regulada por ARCOTEL \cite{arcotel_postes} (el valor final lo fija el contrato con CENTROSUR), sobre 559 postes en el año 1 y 1,126 desde el año 2.
     \item \textbf{Otros gastos:} 2,150 USD al mes en gastos fijos (local y bodega, energía, vehículo, contador, asesoría legal, software comercial y telefonía), 6\% de los ingresos en gastos variables (publicidad, comisiones de cobro y contribuciones regulatorias) y 2\% de la inversión en red al año para mantenimiento de la planta externa.
     \item \textbf{Impuestos:} 15\% de participación de trabajadores y 25\% de impuesto a la renta sobre la utilidad, con amortización de pérdidas de años anteriores.
     \item \textbf{Depreciación y valor residual:} depreciación lineal a 10 años. Al final del horizonte se recupera el valor en libros de la inversión, porque la planta de fibra sigue en servicio.
@@ -1272,12 +1272,12 @@ Jefe Técnico & 1,000 & 1 & 1 & 1 & 1 \\
 Coordinador Comercial & 800 & 1 & 1 & 0 & 0 \\
 Asistente Administrativo-Contable & 600 & 1 & 1 & 1 & 1 \\
 Operador NOC & 700 & 0 & 1 & 0 & 1 \\
-Técnico instalador & 550 & 2 & 4 & 2 & 3 \\
+Técnico instalador & 550 & 2 & 4 & 2 & 2 \\
 Ejecutivo de ventas & 500 & 0 & 1 & 0 & 1 \\
 Agente de atención al cliente & 482 & 1 & 2 & 1 & 1 \\
 \midrule
-\textbf{Total de personas} & & 7 & 12 & 6 & 9 \\
-\textbf{Nómina mensual con cargas (USD)} & & 6,996 & 10,751 & 5,916 & 8,278 \\
+\textbf{Total de personas} & & 7 & 12 & 6 & 8 \\
+\textbf{Nómina mensual con cargas (USD)} & & 6,996 & 10,751 & 5,916 & 7,536 \\
 \bottomrule
 \end{tabular}
 }
@@ -1286,7 +1286,7 @@ Agente de atención al cliente & 482 & 1 & 2 & 1 & 1 \\
 \end{table}
 
 \subsection{Resultados del Plan Actual}
-La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $-433,798$ USD, la TIR es negativa ($-7.6\%$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $> 0$ del Acta de Constitución no se cumple.
+La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $-447,728$ USD, la TIR es negativa ($-7.9\%$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $> 0$ del Acta de Constitución no se cumple.
 
 \begin{table}[htbp]
 \centering
@@ -1295,17 +1295,17 @@ La Tabla \ref{tab:flujo_base} presenta el flujo de caja del plan descrito en est
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
-0 & 0 & 0 & 0 & 0 & 0 & 123,289 & $-$123,289 & $-$123,289 \\
-1 & 250 & 29,835 & 144,323 & $-$114,488 & 0 & 128,551 & $-$243,039 & $-$340,289 \\
-2 & 600 & 101,439 & 193,976 & $-$92,537 & 0 & 55,428 & $-$147,965 & $-$458,245 \\
-3 & 1,000 & 190,944 & 228,065 & $-$37,121 & 0 & 70,698 & $-$107,819 & $-$534,989 \\
-4 & 1,150 & 256,581 & 239,203 & 17,378 & 0 & 60,641 & $-$43,263 & $-$562,483 \\
-5 & 1,300 & 292,383 & 248,551 & 43,832 & 0 & 48,150 & $-$4,318 & $-$564,934 \\
-6 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$549,609 \\
-7 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$535,926 \\
-8 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$523,710 \\
-9 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$512,802 \\
-10 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & $-$184,714 & 245,372 & $-$433,798 \\
+0 & 0 & 0 & 0 & 0 & 0 & 128,254 & $-$128,254 & $-$128,254 \\
+1 & 250 & 29,835 & 144,323 & $-$114,488 & 0 & 133,208 & $-$247,696 & $-$349,412 \\
+2 & 600 & 101,439 & 193,976 & $-$92,537 & 0 & 55,428 & $-$147,965 & $-$467,368 \\
+3 & 960 & 186,170 & 227,778 & $-$41,608 & 0 & 65,032 & $-$106,640 & $-$543,273 \\
+4 & 1,150 & 251,807 & 238,917 & 12,891 & 0 & 65,372 & $-$52,481 & $-$576,625 \\
+5 & 1,300 & 292,383 & 248,551 & 43,832 & 0 & 48,150 & $-$4,318 & $-$579,076 \\
+6 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$563,751 \\
+7 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$550,068 \\
+8 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$537,851 \\
+9 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & 30,411 & 30,248 & $-$526,944 \\
+10 & 1,300 & 310,284 & 249,625 & 60,659 & 0 & $-$185,372 & 246,031 & $-$447,728 \\
 \bottomrule
 \end{tabular}}
 }
@@ -1318,10 +1318,10 @@ Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos 
 \subsection{Plan Ajustado}
 Se construyó un segundo escenario con seis cambios, todos al alcance de la empresa:
 \begin{enumerate}
-    \item \textbf{Personal:} 6 personas en el año 1 y 8 en el año 3 (Tabla \ref{tab:personal}). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Cada nueva contratación se activa al llegar a un umbral de clientes.
+    \item \textbf{Personal:} 6 personas en el año 1 y 8 en el año 3 (Tabla \ref{tab:personal}). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Se mantienen los dos técnicos instaladores, con apoyo del contratista en los picos. Cada nueva contratación se activa al llegar a un umbral de clientes.
     \item \textbf{Tránsito IP:} contratar \SI{10}{Mbps} por cliente desde el año 1, en lugar de los mínimos de la Tabla \ref{tab:wan}, a 0.30 USD por Mbps al mes, con un contrato de 3 años.
     \item \textbf{Ingreso medio de 21 USD:} una mezcla de planes de 55\%, 33\% y 12\% da 20.85 USD. Los servicios adicionales (IP fija, cambio de domicilio, reconexión) cubren el resto.
-    \item \textbf{Clientes:} 1,600 clientes en el año 7, una penetración del 21\%. Para eso se densifican los sectores con dos ampliaciones de 16,000 USD en los años 4 y 6.
+    \item \textbf{Clientes:} 1,600 clientes en el año 7, una penetración del 21\%. Como la red construida atiende a 960, se amplía con 160 splitters 1:4 y 21 puertos PON adicionales en dos etapas: 19,000 USD en el año 4 y 11,000 USD en el año 6, cada una con una OLT más (Sección \ref{sec:nap}).
     \item \textbf{ONT en comodato:} se recuperan en las bajas, de modo que reponer un cliente perdido cuesta la mitad de un alta nueva.
     \item \textbf{Gastos fijos:} se bajan a 1,800 USD al mes, con un local más pequeño y el vehículo compartido con el contratista.
 \end{enumerate}
@@ -1333,17 +1333,17 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 \toprule
 \textbf{Año} & \textbf{Clientes} & \textbf{Ingresos} & \textbf{Gastos de op.} & \textbf{EBITDA} & \textbf{Impuestos} & \textbf{Inversión} & \textbf{Flujo neto} & \textbf{Acum. desc.} \\
 \midrule
-0 & 0 & 0 & 0 & 0 & 0 & 120,049 & $-$120,049 & $-$120,049 \\
-1 & 250 & 31,500 & 112,263 & $-$80,763 & 0 & 127,089 & $-$207,852 & $-$305,631 \\
-2 & 600 & 107,100 & 142,506 & $-$35,406 & 0 & 50,457 & $-$85,863 & $-$374,081 \\
-3 & 1,000 & 201,600 & 182,826 & 18,774 & 0 & 61,341 & $-$42,567 & $-$404,379 \\
-4 & 1,200 & 277,200 & 194,562 & 82,638 & 0 & 54,858 & 27,780 & $-$386,724 \\
-5 & 1,400 & 327,600 & 204,786 & 122,814 & 0 & 41,197 & 81,617 & $-$340,412 \\
-6 & 1,500 & 365,400 & 210,654 & 154,746 & 26,663 & 45,956 & 82,127 & $-$298,804 \\
-7 & 1,600 & 390,600 & 215,766 & 174,834 & 45,218 & 31,125 & 98,491 & $-$254,252 \\
-8 & 1,600 & 403,200 & 216,522 & 186,678 & 48,383 & 18,714 & 119,581 & $-$205,955 \\
-9 & 1,600 & 403,200 & 216,522 & 186,678 & 47,705 & 18,714 & 120,259 & $-$162,589 \\
-10 & 1,600 & 403,200 & 216,522 & 186,678 & 47,026 & $-$164,920 & 304,572 & $-$64,525 \\
+0 & 0 & 0 & 0 & 0 & 0 & 125,014 & $-$125,014 & $-$125,014 \\
+1 & 250 & 31,500 & 112,263 & $-$80,763 & 0 & 131,746 & $-$212,509 & $-$314,754 \\
+2 & 600 & 107,100 & 142,506 & $-$35,406 & 0 & 50,457 & $-$85,863 & $-$383,204 \\
+3 & 960 & 196,560 & 172,173 & 24,387 & 0 & 55,909 & $-$31,522 & $-$405,641 \\
+4 & 1,200 & 272,160 & 185,349 & 86,811 & 0 & 62,823 & 23,988 & $-$390,396 \\
+5 & 1,400 & 327,600 & 195,876 & 131,724 & 0 & 41,197 & 90,527 & $-$339,028 \\
+6 & 1,500 & 365,400 & 201,744 & 163,656 & 34,759 & 40,956 & 87,941 & $-$294,474 \\
+7 & 1,600 & 390,600 & 206,856 & 183,744 & 48,189 & 31,125 & 104,430 & $-$247,236 \\
+8 & 1,600 & 403,200 & 207,612 & 195,588 & 51,354 & 18,714 & 125,520 & $-$196,540 \\
+9 & 1,600 & 403,200 & 207,612 & 195,588 & 50,675 & 18,714 & 126,199 & $-$151,032 \\
+10 & 1,600 & 403,200 & 207,612 & 195,588 & 49,997 & $-$163,942 & 309,533 & $-$51,370 \\
 \bottomrule
 \end{tabular}}
 }
@@ -1357,8 +1357,8 @@ Se construyó un segundo escenario con seis cambios, todos al alcance de la empr
 \toprule
 \textbf{Escenario} & \textbf{VAN al 12\% (USD)} & \textbf{TIR} & \textbf{Recuperación} & \textbf{Margen EBITDA año 10} & \textbf{ARPU de equilibrio} \\
 \midrule
-Plan actual & $-$433,798 & $-$7.6\% & más de 10 años & 20\% & 29.71 \\
-Plan ajustado & $-$64,525 & 9.1\% & más de 10 años & 46\% & 22.52 \\
+Plan actual & $-$447,728 & $-$7.9\% & más de 10 años & 20\% & 30.05 \\
+Plan ajustado & $-$51,370 & 9.8\% & más de 10 años & 49\% & 22.22 \\
 \bottomrule
 \end{tabular}}
 \caption{Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.}
@@ -1367,12 +1367,12 @@ Plan ajustado & $-$64,525 & 9.1\% & más de 10 años & 46\% & 22.52 \\
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{Imgs/Flujo_Caja.png}
+    \includegraphics[width=0.68\textwidth]{Imgs/Flujo_Caja.png}
     \caption{Flujo de caja descontado acumulado de los dos escenarios.}
     \label{fig:flujo}
 \end{figure}
 
-El plan ajustado mejora el VAN en unos 370,000 USD y lleva el margen EBITDA al 46\% (Tabla \ref{tab:escenarios} y Figura \ref{fig:flujo}). Su TIR es del 9.1\%, todavía menor que la tasa del 12\%. Es decir, el proyecto ajustado es rentable si se financia a un costo menor que 9.1\%, o si el ingreso medio llega a 22.52 USD, un 13\% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla \ref{tab:competencia}).
+El plan ajustado mejora el VAN en unos 396,000 USD y lleva el margen EBITDA al 49\% (Tabla \ref{tab:escenarios} y Figura \ref{fig:flujo}). Su TIR es del 9.8\%, todavía menor que la tasa del 12\%, de modo que el plan ajustado por sí solo tampoco cumple el objetivo de VAN $> 0$. Es rentable si se financia a un costo menor que 9.8\%, o si el ingreso medio llega a 22.22 USD, un 12\% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla \ref{tab:competencia}).
 
 \subsection{Análisis de Sensibilidad}
 La Tabla \ref{tab:sensibilidad} muestra el VAN cuando cada variable cambia un 20\% hacia arriba o hacia abajo, con las demás fijas.
@@ -1384,11 +1384,11 @@ La Tabla \ref{tab:sensibilidad} muestra el VAN cuando cada variable cambia un 20
  & \multicolumn{2}{c}{\textbf{Plan actual}} & \multicolumn{2}{c}{\textbf{Plan ajustado}} \\
 \textbf{Variable} & \textbf{$-$20\%} & \textbf{+20\%} & \textbf{$-$20\%} & \textbf{+20\%} \\
 \midrule
-ARPU & $-$660,724 & $-$226,458 & $-$250,792 & 111,966 \\
-Clientes & $-$585,136 & $-$291,069 & $-$190,532 & 56,114 \\
-Nómina & $-$298,717 & $-$568,880 & 7,062 & $-$138,007 \\
-Precio del tránsito IP & $-$377,315 & $-$490,282 & $-$34,233 & $-$94,816 \\
-Inversión en red & $-$393,557 & $-$474,040 & $-$31,607 & $-$97,443 \\
+ARPU & $-$673,445 & $-$238,884 & $-$234,913 & 123,812 \\
+Clientes & $-$598,074 & $-$302,576 & $-$175,707 & 68,339 \\
+Nómina & $-$312,647 & $-$582,810 & 15,258 & $-$119,519 \\
+Precio del tránsito IP & $-$391,245 & $-$504,212 & $-$21,467 & $-$81,509 \\
+Inversión en red & $-$405,692 & $-$489,765 & $-$16,983 & $-$85,781 \\
 \bottomrule
 \end{tabular}
 \caption{Sensibilidad del VAN al 12\% (USD) a cambios de $\pm$20\% en cada variable.}
@@ -1396,9 +1396,9 @@ Inversión en red & $-$393,557 & $-$474,040 & $-$31,607 & $-$97,443 \\
 \end{table}
 
 \begin{itemize}
-    \item El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20\% más en el ingreso medio da un VAN de 111,966 USD, y un 20\% más de clientes, 56,114 USD. Por eso la encuesta de la Sección \ref{sec:encuesta} es el paso más importante antes de invertir.
+    \item El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20\% más en el ingreso medio da un VAN de 123,812 USD, y un 20\% más de clientes, 68,339 USD. Por eso la encuesta de la Sección \ref{sec:encuesta} es el paso más importante antes de invertir.
     \item La nómina es la tercera variable. En el plan ajustado, bajarla un 20\% basta para que el VAN sea positivo.
-    \item La inversión en red y el precio del tránsito pesan menos. Un error del 20\% en el presupuesto de la Sección \ref{sec:presupuesto} cambia el VAN en unos 33,000 USD.
+    \item La inversión en red y el precio del tránsito pesan menos. Un error del 20\% en el presupuesto de la Sección \ref{sec:presupuesto} cambia el VAN en unos 34,000 USD.
     \item Ninguna variable por sí sola hace rentable el plan actual. Para eso se necesitan los cambios combinados del plan ajustado.
 \end{itemize}
 
@@ -1406,7 +1406,7 @@ Inversión en red & $-$393,557 & $-$474,040 & $-$31,607 & $-$97,443 \\
 Con los supuestos actuales no se recomienda invertir según el plan descrito en el informe. La inversión se justifica si se cumplen tres condiciones:
 \begin{enumerate}
     \item adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes;
-    \item confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.5 USD, o conseguir financiamiento a menos del 9\%;
+    \item confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.3 USD, o conseguir financiamiento a menos del 9.8\%;
     \item cotizar el tránsito IP a 0.30 USD por Mbps o menos.
 \end{enumerate}
 Si la encuesta muestra una disposición a pagar menor, conviene reducir la primera fase a los sectores con mayor intención de compra y diferir la construcción del resto hasta tener clientes en lista de espera.
@@ -1416,10 +1416,10 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
     \item La aplicación de la metodología del PMI mediante la definición de la EDT y los 10 planes subsidiarios proporciona una estructura directiva robusta. Esto garantiza que las líneas base de alcance, cronograma (16 semanas) y costos se mantengan trazables e integradas a lo largo de toda la consultoría.
     \item El análisis geoespacial demostró que la zona inicial entre las avenidas Max Uhle, González Suárez, Rayoloma y Pumapungo (unas 1,460 viviendas) es insuficiente para la meta de 1,000 clientes, pues exigiría una penetración cercana al 70\%. La zona ampliada, un radio de \SI{1}{km} alrededor del Nodo PoP limitado por la Circunvalación Sur, contiene unas 7,600 viviendas y permite alcanzar la meta con una penetración realista del 13\%.
     \item El uso de huellas de edificaciones derivadas de imágenes satelitales y la detección automática de la postería de CENTROSUR permitieron obtener capas georreferenciadas de domicilios y postes, que constituyen la base para ubicar las cajas NAP y trazar la red de distribución en la siguiente fase.
-    \item El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON que requiere la meta de 1,000 clientes, con un enlace de tránsito IP de \SI{10}{Gbps}.
+    \item El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON con los que la red atiende a 960 clientes, la cifra real de la meta de unos 1,000, con un enlace de tránsito IP de \SI{10}{Gbps}.
     \item El trazado poste a poste conecta las 240 cajas NAP y las 32 mufas con \SI{10.8}{km} de troncal y \SI{29.1}{km} de distribución sobre 1,126 postes de CENTROSUR. Cumple siete de los ocho objetivos de diseño, con un peor caso de presupuesto óptico de \SI{24.5}{dB}. Quedan 16 observaciones de obra para la inspección de campo (Sección \ref{sec:observaciones}), entre ellas 7 postes intermedios y 2 cruces por puente; el permiso del puente Santa Lucía es el más urgente, porque de él depende la troncal hacia el sur.
-    \item Encender 16 de los 32 sectores en el año 1 y los restantes en el año 2 reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6\% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13\% en el primer año.
-    \item Con los supuestos actuales el plan no es rentable (VAN de $-433,798$ USD al 12\%), porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.1\%, y llega al equilibrio con un ingreso medio de 22.52 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
+    \item Construir 16 de los 32 sectores antes del lanzamiento y los restantes durante el primer año de operación reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6\% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13\% en el primer año.
+    \item Con los supuestos actuales el plan no es rentable (VAN de $-447,728$ USD al 12\%), porque la nómina y el tránsito IP consumen más del 60\% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.8\% y un VAN de $-51,370$ USD, y solo llega al equilibrio con un ingreso medio de 22.22 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
     \item La planta externa es aérea, usa postes existentes y solo requiere 7 postes nuevos, por lo que sus impactos ambientales son bajos y temporales. Los más importantes, el riesgo en el tránsito durante el tendido y los residuos electrónicos, tienen medidas concretas en el Plan de Manejo Ambiental.
     \item El presupuesto referencial de construcción, calculado con 18 análisis de precios unitarios sobre las cantidades del trazado, es de 192,440 USD sin IVA, repartidos en partes casi iguales entre las dos fases. Los vanos urbanos cortos hacen que los herrajes y accesorios pesen más que el propio cable, y la mayoría de los precios de materiales debe confirmarse con cotizaciones.
     \item La ubicación optimizada de las cajas NAP sobre la red vial mostró que 128 cajas de 8 puertos (Opción A) dejan al 10\% de las viviendas a más de \SI{150}{m} de su caja. Por ello se adoptó la Opción B: 240 cajas con splitter 1:4, una acometida mediana de \SI{71}{m} y solo el 0.9\% de las viviendas por encima del límite, sin cambiar el número de puertos PON ni el presupuesto óptico.
@@ -1448,645 +1448,15 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
     \bibitem{centrosur_geo} Empresa Eléctrica Regional Centro Sur C.A. (CENTROSUR). \textit{Geoportal - Servicio de Redes de Distribución (capa Poste)}. Disponible en: \url{https://geoportal.centrosur.gob.ec}.
     \bibitem{arcotel_postes} Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL). \textit{Resolución Nro. ARCOTEL-2024-0253}. 2024. Disponible en: \url{https://www.arcotel.gob.ec/wp-content/uploads/2024/12/ARCOTEL-2024-0253.pdf}.
     \bibitem{bm_economia_digital} Banco Mundial. \textit{Economía Digital para América Latina y el Caribe}. Disponible en: \url{https://documents1.worldbank.org/curated/en/099028101262416449/pdf/IDU1814d30001e2a814b741bbf711771cfdc3a0b.pdf}.
-    \bibitem{telegeography_transit} TeleGeography. \textit{IP Transit Pricing in 2026: More Competition, More Price Erosion}. 2026. Disponible en: \url{https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain}.
+    \bibitem{telegeography_transit} TeleGeography. \textit{IP Transit Pricing in 2026: More Competition, More Price Erosion}. 2026. Disponible en: \url{https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain}. \bibitem{tiktok_ecuador} Diario El Mercurio, con datos de Mentinno. \textit{Usuarios de TikTok en Ecuador}. 2025. Disponible en: \url{https://elmercurio.com.ec/?p=1198486}. \bibitem{iptv_costos} S. Kerstens. \textit{White-Label IPTV for ISPs: Total Cost of Ownership Breakdown}. Disponible en: \url{https://dev.to/sander_kerstens_0582734f2/white-label-iptv-for-isps-total-cost-of-ownership-breakdown-4589} (consultado el 25 de diciembre de 2026). \bibitem{zapping_precio} Primicias. \textit{Zapping: transmisión de la LigaPro 2025 y nuevo plan Plus}. 2025. Disponible en: \url{https://www.primicias.ec/deportes/zapping-transmision-partidos-ligapro2025-nuevo-plan-plus-98827/}. \bibitem{mikrotik_mpls} MikroTik. \textit{RouterOS: MPLS Overview}. Disponible en: \url{https://help.mikrotik.com/docs/display/ROS/Mpls+Overview} (consultado el 25 de diciembre de 2026). \bibitem{vsol_olt} V-SOL. \textit{16 Port 10G Combo PON OLT V3600G2-R}. Disponible en: \url{https://www.vsolcn.com/product/16-port-10g-combo-pon-olt-v3600g2-r} (consultado el 25 de diciembre de 2026). \bibitem{vsol_ont} V-SOL. \textit{10G PON HGU ONT with 2.5GE Port and Wi-Fi 6, HG3110AX}. Disponible en: \url{https://www.vsolcn.com/product/xgspon-25ge-3ge-1pots-usb30-wifi6-hgu-ont-hg3110ax} (consultado el 25 de diciembre de 2026). \bibitem{ccr2116} MikroTik. \textit{CCR2116-12G-4S+}. Disponible en: \url{https://mikrotik.com/product/ccr2116_12g_4splus} (consultado el 25 de diciembre de 2026). \bibitem{dell_r360} Dell. \textit{PowerEdge R360 Rack Server}. Disponible en: \url{https://www.dell.com/en-us/shop/ipovw/poweredge-r360} (consultado el 25 de diciembre de 2026). \bibitem{apc_srv} Schneider Electric. \textit{APC Easy UPS SRV RM 3000VA 120V, SRV3KRA}. Disponible en: \url{https://www.se.com/pe/es/product/SRV3KRA/apc-easy-ups-srv-rm-3000va-120v} (consultado el 25 de diciembre de 2026). \bibitem{fdp420} Syscom. \textit{Caja de distribución FiberHome FDP-420E-8}. Disponible en: \url{https://syscom.mx/products/177347} (consultado el 25 de diciembre de 2026). \bibitem{lpscv48} Syscom. \textit{Cierre de empalme LinkedPRO LP-SCV-48}. Disponible en: \url{https://www.syscom.mx/producto/LP-SCV-48-LINKEDPRO-BY-EPCOM-227653.html} (consultado el 25 de diciembre de 2026). \bibitem{corning_adss} Corning. \textit{ADSS Aramid Single Jacket Cable up to 100 m span}. Disponible en: \url{https://www.corning.com/catalog/coc/documents/product-family-specifications/pfss/a/es-ES/adss-aramid-single-jacket-cable-up-to-100m-span-lt-2.3_CALA_ESS.pdf} (consultado el 25 de diciembre de 2026).
 \end{thebibliography}
 
 \clearpage
+\newgeometry{left=1.9cm,right=1.9cm,top=1.3cm,bottom=1.5cm,footskip=0.7cm}\setlength{\columnsep}{18pt}
 \appendix
 \section{Análisis de Precios Unitarios por Rubro}
 \label{sec:anexo_apu}
-Este anexo presenta los 18 APU del presupuesto, generados a partir del libro \texttt{APU\_\allowbreak Presupuesto\_\allowbreak FTTH.xlsx}. Los precios están en USD sin IVA.
+Este anexo presenta los 18 APU del presupuesto, generados a partir del libro \texttt{APU\_\allowbreak Presupuesto\_\allowbreak FTTH.xlsx}. Los precios están en USD sin IVA. La sección C incluye equipos, herramientas y transporte, y el costo directo es la suma de materiales, mano de obra y equipos (CD = M + MO + EQ).
 
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Cable ADSS 12 hilos G.652D, vano 100 m & m & 1.1000 & 0.55 & 0.6050 \\
-Herraje de suspensión & u & 0.0263 & 14.50 & 0.3814 \\
-Herraje de retención & u & 0.0066 & 18.00 & 0.1188 \\
-Soporte de reserva (raqueta) & u & 0.0020 & 35.00 & 0.0700 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{1.1751} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico supervisor de redes & 1 & 4.95 & 0.0160 & 0.0792 \\
-Liniero / técnico instalador & 2 & 4.45 & 0.0160 & 0.1424 \\
-Ayudante & 2 & 4.22 & 0.0160 & 0.1350 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{0.3566} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0178 \\
-Camión canasta con operador & 1 & 28.00 & 0.0160 & 0.4480 \\
-Kit de tendido (poleas, dinamómetro, tensor) & 1 & 4.00 & 0.0160 & 0.0640 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.5298} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2.0616} \\
-Indirectos (\% del CD) & & & 25\% & 0.5154 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.2577 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{2.83} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R01: Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m). Unidad: m.}
-\label{tab:apu_r01}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Cable ADSS 24 hilos G.652D, vano 100 m & m & 1.1000 & 0.80 & 0.8800 \\
-Herraje de suspensión & u & 0.0263 & 14.50 & 0.3814 \\
-Herraje de retención & u & 0.0066 & 18.00 & 0.1188 \\
-Soporte de reserva (raqueta) & u & 0.0020 & 35.00 & 0.0700 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{1.4502} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico supervisor de redes & 1 & 4.95 & 0.0160 & 0.0792 \\
-Liniero / técnico instalador & 2 & 4.45 & 0.0160 & 0.1424 \\
-Ayudante & 2 & 4.22 & 0.0160 & 0.1350 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{0.3566} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0178 \\
-Camión canasta con operador & 1 & 28.00 & 0.0160 & 0.4480 \\
-Kit de tendido (poleas, dinamómetro, tensor) & 1 & 4.00 & 0.0160 & 0.0640 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.5298} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2.3366} \\
-Indirectos (\% del CD) & & & 25\% & 0.5842 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.2921 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{3.21} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R02: Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m). Unidad: m.}
-\label{tab:apu_r02}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Cable ADSS 48 hilos G.652D, vano 100 m & m & 1.1000 & 1.20 & 1.3200 \\
-Herraje de suspensión & u & 0.0263 & 14.50 & 0.3814 \\
-Herraje de retención & u & 0.0066 & 18.00 & 0.1188 \\
-Soporte de reserva (raqueta) & u & 0.0020 & 35.00 & 0.0700 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{1.8901} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico supervisor de redes & 1 & 4.95 & 0.0160 & 0.0792 \\
-Liniero / técnico instalador & 2 & 4.45 & 0.0160 & 0.1424 \\
-Ayudante & 2 & 4.22 & 0.0160 & 0.1350 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{0.3566} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0178 \\
-Camión canasta con operador & 1 & 28.00 & 0.0160 & 0.4480 \\
-Kit de tendido (poleas, dinamómetro, tensor) & 1 & 4.00 & 0.0160 & 0.0640 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.5298} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2.7766} \\
-Indirectos (\% del CD) & & & 25\% & 0.6942 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.3471 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{3.82} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R03: Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m). Unidad: m.}
-\label{tab:apu_r03}
-\end{table}
-
-\clearpage
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Cable ADSS 96 hilos G.652D, vano 100 m & m & 1.1000 & 2.10 & 2.3100 \\
-Herraje de suspensión & u & 0.0263 & 14.50 & 0.3814 \\
-Herraje de retención & u & 0.0066 & 18.00 & 0.1188 \\
-Soporte de reserva (raqueta) & u & 0.0020 & 35.00 & 0.0700 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{2.8801} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico supervisor de redes & 1 & 4.95 & 0.0160 & 0.0792 \\
-Liniero / técnico instalador & 2 & 4.45 & 0.0160 & 0.1424 \\
-Ayudante & 2 & 4.22 & 0.0160 & 0.1350 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{0.3566} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0178 \\
-Camión canasta con operador & 1 & 28.00 & 0.0160 & 0.4480 \\
-Kit de tendido (poleas, dinamómetro, tensor) & 1 & 4.00 & 0.0160 & 0.0640 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.5298} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{3.7666} \\
-Indirectos (\% del CD) & & & 25\% & 0.9417 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.4708 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{5.18} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R04: Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m). Unidad: m.}
-\label{tab:apu_r04}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Manga de empalme 48 fusiones con bandejas & u & 1.0000 & 60.00 & 60.0000 \\
-Splitter PLC 1:8 para mufa (sin conectores) & u & 1.0000 & 12.00 & 12.0000 \\
-Fleje, hebilla y soporte para caja o mufa & u & 1.0000 & 5.00 & 5.0000 \\
-Soporte de reserva (raqueta) & u & 1.0000 & 35.00 & 35.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{112.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico empalmador / certificador & 1 & 4.95 & 4.0000 & 19.8000 \\
-Ayudante & 1 & 4.22 & 4.0000 & 16.8800 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{36.6800} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 1.8340 \\
-Camión canasta con operador & 1 & 28.00 & 1.0000 & 28.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{29.8340} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{178.5140} \\
-Indirectos (\% del CD) & & & 25\% & 44.6285 \\
-Utilidad (\% de CD + CI) & & & 10\% & 22.3143 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{245.46} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R05: Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones). Unidad: u.}
-\label{tab:apu_r05}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Manga de empalme 48 fusiones con bandejas & u & 1.0000 & 60.00 & 60.0000 \\
-Fleje, hebilla y soporte para caja o mufa & u & 1.0000 & 5.00 & 5.0000 \\
-Soporte de reserva (raqueta) & u & 1.0000 & 35.00 & 35.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{100.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico empalmador / certificador & 1 & 4.95 & 3.0000 & 14.8500 \\
-Ayudante & 1 & 4.22 & 3.0000 & 12.6600 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{27.5100} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 1.3755 \\
-Camión canasta con operador & 1 & 28.00 & 1.0000 & 28.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{29.3755} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{156.8855} \\
-Indirectos (\% del CD) & & & 25\% & 39.2214 \\
-Utilidad (\% de CD + CI) & & & 10\% & 19.6107 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{215.72} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R06: Instalación de manga de derivación troncal (sin fusiones). Unidad: u.}
-\label{tab:apu_r06}
-\end{table}
-
-\clearpage
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Caja NAP 8 puertos SC/APC, IP65 & u & 1.0000 & 25.00 & 25.0000 \\
-Splitter PLC 1:4 SC/APC para caja NAP & u & 1.0000 & 8.00 & 8.0000 \\
-Fleje, hebilla y soporte para caja o mufa & u & 1.0000 & 5.00 & 5.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{38.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Liniero / técnico instalador & 1 & 4.45 & 1.0000 & 4.4500 \\
-Ayudante & 1 & 4.22 & 1.0000 & 4.2200 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{8.6700} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.4335 \\
-Camión canasta con operador & 1 & 28.00 & 1.0000 & 28.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{28.4335} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{75.1035} \\
-Indirectos (\% del CD) & & & 25\% & 18.7759 \\
-Utilidad (\% de CD + CI) & & & 10\% & 9.3879 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{103.27} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R07: Suministro e instalación de caja NAP con splitter 1:4. Unidad: u.}
-\label{tab:apu_r07}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Protector de fusión 60 mm & u & 1.0000 & 0.10 & 0.1000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{0.1000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico empalmador / certificador & 1 & 4.95 & 0.1500 & 0.7425 \\
-Ayudante & 1 & 4.22 & 0.1500 & 0.6330 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{1.3755} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0688 \\
-Fusionadora de fibra (alquiler) & 1 & 8.00 & 0.1500 & 1.2000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{1.2688} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2.7443} \\
-Indirectos (\% del CD) & & & 25\% & 0.6861 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.3430 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{3.77} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R08: Fusión de fibra óptica en mufa, manga, caja u ODF. Unidad: u (hilo).}
-\label{tab:apu_r08}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{0.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico empalmador / certificador & 1 & 4.95 & 0.2500 & 1.2375 \\
-Ayudante & 1 & 4.22 & 0.2500 & 1.0550 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{2.2925} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.1146 \\
-OTDR y medidor de potencia (alquiler) & 1 & 10.00 & 0.2500 & 2.5000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{2.6146} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{4.9071} \\
-Indirectos (\% del CD) & & & 25\% & 1.2268 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.6134 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{6.75} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R09: Certificación OTDR y de potencia por hilo. Unidad: u (hilo).}
-\label{tab:apu_r09}
-\end{table}
-
-\clearpage
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Etiqueta de identificación con brida (ARCOTEL) & u & 1.0000 & 0.80 & 0.8000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{0.8000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Liniero / técnico instalador & 1 & 4.45 & 0.0500 & 0.2225 \\
-Ayudante & 1 & 4.22 & 0.0500 & 0.2110 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{0.4335} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0217 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.0217} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{1.2552} \\
-Indirectos (\% del CD) & & & 25\% & 0.3138 \\
-Utilidad (\% de CD + CI) & & & 10\% & 0.1569 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{1.73} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R10: Etiquetado de cable en poste. Unidad: u.}
-\label{tab:apu_r10}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Poste de hormigón 12 m, 500 kg & u & 1.0000 & 300.00 & 300.0000 \\
-Material de base y relleno para poste & glb & 1.0000 & 15.00 & 15.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{315.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico supervisor de redes & 1 & 4.95 & 2.0000 & 9.9000 \\
-Liniero / técnico instalador & 2 & 4.45 & 2.0000 & 17.8000 \\
-Ayudante & 2 & 4.22 & 2.0000 & 16.8800 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{44.5800} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 2.2290 \\
-Camión grúa con operador & 1 & 40.00 & 2.0000 & 80.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{82.2290} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{441.8090} \\
-Indirectos (\% del CD) & & & 25\% & 110.4523 \\
-Utilidad (\% de CD + CI) & & & 10\% & 55.2261 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{607.49} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R11: Plantado de poste de hormigón 12 m (vano mayor a 50 m). Unidad: u.}
-\label{tab:apu_r11}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Tubería metálica galvanizada 2'' & m & 1.0500 & 12.00 & 12.6000 \\
-Abrazadera para tubería en estructura de puente & u & 0.5000 & 3.00 & 1.5000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{14.1000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Liniero / técnico instalador & 2 & 4.45 & 0.2670 & 2.3763 \\
-Ayudante & 2 & 4.22 & 0.2670 & 2.2535 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{4.6298} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.2315 \\
-Camión canasta con operador & 1 & 28.00 & 0.2670 & 7.4760 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{7.7075} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{26.4373} \\
-Indirectos (\% del CD) & & & 25\% & 6.6093 \\
-Utilidad (\% de CD + CI) & & & 10\% & 3.3047 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{36.35} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R12: Cruce por puente en tubería metálica galvanizada. Unidad: m.}
-\label{tab:apu_r12}
-\end{table}
-
-\clearpage
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-OLT XGS-PON 16 puertos, fuentes redundantes & u & 1.0000 & 3,000.00 & 3,000.0000 \\
-Patch cords y accesorios de cabecera & glb & 1.0000 & 50.00 & 50.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{3,050.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico integrador de equipos & 1 & 4.95 & 8.0000 & 39.6000 \\
-Ayudante & 1 & 4.22 & 8.0000 & 33.7600 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{73.3600} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 3.6680 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{3.6680} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{3,127.0280} \\
-Indirectos (\% del CD) & & & 10\% & 312.7028 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{3,439.73} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R13: Suministro e instalación de OLT XGS-PON 16 puertos. Unidad: u.}
-\label{tab:apu_r13}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Módulo óptico XGS-PON N1 & u & 1.0000 & 300.00 & 300.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{300.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico integrador de equipos & 1 & 4.95 & 0.2500 & 1.2375 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{1.2375} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.0619 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{0.0619} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{301.2994} \\
-Indirectos (\% del CD) & & & 10\% & 30.1299 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{331.43} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R14: Suministro e instalación de módulo óptico XGS-PON N1. Unidad: u.}
-\label{tab:apu_r14}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Router de borde BGP/CGNAT, 10G & u & 1.0000 & 1,000.00 & 1,000.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{1,000.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico integrador de equipos & 1 & 4.95 & 8.0000 & 39.6000 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{39.6000} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 1.9800 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{1.9800} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{1,041.5800} \\
-Indirectos (\% del CD) & & & 10\% & 104.1580 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{1,145.74} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R15: Suministro y configuración de router de borde. Unidad: u.}
-\label{tab:apu_r15}
-\end{table}
-
-\clearpage
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Servidor de gestión (RADIUS, OSS/BSS, monitoreo) & u & 1.0000 & 2,500.00 & 2,500.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{2,500.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Técnico integrador de equipos & 1 & 4.95 & 16.0000 & 79.2000 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{79.2000} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 3.9600 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{3.9600} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2,583.1600} \\
-Indirectos (\% del CD) & & & 10\% & 258.3160 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{2,841.48} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R16: Suministro y configuración de servidor de gestión. Unidad: u.}
-\label{tab:apu_r16}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Rack 42U con organizadores & u & 1.0000 & 450.00 & 450.0000 \\
-ODF 96 puertos con pigtails SC/APC & u & 1.0000 & 350.00 & 350.0000 \\
-UPS en línea 3 kVA con baterías & u & 1.0000 & 900.00 & 900.0000 \\
-Sistema de puesta a tierra del nodo & glb & 1.0000 & 300.00 & 300.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{2,000.0000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Liniero / técnico instalador & 2 & 4.45 & 24.0000 & 213.6000 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{213.6000} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 10.6800 \\
-Camioneta de servicio & 1 & 10.00 & 4.0000 & 40.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{50.6800} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{2,264.2800} \\
-Indirectos (\% del CD) & & & 10\% & 226.4280 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{2,490.71} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R17: Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra). Unidad: glb.}
-\label{tab:apu_r17}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-{\footnotesize
-\begin{tabularx}{\textwidth}{Xrrrr}
-\toprule
-\textbf{A. MATERIALES} & \textbf{Unidad} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Total} \\
-\midrule
-Cable drop 1 hilo tipo figura 8 & m & 80.0000 & 0.18 & 14.4000 \\
-Gancho / tensor para acometida & u & 4.0000 & 1.00 & 4.0000 \\
-Conector rápido SC/APC & u & 2.0000 & 1.50 & 3.0000 \\
-Roseta óptica & u & 1.0000 & 3.00 & 3.0000 \\
-ONT XGS-PON Wi-Fi 6 & u & 1.0000 & 50.00 & 50.0000 \\
-\multicolumn{4}{l}{\textit{Subtotal materiales (M)}} & \textit{74.4000} \\
-\midrule
-\textbf{B. MANO DE OBRA} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Liniero / técnico instalador & 1 & 4.45 & 2.2900 & 10.1905 \\
-Ayudante & 1 & 4.22 & 2.2900 & 9.6638 \\
-\multicolumn{4}{l}{\textit{Subtotal mano de obra (MO)}} & \textit{19.8543} \\
-\midrule
-\textbf{C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE} & \textbf{Número} & \textbf{USD/h} & \textbf{h/u} & \textbf{Total} \\
-\midrule
-Herramienta menor (\% de MO) & & 5\% & & 0.9927 \\
-Camioneta de servicio & 1 & 10.00 & 2.2900 & 22.9000 \\
-\multicolumn{4}{l}{\textit{Subtotal equipos (EQ)}} & \textit{23.8927} \\
-\midrule
-\textbf{COSTO DIRECTO (CD = M + MO + EQ)} & & &  & \textbf{118.1470} \\
-Indirectos (\% del CD) & & & 10\% & 11.8147 \\
-Utilidad (\% de CD + CI) & & & 0\% & 0.0000 \\
-\textbf{PRECIO UNITARIO (USD sin IVA)} & & &  & \textbf{129.96} \\
-\bottomrule
-\end{tabularx}
-}
-\caption{APU del rubro R18: Instalación de acometida (80 m) y ONT por cliente. Unidad: u.}
-\label{tab:apu_r18}
-\end{table}
-
+\input{anexo_apu}
 \end{document}

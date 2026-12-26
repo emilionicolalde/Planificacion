@@ -21,14 +21,14 @@ SAL = dict(GG=('Gerente General', 1200), JT=('Jefe Técnico', 1000), CC=('Coordi
 DOT_ORG = {1: dict(GG=1, JT=1, CC=1, AA=1, TI=2, AC=1), 2: dict(GG=1, JT=1, CC=1, AA=1, NOC=1, TI=3, EV=1, AC=1),
            3: dict(GG=1, JT=1, CC=1, AA=1, NOC=1, TI=4, EV=1, AC=2)}
 DOT_ADJ = {1: dict(GG=1, JT=1, AA=1, TI=2, AC=1), 2: dict(GG=1, JT=1, AA=1, TI=2, EV=1, AC=1),
-           3: dict(GG=1, JT=1, AA=1, NOC=1, TI=3, EV=1, AC=1)}
+           3: dict(GG=1, JT=1, AA=1, NOC=1, TI=2, EV=1, AC=1)}
 ESC = {
-    'Base': dict(desc='Plan actual del informe', arpu=19.89, cli=[250, 600, 1000, 1150, 1300] + [1300] * 5,
+    'Base': dict(desc='Plan actual del informe', arpu=19.89, cli=[250, 600, 960, 1150, 1300] + [1300] * 5,
                  dot=DOT_ORG, wan_p=0.40, wan_min=[5000, 7500, 10000], wan_mbps=10, otros=2150, recon=1.0, ampl4=16000, ampl6=0),
-    'Ajustado': dict(desc='Plan ajustado propuesto', arpu=21.00, cli=[250, 600, 1000, 1200, 1400, 1500] + [1600] * 4,
-                     dot=DOT_ADJ, wan_p=0.30, wan_min=[0, 0, 0], wan_mbps=10, otros=1800, recon=0.5, ampl4=16000, ampl6=16000),
+    'Ajustado': dict(desc='Plan ajustado propuesto', arpu=21.00, cli=[250, 600, 960, 1200, 1400, 1500] + [1600] * 4,
+                     dot=DOT_ADJ, wan_p=0.30, wan_min=[0, 0, 0], wan_mbps=10, otros=1800, recon=0.5, ampl4=19000, ampl6=11000),
 }
-COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99302, fase2=93137, preop=3000, mant=0.02, var=0.06,
+COM = dict(tasa=0.12, churn=0.015, alta=129.96, fase1=99302, fase2=93137, conting=0.05, preop=3000, mant=0.02, var=0.06,
            poste=8.83, postes1=559, postes2=1126, carga=1.35, part=0.15, ir=0.25, vida=10)
 
 
@@ -48,8 +48,8 @@ def modelo(e, **over):
     altas_n = [0] + [max(0, cli[i] - cli[i - 1]) for i in range(1, N + 1)]
     altas_r = [0] + [c['churn'] * 12 * avg[i] for i in range(1, N + 1)]
     capex = [0] * (N + 1)
-    capex[0] = c['fase1'] * e.get('k_capex', 1) + c['preop'] + nomina(e['dot'], 1) * 3 * c['carga']
-    capex[1] += c['fase2'] * e.get('k_capex', 1); capex[4] += e['ampl4']; capex[6] += e['ampl6']
+    capex[0] = c['fase1'] * (1 + c['conting']) * e.get('k_capex', 1) + c['preop'] + nomina(e['dot'], 1) * 3 * c['carga']
+    capex[1] += c['fase2'] * (1 + c['conting']) * e.get('k_capex', 1); capex[4] += e['ampl4']; capex[6] += e['ampl6']
     for i in range(N + 1): capex[i] += (altas_n[i] + altas_r[i] * e['recon']) * c['alta']
     dep = [sum(capex[:i]) / c['vida'] for i in range(N + 1)]
     fc, tax, loss, filas = [], [], 0, []
@@ -111,16 +111,16 @@ def hoja(wb, nombre, e):
     sup = [('Tasa de descuento', c['tasa']), ('ARPU mensual sin IVA (USD)', e['arpu']), ('Abandono mensual (churn)', c['churn']),
            ('Costo de alta: acometida + ONT (USD, R18)', c['alta']), ('Fracción del costo de alta en reposiciones', e['recon']),
            ('Inversión fase 1 (USD, presupuesto)', c['fase1']), ('Inversión fase 2 (USD, presupuesto)', c['fase2']),
-           ('Gastos preoperativos: constitución y trámites (USD)', c['preop']), ('Ampliación año 4: 2.ª OLT y densificación (USD)', e['ampl4']), ('Ampliación año 6: densificación (USD)', e['ampl6']),
+           ('Gastos preoperativos: constitución y trámites (USD)', c['preop']), ('Ampliación año 4: 3.ª OLT y segundos splitters (USD)', e['ampl4']), ('Ampliación año 6: 4.ª OLT y segundos splitters (USD)', e['ampl6']),
            ('Precio del tránsito IP (USD por Mbps al mes)', e['wan_p']), ('Tránsito contratado por cliente (Mbps)', e['wan_mbps']),
            ('Arriendo de poste (USD por poste al año)', c['poste']), ('Otros gastos fijos (USD al mes)', e['otros']),
            ('Gastos variables (% de ingresos)', c['var']), ('Mantenimiento de planta externa (% de la inversión)', c['mant']),
            ('Factor de carga social sobre sueldos', c['carga']), ('Participación de trabajadores', c['part']),
-           ('Impuesto a la renta', c['ir']), ('Vida útil para depreciación (años)', c['vida'])]
+           ('Impuesto a la renta', c['ir']), ('Vida útil para depreciación (años)', c['vida']), ('Contingencia sobre la construcción', c['conting'])]
     P = {}
     for j, (t, v) in enumerate(sup):
         r = 3 + j; ws.cell(r, 1, t); ws.cell(r, 2, v).fill = Y; P[t.split(' (')[0]] = 'B%d' % r
-        if isinstance(v, float) and v < 1: ws.cell(r, 2).number_format = '0.0%' if t.startswith(('Tasa', 'Abandono', 'Gastos var', 'Mant', 'Particip', 'Impuesto')) else '0.00'
+        if isinstance(v, float) and v < 1: ws.cell(r, 2).number_format = '0.0%' if t.startswith(('Tasa', 'Abandono', 'Gastos var', 'Mant', 'Particip', 'Impuesto', 'Contingencia')) else '0.00'
     p = lambda k: '$' + P[k][0] + '$' + P[k][1:]
     # Nómina
     r0 = 25; ws.cell(r0, 1, 'Personal: sueldo mensual y dotación por año').font = B
@@ -152,7 +152,7 @@ def hoja(wb, nombre, e):
         if i == 0:
             for n in rows[1:]:
                 s(n, 0)
-            s('Inversión en red y altas', '=%s+%s+3*%s*%s%d' % (p('Inversión fase 1'), p('Gastos preoperativos: constitución y trámites'), p('Factor de carga social sobre sueldos'), L(col0 + 1), nom))
+            s('Inversión en red y altas', '=%s*(1+%s)+%s+3*%s*%s%d' % (p('Inversión fase 1'), p('Contingencia sobre la construcción'), p('Gastos preoperativos: constitución y trámites'), p('Factor de carga social sobre sueldos'), L(col0 + 1), nom))
             s('Flujo de caja neto', '=%s%d-%s%d-%s%d+%s%d' % (C, R_['EBITDA'], C, R_['Participación e impuesto a la renta'], C, R_['Inversión en red y altas'], C, R_['Valor residual']))
             s('Flujo descontado', '=%s%d/(1+%s)^%s%d' % (C, R_['Flujo de caja neto'], p('Tasa de descuento'), C, R_['Año']))
             s('Flujo descontado acumulado', '=%s%d' % (C, R_['Flujo descontado']))
@@ -178,9 +178,9 @@ def hoja(wb, nombre, e):
         s('Pérdida acumulada por amortizar', '=MAX(0,%s%d-%s%d)' % (Pv, R_['Pérdida acumulada por amortizar'], C, R_['Utilidad antes de impuestos']))
         s('Participación e impuesto a la renta', '=%s%d*(%s+(1-%s)*%s)' % (C, R_['Base imponible'], p('Participación de trabajadores'), p('Participación de trabajadores'), p('Impuesto a la renta')))
         inv = '=(%s%d+%s%d*%s)*%s' % (C, R_['Altas nuevas'], C, R_['Reposiciones por abandono'], p('Fracción del costo de alta en reposiciones'), p('Costo de alta: acometida + ONT'))
-        if i == 1: inv += '+' + p('Inversión fase 2')
-        if i == 4: inv += '+' + p('Ampliación año 4: 2.ª OLT y densificación')
-        if i == 6: inv += '+' + p('Ampliación año 6: densificación')
+        if i == 1: inv += '+%s*(1+%s)' % (p('Inversión fase 2'), p('Contingencia sobre la construcción'))
+        if i == 4: inv += '+' + p('Ampliación año 4: 3.ª OLT y segundos splitters')
+        if i == 6: inv += '+' + p('Ampliación año 6: 4.ª OLT y segundos splitters')
         s('Inversión en red y altas', inv)
         s('Valor residual', '=SUMPRODUCT($%s%d:$%s%d,$%s%d:$%s%d)/%s' % (L(col0), R_['Inversión en red y altas'], L(col0 + N), R_['Inversión en red y altas'], L(col0), R_['Año'], L(col0 + N), R_['Año'], p('Vida útil para depreciación')) if i == N else 0)
         s('Flujo de caja neto', '=%s%d-%s%d-%s%d+%s%d' % (C, R_['EBITDA'], C, R_['Participación e impuesto a la renta'], C, R_['Inversión en red y altas'], C, R_['Valor residual']))
@@ -191,7 +191,7 @@ def hoja(wb, nombre, e):
     rk = R_['Flujo descontado acumulado'] + 2
     fcr = '%s%d:%s%d' % (L(col0), R_['Flujo de caja neto'], L(col0 + N), R_['Flujo de caja neto'])
     ws.cell(rk, 1, 'VAN (USD)').font = B; ws.cell(rk, 2, '=%s%d+NPV(%s,%s%d:%s%d)' % (L(col0), R_['Flujo de caja neto'], p('Tasa de descuento'), L(col0 + 1), R_['Flujo de caja neto'], L(col0 + N), R_['Flujo de caja neto'])).number_format = '#,##0;[Red]-#,##0'
-    ws.cell(rk + 1, 1, 'TIR').font = B; ws.cell(rk + 1, 2, '=IFERROR(IRR(%s),"no existe")' % fcr).number_format = '0.0%'
+    ws.cell(rk + 1, 1, 'TIR').font = B; ws.cell(rk + 1, 2, '=IFERROR(IRR(%s),IFERROR(IRR(%s,-0.05),"no existe"))' % (fcr, fcr)).number_format = '0.0%'
     ws.cell(rk + 2, 1, 'Margen EBITDA en el año 10').font = B; ws.cell(rk + 2, 2, '=%s%d/%s%d' % (L(col0 + N), R_['EBITDA'], L(col0 + N), R_['Ingresos por servicio'])).number_format = '0.0%'
     ws.column_dimensions['A'].width = 52; ws.column_dimensions['B'].width = 14; ws.column_dimensions['C'].width = 3
     for i in range(N + 1): ws.column_dimensions[L(col0 + i)].width = 11
@@ -219,6 +219,29 @@ for k in ESC:
         ws.cell(r, 1, n); ws.cell(r, 2, round(a)); ws.cell(r, 3, round(b)); r += 1
     ws.cell(r, 1, 'ARPU de equilibrio (VAN = 0)'); ws.cell(r, 2, round(eq[k], 2)); r += 2
 ws.column_dimensions['A'].width = 34; ws.column_dimensions['B'].width = 26; ws.column_dimensions['C'].width = 14
+
+# ampliación sobre los 960 clientes de la red construida: un segundo splitter 1:4 por caja (cajas de 8 puertos), sin cable nuevo.
+# Precios unitarios del libro de APU; los splitters usan solo la mano de obra y el equipo de R05 y R07, con 25 % de indirectos y 10 % de utilidad.
+wa = wb.create_sheet('Ampliacion')
+wa['A1'] = 'Costo de ampliar la red sobre 960 clientes (USD sin IVA)'; wa['A1'].font = Font(bold=True, size=12)
+wa['A2'] = 'La red construida tiene 240 cajas × 4 puertos = 960 clientes. Cada caja admite un segundo splitter 1:4 y cada sector un segundo puerto PON, con los hilos ya tendidos.'
+for j, h in enumerate(['Concepto', 'PU', 'Plan actual, año 4 (a 1,300)', 'Plan ajustado, año 4 (a 1,400)', 'Plan ajustado, año 6 (a 1,600)', 'Origen del PU']): wa.cell(4, 1 + j, h).font = Font(bold=True)
+for j, v in enumerate([340, 440, 200]): wa.cell(5, 3 + j, v).fill = PatternFill('solid', fgColor='FFF2CC')
+wa.cell(5, 1, 'Clientes adicionales')
+filas_a = [('Splitters 1:4 adicionales en cajas NAP', '=ROUND((8+37.10)*1.25*1.1,2)', '=ROUNDUP({c}5/4,0)', 'M11 (8 USD) + MO y EQ de R07'),
+           ('Puertos PON: módulos XGS-PON', 331.43, '=ROUNDUP({c}5/32,0)', 'R14'),
+           ('Splitters 1:8 adicionales en mufas', '=ROUND((12+66.51)*1.25*1.1,2)', '={c}7', 'M09 (12 USD) + MO y EQ de R05'),
+           ('OLT de 16 puertos', 3439.73, '=1', 'R13'),
+           ('Fusiones (11 por puerto PON y 1 por splitter 1:4)', 3.77, '=11*{c}7+{c}6', 'R08'),
+           ('Certificación (2 hilos por puerto PON y 1 por splitter 1:4)', 6.75, '=2*{c}7+{c}6', 'R09')]
+for i, (n_, pu, f, o) in enumerate(filas_a, 6):
+    wa.cell(i, 1, n_); wa.cell(i, 2, pu).number_format = '#,##0.00'; wa.cell(i, 6, o)
+    for c_ in 'CDE': wa[c_ + str(i)] = f.format(c=c_)
+wa.cell(12, 1, 'Total calculado').font = Font(bold=True); wa.cell(13, 1, 'Monto usado en el flujo de caja').font = Font(bold=True)
+for c_, v in zip('CDE', (ESC['Base']['ampl4'], ESC['Ajustado']['ampl4'], ESC['Ajustado']['ampl6'])):
+    wa[c_ + '12'] = '=SUMPRODUCT($B$6:$B$11,%s6:%s11)' % (c_, c_); wa[c_ + '12'].number_format = '#,##0'
+    wa[c_ + '13'] = v; wa[c_ + '13'].number_format = '#,##0'
+for c_, w_ in zip('ABCDEF', (56, 10, 28, 30, 30, 32)): wa.column_dimensions[c_].width = w_
 wb.save(XL)
 
 # verificación: recalcular con LibreOffice y comparar el VAN

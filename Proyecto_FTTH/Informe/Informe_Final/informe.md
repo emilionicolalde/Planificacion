@@ -1,7 +1,7 @@
 <!-- GENERADO desde main.tex con Scripts/tex_a_md.py: no editar a mano (main.tex es la fuente).
      Marcas: ⟦ref:label⟧ = \ref, ⟦cite:clave⟧ = \cite, ⟦bib:clave⟧ = \bibitem.
      Portada, preámbulo y estilos viven solo en main.tex. Unidades: en el .tex van con \SI{}{}.
-     Etiquetas existentes: sec:resumen, tab:trazabilidad, sec:zona, fig:zona, fig:zona_ampliada, tab:zonas, fig:domicilios, fig:postes, tab:competencia, tab:demanda, sec:encuesta, sec:comercializacion, tab:planes, tab:captacion, tab:wan, sec:nap, tab:opciones_nap, fig:nap_a, fig:nap_b, sec:fases, tab:fases, sec:norma_aerea, tab:matriz_ambiental, tab:pma, sec:componentes, tab:tecnologias, tab:componentes, sec:ruteo, tab:objetivos_red, fig:red_fibra, fig:red_detalle, fig:red_no, fig:red_ne, fig:red_so, fig:red_se, tab:materiales_red, sec:observaciones, tab:observaciones, sec:presupuesto, tab:volumenes, tab:apu_resumen, tab:presupuesto, sec:cronograma, tab:cronograma, fig:gantt, tab:valorado, sec:organigrama, fig:organigrama, tab:funciones, sec:operacion, tab:sla, tab:kpi, sec:rentabilidad, tab:personal, tab:flujo_base, tab:flujo_ajustado, tab:escenarios, fig:flujo, tab:sensibilidad, sec:anexo_apu, tab:apu_r01, tab:apu_r02, tab:apu_r03, tab:apu_r04, tab:apu_r05, tab:apu_r06, tab:apu_r07, tab:apu_r08, tab:apu_r09, tab:apu_r10, tab:apu_r11, tab:apu_r12, tab:apu_r13, tab:apu_r14, tab:apu_r15, tab:apu_r16, tab:apu_r17, tab:apu_r18 -->
+     Etiquetas existentes: sec:resumen, tab:trazabilidad, sec:zona, fig:zona, fig:zona_ampliada, fig:domicilios, tab:zonas, fig:postes, tab:competencia, tab:demanda, sec:encuesta, sec:comercializacion, tab:planes, tab:captacion, sec:tv, tab:tv, tab:wan, fig:splitters, sec:nap, tab:opciones_nap, fig:nap_a, fig:nap_b, sec:fases, tab:fases, fig:fases, sec:norma_aerea, tab:matriz_ambiental, tab:pma, fig:topologia, fig:presupuesto_optico, sec:componentes, tab:tecnologias, tab:componentes, tab:modelos, fig:equipos_pop, sec:ruteo, fig:equipos, tab:objetivos_red, fig:red_fibra, fig:red_detalle, fig:red_no, fig:red_ne, fig:red_so, fig:red_se, fig:red_leyenda, tab:materiales_red, sec:observaciones, tab:observaciones, sec:presupuesto, tab:volumenes, tab:apu_resumen, tab:presupuesto, sec:cronograma, tab:cronograma, fig:gantt, tab:valorado, sec:organigrama, fig:organigrama, tab:funciones, sec:operacion, fig:alta, tab:sla, tab:kpi, sec:rentabilidad, tab:personal, tab:flujo_base, tab:flujo_ajustado, tab:escenarios, fig:flujo, tab:sensibilidad, sec:anexo_apu, tab:apu_r01, tab:apu_r02, tab:apu_r03, tab:apu_r04, tab:apu_r05, tab:apu_r06, tab:apu_r07, tab:apu_r08, tab:apu_r09, tab:apu_r10, tab:apu_r11, tab:apu_r12, tab:apu_r13, tab:apu_r14, tab:apu_r15, tab:apu_r16, tab:apu_r17, tab:apu_r18 -->
 
 # Plan de Gestión del Proyecto (Metodología PMI)
 
@@ -26,7 +26,7 @@ El presente documento define la planificación integral del proyecto bajo el mar
 <td style="text-align: left;"> <strong><strong>Objetivos (SMART)</strong></strong></td>
 <td style="text-align: left;"><strong>Alcance:</strong> Diseñar red lógica/física y modelo de negocio para 1,000 clientes.<br />
 <strong>Tiempo:</strong> Entregar el expediente técnico y financiero en 16 semanas.<br />
-<strong>Costos:</strong> Diseñar una infraestructura que logre viabilidad financiera (VAN <span class="math inline"> &gt; 0</span>) con 1,000 clientes activos (penetración aproximada del 13%) al año 3.</td>
+<strong>Costos:</strong> Diseñar una infraestructura que logre viabilidad financiera (VAN <span class="math inline"> &gt; 0</span>) con unos 1,000 clientes activos al año 3 (960 según la capacidad de la red presupuestada, penetración del 13%). <em>Estado: no se cumple con los supuestos actuales. El VAN es de <span class="math inline">−447, 728</span> USD en el plan actual y de <span class="math inline">−51, 370</span> USD en el ajustado, que solo llega a VAN <span class="math inline"> &gt; 0</span> con un ingreso medio de al menos 22.22 USD al mes por cliente (Sección ⟦ref:sec:rentabilidad⟧).</em></td>
 </tr>
 <tr>
 <td style="text-align: left;"> <strong><strong>Director de Proyecto</strong></strong></td>
@@ -109,7 +109,7 @@ Los planes han sido formulados bajo un principio de interdependencia y coherenci
 
 2.  **Gestión del Cronograma:** Se controla con los 4 hitos de revisión obligatorios, que coinciden con las entregas del curso: Entrega 1 (5 al 11 de octubre de 2026), Entrega 2 (2 al 8 de noviembre), Entrega 3 (4 al 6 de diciembre) y entrega final con sustentación (1 al 3 de enero de 2027). Se vincula con el Plan de Recursos para evitar sobrecarga en las semanas 6 a 10 (diseño técnico).
 
-3.  **Gestión de los Costos:** Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora reservas de contingencia calculadas desde el Plan de Riesgos.
+3.  **Gestión de los Costos:** Establece la estimación ascendente (desde el rubro más pequeño en APUs hasta el presupuesto total). Incorpora una reserva de contingencia del 5% del costo de construcción (9,622 USD), separada del presupuesto, para cubrir los eventos del Plan de Riesgos (Sección ⟦ref:sec:presupuesto⟧).
 
 4.  **Gestión de la Calidad:** Asegura que el paquete EDT 3.0 cumpla la norma ARCOTEL y los parámetros de atenuación óptica en la red XGS-PON. Los diseños pasarán por una revisión de pares antes de la entrega final.
 
@@ -155,8 +155,13 @@ El análisis de este polígono arrojó los resultados de la Tabla ⟦ref:tab:zon
 La zona definitiva se trazó como un radio de 1 km alrededor del Nodo PoP (-2.9015°, -78.9814°), recortado al sur por la Circunvalación Sur (E35), pues al otro lado de esta vía el territorio es de ladera con baja densidad habitacional. El polígono resultante (Figura ⟦ref:fig:zona_ampliada⟧) tiene unas **267 ha** y abarca, además de la zona inicial, los sectores de Totoracocha, Monay, Cañaribamba, la Ciudadela La Prensa y el margen sur del río Tomebamba hasta la Av. 24 de Mayo.
 
 <figure id="fig:zona_ampliada" data-latex-placement="htbp">
-<img src="Imgs/Zona_Ampliada.jpg" style="width:95.0%" />
-<figcaption>Zona de cobertura ampliada (contorno celeste) frente a la zona inicial (contorno amarillo). En rojo, las edificaciones identificadas; la estrella blanca marca el Nodo PoP.</figcaption>
+<img src="Imgs/Zona_Ampliada.jpg" />
+<figcaption>Zona ampliada (celeste) frente a la inicial (amarillo), con las edificaciones en rojo y el Nodo PoP como estrella blanca.</figcaption>
+</figure>
+
+<figure id="fig:domicilios" data-latex-placement="htbp">
+<img src="Imgs/Domicilios_Detalle.jpg" />
+<figcaption>Detalle de edificaciones (polígonos rojos) y domicilios estimados (puntos amarillos), calles Pablo Neruda y Constancio Vigil.</figcaption>
 </figure>
 
 <div id="tab:zonas">
@@ -175,11 +180,6 @@ Comparación entre la zona inicial y la zona de cobertura ampliada.
 
 La estimación de viviendas no considera el número de pisos: en edificaciones de dos o tres plantas con departamentos de arriendo, frecuentes en el sector, el número real de hogares será mayor, por lo que la cifra de 7,592 viviendas debe entenderse como un valor conservador.
 
-<figure id="fig:domicilios" data-latex-placement="htbp">
-<img src="Imgs/Domicilios_Detalle.jpg" style="width:85.0%" />
-<figcaption>Detalle de las edificaciones (polígonos rojos) y de los domicilios estimados (puntos amarillos) en el sector de las calles Pablo Neruda y Constancio Vigil.</figcaption>
-</figure>
-
 ## Infraestructura de Postería
 
 La capa oficial de CENTROSUR registra **3,065 postes** dentro de la zona de cobertura. Tras la clasificación, **2,672 postes** se ubican en calle y son aptos para el tendido aéreo y la instalación de cajas NAP, lo que equivale a unas 2.8 viviendas por poste. Los 393 restantes, ubicados en parques e interiores de manzana, corresponden mayoritariamente a alumbrado ornamental y se descartaron. La detección automática sobre imágenes sirvió además como validación: 1,854 de los 1,865 postes detectados coinciden con un poste de la capa oficial, con un error posicional mediano de 0.44 m.
@@ -197,7 +197,7 @@ Para dar cumplimiento a los requerimientos de la fase de análisis de mercado y 
 
 ## Universo de Mercado y Población Objetivo
 
-El universo de mercado corresponde a las **7,592 viviendas estimadas** en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar **1,000 clientes activos**, equivalentes a una penetración aproximada del 13% de este universo.
+El universo de mercado corresponde a las **7,592 viviendas estimadas** en la zona de cobertura (3,221 edificaciones identificadas), que engloban hogares, unidades familiares y pequeños negocios o PyMEs. La meta comercial del proyecto es alcanzar **unos 1,000 clientes activos**, 960 con la red presupuestada (Sección ⟦ref:sec:nap⟧), equivalentes a una penetración aproximada del 13% de este universo.
 
 - **Crecimiento Habitacional:** De acuerdo con las tasas demográficas del cantón Cuenca, el sector presenta una tasa de crecimiento anual compuesta (CAGR) de nuevos predios residenciales estimada en un $`2.5\%`$ anual.
 
@@ -213,14 +213,14 @@ Mediante el levantamiento de información pública y oferta comercial de operado
 
 <div id="tab:competencia">
 
-| **Operador** |  **Plan** | **Velocidad** | **USD/mes sin IVA** |
+| **Operador** | **Plan** | **Velocidad** | **USD/mes sin IVA** |
 |:---|:---|---:|---:|
-| ETAPA EP ⟦cite:etapa_planes⟧ |  Starter Flow (oferta vigente desde julio de 2026) | 350 Mbps | 15.99 |
-| ETAPA EP ⟦cite:etapa_planes⟧ |  Ideal | 425 Mbps | 25.99 |
-| Xtrim ⟦cite:xtrim_planes⟧ |  Plan de entrada | 500 Mbps | 15.00 |
-| Xtrim ⟦cite:xtrim_planes⟧ |  Plan con Zapping (TV) | 850 Mbps | 18.00 |
-| Netlife ⟦cite:netlife_planes⟧ |  Plan de entrada, precio promocional | 850 Mbps | 14.75 |
-| Netlife ⟦cite:netlife_planes⟧ |  Mismo plan, precio regular | 850 Mbps | 29.50 |
+| ETAPA EP ⟦cite:etapa_planes⟧ | Starter Flow (oferta vigente desde julio de 2026) | 350 Mbps | 15.99 |
+| ETAPA EP ⟦cite:etapa_planes⟧ | Ideal | 425 Mbps | 25.99 |
+| Xtrim ⟦cite:xtrim_planes⟧ | Plan de entrada | 500 Mbps | 15.00 |
+| Xtrim ⟦cite:xtrim_planes⟧ | Plan con Zapping (TV) | 850 Mbps | 18.00 |
+| Netlife ⟦cite:netlife_planes⟧ | Plan de entrada, precio promocional | 850 Mbps | 14.75 |
+| Netlife ⟦cite:netlife_planes⟧ | Mismo plan, precio regular | 850 Mbps | 29.50 |
 
 Oferta de fibra óptica residencial de operadores con cobertura en Cuenca, según sus sitios web (consultados en diciembre de 2026). Los precios regulares pueden variar y deben confirmarse con los operadores.
 
@@ -234,9 +234,22 @@ Con base en los supuestos de la rúbrica y en tasas de captación habituales par
 
 - **Año 2:** Penetración del $`7.9\%`$, alcanzando **600 abonados** gracias a campañas de marketing local y portabilidad sin costo de instalación.
 
-- **Año 3 (Meta del Proyecto):** Penetración del $`13.2\%`$, alcanzando **1,000 clientes activos** (meta que la Sección ⟦ref:sec:rentabilidad⟧ evalúa frente al objetivo SMART de VAN $`>0`$).
+- **Año 3 (Meta del Proyecto):** Penetración del $`12.6\%`$, alcanzando **960 clientes activos**, el máximo de la red presupuestada (240 cajas NAP de 4 clientes) y la cifra real de la meta de unos 1,000 (meta que la Sección ⟦ref:sec:rentabilidad⟧ evalúa frente al objetivo SMART de VAN $`>0`$).
 
-- **Años 4 y 5 (Madurez y Expansión):** Estabilización del crecimiento con una penetración objetivo del $`15\%`$ al $`17\%`$ ($`1{,}150`$ a $`1{,}300`$ clientes), valor que se cubre con la reserva de puertos PON prevista en el dimensionamiento.
+- **Años 4 y 5 (Madurez y Expansión):** Estabilización del crecimiento con una penetración objetivo del $`15\%`$ al $`17\%`$ ($`1{,}150`$ a $`1{,}300`$ clientes), valor que supera los 960 puertos de la red y se cubre con la ampliación del año 4 (Sección ⟦ref:sec:nap⟧).
+
+<div id="tab:demanda">
+
+| **Año** | **Clientes** | **Penetración** | **Puertos PON (1:32)** | **Sectores encendidos** | **Splitters 1:4 en NAP** |
+|:---|---:|---:|---:|---:|---:|
+| 1 | 250 | 3.3% | 8 | 16 | 63 |
+| 2 | 600 | 7.9% | 19 | 32 | 150 |
+| 3 | 960 | 12.6% | 30 | 32 | 240 |
+| 4–5 | 1,150–1,300 | 15–17% | 36–41 | 32$`^{*}`$ | 288–325 |
+
+Proyección de demanda y requerimiento de puertos PON y de splitters 1:4 en las cajas NAP (un splitter por cada 4 clientes) sobre un universo de 7,592 viviendas. La red adoptada prevé 240 cajas NAP (Sección ⟦ref:sec:nap⟧). La columna de puertos indica la capacidad mínima requerida y la de sectores, los sectores construidos según la Sección ⟦ref:sec:fases⟧. $`^{*}`$Sobre 960 clientes se requiere un segundo splitter 1:4 en las cajas llenas y un segundo puerto PON en su sector (Sección ⟦ref:sec:nap⟧).
+
+</div>
 
 ## Validación de la Demanda mediante Encuesta
 
@@ -285,7 +298,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 <th style="text-align: right;"><strong>Sin IVA</strong></th>
 <th style="text-align: right;"><strong>Con IVA</strong></th>
 <th style="text-align: right;"><strong>Mezcla</strong></th>
-<th style="text-align: left;"> <strong>Incluye</strong></th>
+<th style="text-align: left;"><strong>Incluye</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -295,7 +308,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 <td style="text-align: right;">15.99</td>
 <td style="text-align: right;">18.39</td>
 <td style="text-align: right;">65%</td>
-<td style="text-align: left;"> ONT Wi-Fi 6, IPv6, precio fijo por 24 meses</td>
+<td style="text-align: left;">ONT Wi-Fi 6, IPv6, precio fijo por 24 meses</td>
 </tr>
 <tr>
 <td style="text-align: left;">Hogar 800</td>
@@ -303,7 +316,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 <td style="text-align: right;">21.99</td>
 <td style="text-align: right;">25.29</td>
 <td style="text-align: right;">25%</td>
-<td style="text-align: left;"> Lo anterior y soporte prioritario</td>
+<td style="text-align: left;">Lo anterior y soporte prioritario</td>
 </tr>
 <tr>
 <td style="text-align: left;">PyME 1G</td>
@@ -311,7 +324,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 <td style="text-align: right;">39.99</td>
 <td style="text-align: right;">45.99</td>
 <td style="text-align: right;">10%</td>
-<td style="text-align: left;"> IP pública fija, reparación en 4 horas, factura con RUC</td>
+<td style="text-align: left;">IP pública fija, reparación en 4 horas, factura con RUC</td>
 </tr>
 <tr>
 <td colspan="2" style="text-align: left;"><strong>Ingreso medio ponderado</strong></td>
@@ -329,7 +342,7 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 
 - **Venta directa por sector encendido:** la preventa de cada sector empieza cuando su mufa y sus cajas NAP están construidas. Los ejecutivos recorren solo las viviendas asignadas a una caja con puertos libres (capa `Asignacion_``OpcionB` del proyecto de QGIS), de modo que toda venta pueda instalarse en 72 horas.
 
-- **Canales digitales:** anuncios en Facebook e Instagram segmentados al radio de 1 km del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección.
+- **Canales digitales:** TikTok como canal principal de alcance, con videos cortos de instalaciones reales, pruebas de velocidad en vivo y testimonios de vecinos. Es la red social más usada del país, con 15.5 millones de usuarios en febrero de 2025, y concentra a los adultos de 18 a 34 años ⟦cite:tiktok_ecuador⟧. Se complementa con anuncios en Facebook e Instagram segmentados al radio de 1 km del Nodo PoP, atención y contratación por WhatsApp Business, y una página web que verifica la cobertura por dirección. Como TikTok no garantiza una segmentación tan precisa como ese radio, cada video lleva a la página de cobertura para no vender donde no hay red.
 
 - **Alianzas locales:** tiendas y negocios del barrio como puntos de referencia y de pago, y acuerdos con administradores de conjuntos residenciales y edificios.
 
@@ -345,15 +358,54 @@ El plan de comercialización convierte la curva de demanda de la Tabla ⟦ref:ta
 
 **Fidelización.** Precio estable, soporte técnico local las 24 horas, aviso proactivo de fallas y mantenimientos por WhatsApp, y una revisión gratuita de la red Wi-Fi del hogar a los 6 meses. La meta es mantener la tasa de bajas por debajo del 1.5% mensual (Sección ⟦ref:sec:operacion⟧).
 
-**Metas de captación.** Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla ⟦ref:tab:captacion⟧ calcula las altas brutas con una tasa de bajas supuesta del 1.5% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 45 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección ⟦ref:sec:organigrama⟧).
+**Metas de captación.** Para llegar a la base de clientes de cada año hay que reponer también los clientes que se dan de baja. La Tabla ⟦ref:tab:captacion⟧ calcula las altas brutas con una tasa de bajas supuesta del 1.5% mensual sobre la base media del año. En el año 1, las metas trimestrales son de 60 contratos en preventa, 100 clientes al primer trimestre, 160 al segundo, 210 al tercero y 250 al cierre. Con 23 a 42 altas brutas por mes, una pareja de técnicos de instalación alcanza para las altas en los tres años, con hasta unas 2 instalaciones por día hábil (Sección ⟦ref:sec:organigrama⟧).
+
+<div id="tab:captacion">
+
+| **Año** | **Clientes al cierre** | **Altas netas** | **Bajas estimadas** | **Altas brutas** | **Altas por mes** |
+|:---|---:|---:|---:|---:|---:|
+| 1 | 250 | 250 | 23 | 273 | 23 |
+| 2 | 600 | 350 | 77 | 427 | 36 |
+| 3 | 960 | 360 | 140 | 500 | 42 |
+
+Metas de captación. Bajas estimadas con una tasa del 1.5% mensual sobre la base media de cada año.
+
+</div>
+
+## Televisión por Internet como Servicio Adicional
+
+La red de fibra puede llevar televisión sin cable coaxial, porque el servicio viaja como tráfico IP y se ve en una aplicación del televisor o del teléfono. Hay dos formas de ofrecerla:
+
+- **IPTV propia:** el ISP opera la plataforma y compra los derechos de los canales. Requiere cabecera o plataforma alquilada, contratos con los programadores y un título habilitante de audio y video por suscripción, distinto del Registro SAI, que debe consultarse con ARCOTEL. Una referencia para 10,000 suscriptores suma unos 28,000 EUR mensuales entre plataforma, distribución y contenido básico ⟦cite:iptv_costos⟧. Con 960 clientes ese gasto se reparte entre muy pocos abonados.
+
+- **Alianza con una plataforma autorizada:** el ISP vende o empaqueta el servicio de un tercero que ya tiene los derechos. Es lo que hace Xtrim con Zapping (Tabla ⟦ref:tab:competencia⟧). No exige equipos nuevos en el Nodo PoP ni decodificador si el cliente tiene un televisor con aplicaciones.
+
+La Tabla ⟦ref:tab:tv⟧ estima el efecto de la alianza sobre el plan ajustado de la Sección ⟦ref:sec:rentabilidad⟧. Se parte del precio público de 5.99 USD mensuales del plan básico de Zapping en 2025 ⟦cite:zapping_precio⟧, 5.21 USD sin IVA, y se supone que el ISP paga el 80% de ese valor (4.17 USD) por suscriptor. El descuento y la adopción son supuestos que deben confirmarse con una cotización.
+
+<div id="tab:tv">
+
+| **Forma de ofrecer la televisión** | **VAN** | **Cambio** | **Equilibrio** |
+|:---|---:|---:|---:|
+| Sin televisión (plan ajustado) | $`-`$<!-- -->51,370 | – | 22.22 |
+| Incluida sin costo para todos los clientes | $`-`$<!-- -->245,794 | $`-`$<!-- -->194,424 | 26.66 |
+| Incluida para todos, con 3 USD más en el plan | $`-`$<!-- -->112,382 | $`-`$<!-- -->61,012 | 23.66 |
+| **Opcional a 5.21 USD, contratada por el 30%** | **$`-`$<!-- -->41,466** | **+9,904** | **21.99** |
+
+Efecto de la televisión por internet en el VAN del plan ajustado, en USD. El equilibrio es el ingreso medio mensual por cliente que lleva el VAN a cero. Precios sin IVA; se descuenta el 6% de contribuciones y cobranza sobre el ingreso adicional. Cálculo en `Scripts/tv_por_internet.py`.
+
+</div>
+
+Regalar la televisión no es viable: con 960 clientes costaría unos 4,000 USD cada mes. Se recomienda ofrecerla como **adicional opcional**, mediante alianza, a partir del segundo año. Su aporte directo es pequeño, unos 0.73 USD por suscriptor al mes, y su valor principal es comercial, porque iguala la oferta de la competencia y ayuda a retener clientes. No se incluye en el caso base hasta tener una cotización y la respuesta de ARCOTEL.
+
+En la red no hace falta ampliar equipos. Una transmisión en alta definición ocupa unos 5 Mbps. Si el 30% de los clientes ve televisión a la vez, el tráfico medio en la hora pico sube de 3.4 a unos 4.9 Mbps por cliente, por debajo de los 10 Mbps con los que se dimensiona el enlace (Tabla ⟦ref:tab:wan⟧).
 
 # Dimensionamiento de Tráfico y Análisis de Capacidad (Red XGS-PON)
 
-Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (1,000 clientes activos, equivalentes a una penetración del 13% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
+Para garantizar el rendimiento óptimo del ISP en su fase de lanzamiento y su escalabilidad hacia la meta del año 3 (unos 1,000 clientes activos, 960 en la red presupuestada, equivalentes a una penetración del 13% sobre las 7,592 viviendas estimadas de la zona), se ha desarrollado un modelo de dimensionamiento basado en perfiles de tráfico residencial y comercial, aplicando los principios de la tecnología XGS-PON y arquitectura de red óptica pasiva (ODN).
 
 ## Fase de Arranque y Demanda Comercial
 
-Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para **250 clientes activos en el primer año**, lo que representa un 3.3% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6% en la zona servida. Los 16 sectores restantes se construyen en el año 2 (Sección ⟦ref:sec:fases⟧). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos que demanda la meta de 1,000 clientes (Tabla ⟦ref:tab:demanda⟧).
+Como estrategia financiera y operativa ante la curva de adopción del mercado, el proyecto dimensiona su infraestructura inicial para **250 clientes activos en el primer año**, lo que representa un 3.3% de las viviendas de la zona de cobertura. Por capacidad bastarían 8 puertos PON, pero como cada puerto atiende un sector geográfico fijo, el lanzamiento enciende 16 de los 32 sectores (3,817 viviendas), de modo que la meta del año 1 equivale a una penetración del 6.6% en la zona servida. Los 16 sectores restantes se construyen durante el primer año de operación y entran en servicio antes del año 2 (Sección ⟦ref:sec:fases⟧). Este arranque permite validar la estabilidad de la planta externa, calibrar los procesos de instalación y optimizar el flujo de caja operativo (OPEX) inicial, escalando hasta los 32 puertos, uno por sector, con los que la red atiende a 960 clientes (Tabla ⟦ref:tab:demanda⟧).
 
 ## Perfiles de Velocidad y Planes Comerciales
 
@@ -365,7 +417,19 @@ Para evitar la ineficiencia financiera de contratar un enlace de internet dedica
 
 - **Demanda nominal:** con la mezcla de planes de la Tabla ⟦ref:tab:planes⟧ (65% de 400 Mbps, 25% de 800 Mbps y 10% de 1 Gbps), la velocidad contratada promedio es de 560 Mbps por cliente, y la demanda nominal es $`D = N \times \SI{560}{Mbps}`$, donde $`N`$ es el número de clientes activos.
 
-- **Criterio de dimensionamiento:** el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos 3.4 Mbps sostenidos ⟦cite:openvault⟧. El enlace se dimensiona para ofrecer al menos 10 Mbps por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (20 Mbps por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:56 (Tabla ⟦ref:tab:wan⟧). El enlace se amplía cuando su utilización en la hora pico supera el 70% (Sección ⟦ref:sec:operacion⟧).
+- **Criterio de dimensionamiento:** el enlace no se calcula sobre la velocidad contratada, sino sobre el tráfico real por cliente en la hora pico. Las mediciones de OpenVault en el primer trimestre de 2025 dan un consumo medio de 1.544 GB por suscriptor en la hora pico, unos 3.4 Mbps sostenidos ⟦cite:openvault⟧. El enlace se dimensiona para ofrecer al menos 10 Mbps por cliente en la hora pico, unas tres veces ese promedio, lo que deja margen para el crecimiento del consumo y para picos de simultaneidad. Con 250 clientes, la holgura es mayor (20 Mbps por cliente), porque una base pequeña tiene menos multiplexación estadística. La contención equivalente sobre la velocidad nominal pasa de 1:28 a 1:54 (Tabla ⟦ref:tab:wan⟧). El enlace se amplía cuando su utilización en la hora pico supera el 70% (Sección ⟦ref:sec:operacion⟧).
+
+<div id="tab:wan">
+
+| **Año** | **Clientes** | **Demanda nominal** | **Enlace WAN** | **Por cliente en hora pico** | **Contención nominal** |
+|:---|---:|---:|---:|---:|:--:|
+| 1 | 250 | 140 Gbps | 5 Gbps | 20 Mbps | 1:28 |
+| 2 | 600 | 336 Gbps | 7.5 Gbps | 12.5 Mbps | 1:45 |
+| 3 | 960 | 538 Gbps | 10 Gbps | 10.4 Mbps | 1:54 |
+
+Dimensionamiento del enlace de tránsito IP mayorista según la curva de demanda.
+
+</div>
 
 En la red de acceso tampoco hay riesgo de saturación. La demanda nominal de un puerto lleno ($`32 \times \SI{560}{Mbps} \approx \SI{17.9}{Gbps}`$) supera los 10 Gbps del puerto, pero su tráfico en la hora pico es de unos $`32 \times \SI{3.4}{Mbps} \approx \SI{0.11}{Gbps}`$. Aun con los 10 Mbps por cliente del enlace WAN, son 0.32 Gbps, el 3% de la capacidad del puerto. Un puerto puede entregar la velocidad completa a 12 clientes de 800 Mbps al mismo tiempo.
 
@@ -377,9 +441,14 @@ Para interconectar la OLT (ubicada en el cuarto de equipos principal) con los pr
 
 2.  **Segundo Nivel (Splitter 1:4 en caja NAP):** Ubicado en las cajas herméticas de distribución aérea, instaladas en postes de CENTROSUR. Cada salida alimenta a un abonado mediante una acometida de fibra individual (*drop cable*).
 
-Esta estructura de doble nivel (1:8 $`\times`$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $`\times`$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
+<figure id="fig:splitters" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Division_Optica.png" style="width:95.0%" alt="image" /></p>
+<figcaption>División óptica de un puerto PON en dos niveles y cantidades totales de la red.</figcaption>
+</figure>
 
-Para la meta de 1,000 clientes se requieren 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP (capacidad de 1,024 abonados por puerto). El diseño detallado de la ubicación de las cajas se presenta en la Sección ⟦ref:sec:nap⟧.
+La Figura ⟦ref:fig:splitters⟧ muestra la división completa de un puerto. Esta estructura de doble nivel (1:8 $`\times`$ 1:4 = 1:32) mantiene la relación de 32 abonados por puerto PON y las mismas pérdidas de inserción que la combinación 1:4 $`\times`$ 1:8, pero acerca la caja NAP a cada vivienda. Además, aísla las fallas físicas por sector y mantiene la potencia recibida en las ONTs dentro de los márgenes de sensibilidad del transceptor (clase N1 o N2).
+
+Para la meta de unos 1,000 clientes se construyen 32 puertos PON, 32 splitters primarios 1:8 y 240 cajas NAP. Como cada caja lleva un splitter 1:4, la capacidad real de la red es de $`240 \times 4 = 960`$ clientes, y esa es la cifra que usan el presupuesto y el análisis de rentabilidad. El diseño detallado de la ubicación de las cajas se presenta en la Sección ⟦ref:sec:nap⟧.
 
 ## Ubicación de las Cajas NAP
 
@@ -395,21 +464,35 @@ Las cajas NAP se ubicaron sobre la capa de domicilios y la postería oficial de 
 
 Se evaluaron dos alternativas con la misma OLT y la misma relación 1:32 (Tabla ⟦ref:tab:opciones_nap⟧).
 
+<div id="tab:opciones_nap">
+
+| **Indicador** | **Opción A (descartada)** | **Opción B (adoptada)** |
+|:---|---:|---:|
+| Cajas NAP | 128 | 240 |
+| Splitters (primario $`\times`$ NAP) | 1:4 $`\times`$ 1:8 | 1:8 $`\times`$ 1:4 |
+| Cajas NAP por puerto PON | 4 | 6–8 |
+| Viviendas por caja (mín / prom / máx) | 18 / 59 / 71 | 7 / 32 / 37 |
+| Acometida mediana | 100 m | 71 m |
+| Acometida del percentil 90 | 150 m | 120 m |
+| Acometida máxima | 419 m | 228 m |
+| Viviendas a más de 150 m | 764 (10.1%) | 65 (0.9%) |
+| Cajas con alguna vivienda a más de 150 m | 89 | 30 |
+
+Comparación de las alternativas de ubicación de cajas NAP sobre 7,592 viviendas.
+
+</div>
+
 **Opción A (descartada):** 128 cajas NAP con splitter 1:8, unas 59 viviendas por caja. Usa menos cajas, pero cada una debe cubrir unos 21 postes, de modo que el 10% de las viviendas queda a más de 150 m de su caja y la acometida mediana llega a 100 m (Figura ⟦ref:fig:nap_a⟧). Esto encarece la instalación y aumenta el número de acometidas largas que recorren varios vanos, contrario al criterio de menor impacto visual de la norma de ARCOTEL. Se mantiene documentada en el proyecto de QGIS como alternativa de referencia.
 
-<figure id="fig:nap_a" data-latex-placement="htbp">
-<img src="Imgs/NAP_OpcionA.png" style="width:85.0%" />
-<figcaption>Opción A (descartada): 128 cajas NAP. Cada color corresponde a un sector PON de 4 cajas; las líneas unen cada vivienda con su caja.</figcaption>
-</figure>
-
-**Opción B (adoptada):** 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura ⟦ref:fig:nap_b⟧). El 78% de las viviendas queda a menos de 100 m de su caja y solo 65 viviendas (0.9%) superan 150 m, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con una penetración del 13%, cada caja atiende en promedio a 4 clientes, que coincide con la capacidad del splitter 1:4.
-
-El despliegue es progresivo: los sectores se construyen en dos fases (Sección ⟦ref:sec:fases⟧) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que superen 4 clientes. En todo caso, la capacidad de cada sector sigue limitada a 32 clientes por puerto PON.
-
-<figure id="fig:nap_b" data-latex-placement="htbp">
-<img src="Imgs/NAP_OpcionB.png" style="width:85.0%" />
+<figure id="fig:nap_b" data-latex-placement="p">
+<img src="Imgs/NAP_OpcionA_Zona.png" style="width:74.0%" />
+<img src="Imgs/NAP_OpcionB_Zona.png" style="width:74.0%" />
 <figcaption>Opción B (adoptada): 240 cajas NAP codificadas <code>PONxx-Nyy</code>. Cada color corresponde a un sector PON de 6 a 8 cajas.</figcaption>
 </figure>
+
+**Opción B (adoptada):** 240 cajas NAP con splitter 1:4, unas 32 viviendas por caja (Figura ⟦ref:fig:nap_b⟧). El 78% de las viviendas queda a menos de 100 m de su caja y solo 65 viviendas (0.9%) superan 150 m, ubicadas en manzanas del borde de la zona con poca postería. Los 32 sectores PON agrupan entre 162 y 296 viviendas (237 en promedio): 20 sectores con 8 cajas, 8 con 7 y 4 con 6. Con 960 clientes (12.6% de las viviendas), cada caja atiende a 4 clientes, la capacidad de su splitter 1:4.
+
+El despliegue es progresivo: los sectores se construyen en dos fases (Sección ⟦ref:sec:fases⟧) y el splitter 1:4 de cada caja NAP se instala con su primer cliente. Las 16 salidas libres de los splitters primarios (en los sectores de 6 y 7 cajas) se reservan para instalar un segundo splitter 1:4 en las cajas que se llenen antes que el resto; no se cuentan en los 960 clientes ni en el presupuesto. Para superar los 960 clientes no hace falta tender cable. Las cajas presupuestadas son de 8 puertos y admiten un segundo splitter 1:4, la troncal lleva 2 hilos por sector y ninguna rama de distribución alimenta a más de 6 cajas con su cable de 12 hilos. Con un segundo puerto PON y un segundo splitter 1:8 por sector, la red puede llegar a 1,920 clientes. El costo de esa ampliación (OLT, módulos, splitters, fusiones y certificación) está en la hoja `Ampliacion` del libro de rentabilidad y se paga con las inversiones de los años 4 y 6, fuera del presupuesto de construcción.
 
 ## Estrategia de Despliegue por Fases
 
@@ -437,9 +520,16 @@ Comparación de estrategias de despliegue en el año 1. Costos calculados con lo
 
 - **32 sectores:** cubre toda la zona desde el inicio, pero obliga a invertir unos 186,000 USD y a pagar el arriendo de unos 1,126 postes desde el primer mes, con una penetración del 3.3% que deja muchas cajas NAP sin clientes durante el primer año.
 
-- **16 sectores (adoptada):** se encienden en el año 1 los sectores PON01 a PON16, los más cercanos al Nodo PoP, y en el año 2 los sectores PON17 a PON32. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
+- **16 sectores (adoptada):** los sectores PON01 a PON16, los más cercanos al Nodo PoP, se construyen antes del lanzamiento, y los sectores PON17 a PON32, durante el primer año de operación. La inversión inicial es la mitad que la del despliegue total, la meta de 250 clientes requiere una penetración alcanzable del 6.6%, y la inversión diferida (unos 93,000 USD) se ejecuta con ingresos ya en operación. Con esta secuencia los 32 sectores están construidos antes de que la demanda del año 2 requiera 19 puertos PON.
 
-La tarifa de arrendamiento de postes de CENTROSUR no es pública y debe solicitarse a la distribuidora: con unos 1,126 postes ocupados, cada dólar mensual por poste representa unos 13,500 USD al año de OPEX. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo `fase` (1 o 2) en cada caja NAP para identificar su etapa de construcción.
+La Figura ⟦ref:fig:fases⟧ resume la secuencia.
+
+<figure id="fig:fases" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Fases.png" style="width:95.0%" alt="image" /></p>
+<figcaption>Secuencia de despliegue de los sectores y de ampliación de la capacidad.</figcaption>
+</figure>
+
+El arrendamiento de postes se calcula con la tarifa máxima regulada por ARCOTEL, 8.83 USD por poste al año ⟦cite:arcotel_postes⟧; el valor final lo fija el contrato con CENTROSUR. Con 1,126 postes ocupados, el costo es de unos 9,900 USD al año. El diseño presentado en el proyecto de QGIS corresponde al despliegue completo de los 32 sectores, con el campo `fase` (1 o 2) en cada caja NAP para identificar su etapa de construcción.
 
 # Investigación Normativa y Permisos
 
@@ -457,7 +547,7 @@ El proyecto debe gestionar permisos ante tres entidades principales. La matriz a
 |:---|:---|:---|:---|
 | **ARCOTEL** | Obtención del Registro de Servicio de Acceso a Internet (SAI), con vigencia de 15 años. Involucra la presentación de proyecto técnico, legal y de dimensionamiento. | 45 - 60 días | Pago de derechos de concesión (semestrales) y contribución del 1% de los ingresos facturados. |
 | **GAD Cuenca** | Permisos de ocupación del espacio público, intervención en calzadas o aceras, y apertura de zanjas. | 30 - 45 días | Tasas municipales por uso de suelo; previsión ante futura ordenanza de soterramiento. |
-| **CENTROSUR** | Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. | 20 - 30 días | Tarifas fijadas mediante el Acuerdo Ministerial 017-2017 por uso de postes de terceros. |
+| **CENTROSUR** | Contrato de arrendamiento de infraestructura y postería eléctrica para el despliegue de cableado aéreo. | 20 - 30 días | Tarifa máxima regulada de 8.83 USD por poste al año ⟦cite:arcotel_postes⟧, en el marco del Acuerdo Ministerial 017-2017; el valor final lo fija el contrato. |
 
 Matriz de trámites y permisos para el despliegue del ISP.
 
@@ -501,6 +591,22 @@ De acuerdo con el Código Orgánico del Ambiente y su reglamento ⟦cite:codigo_
 
 **Identificación y valoración de impactos.** La Tabla ⟦ref:tab:matriz_ambiental⟧ cruza las actividades del proyecto con los factores ambientales y sociales que pueden afectar, en una matriz de Leopold simplificada. Cada celda indica el signo del impacto y su magnitud e importancia, en una escala de 1 a 5.
 
+<div id="tab:matriz_ambiental">
+
+| **Actividad** | **Aire y ruido** | **Suelo** | **Paisaje** | **Arbolado** | **Tránsito y seguridad** | **Residuos** | **Socioeconómico** |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Transporte y acopio de materiales | $`-`$<!-- -->2/2 |  |  |  | $`-`$<!-- -->2/2 |  | +1/2 |
+| Plantado de 7 postes | $`-`$<!-- -->2/2 | $`-`$<!-- -->2/2 | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/2 | +1/1 |
+| Tendido de 39.8 km de cable | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->2/3 | $`-`$<!-- -->3/3 | $`-`$<!-- -->1/2 | +2/2 |
+| Mufas, cajas NAP y fusiones |  |  | $`-`$<!-- -->1/2 |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->2/2 | +1/1 |
+| Cruces por puentes | $`-`$<!-- -->1/1 |  | $`-`$<!-- -->2/3 |  | $`-`$<!-- -->2/3 | $`-`$<!-- -->1/1 |  |
+| Acometidas a clientes |  |  | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/1 | $`-`$<!-- -->1/2 | $`-`$<!-- -->1/2 | +2/3 |
+| Operación del nodo y de la red | $`-`$<!-- -->1/1 |  |  |  |  | $`-`$<!-- -->2/3 | +3/4 |
+
+Matriz de identificación y valoración de impactos (signo, magnitud/importancia, escala de 1 a 5). Las celdas vacías no tienen interacción significativa.
+
+</div>
+
 Los impactos negativos son bajos, puntuales y temporales, porque la red es aérea, usa postes existentes y solo requiere 7 postes nuevos. Los de mayor importancia son tres:
 
 - el riesgo en el tránsito y para los peatones durante el tendido;
@@ -513,14 +619,14 @@ El servicio de internet y el empleo local son los impactos positivos de mayor im
 
 <div id="tab:pma">
 
-| **Impacto** |  **Medida** |  **Responsable** |  **Indicador** |
+| **Impacto** | **Medida** |  **Responsable** |  **Indicador** |
 |:---|:---|:---|:---|
-| Riesgo en el tránsito y para peatones |  Señalización con conos y cintas, permiso de ocupación de vía, trabajo en horario diurno y fuera de horas pico |  Contratista y supervisor de obra |  Incidentes en obra = 0 |
-| Ruido y emisiones |  Vehículos con revisión técnica vigente, sin trabajos nocturnos y apagado de motores en espera |  Contratista |  Quejas de vecinos registradas |
-| Afectación al arbolado |  Poda mínima solo con autorización municipal; desvío del cable antes que la poda |  Contratista y Jefe Técnico |  Podas autorizadas / podas ejecutadas = 100% |
-| Impacto visual |  Reservas en raquetas, cable tensado sin flechas excesivas, retiro de cables en desuso y etiquetado según la norma de CENTROSUR |  Contratista |  Postes con observaciones en la inspección de CENTROSUR |
-| Residuos de obra |  Recolección diaria de sobrantes de cable, retazos de fibra y embalajes; entrega de chatarra metálica a reciclaje |  Contratista |  Kg de residuos entregados a gestores |
-| Residuos electrónicos |  Recuperación de ONT en las bajas (comodato), entrega de equipos y baterías dados de baja a un gestor ambiental autorizado |  Jefe Técnico |  Manifiestos de entrega al gestor |
+| Riesgo en el tránsito y para peatones | Señalización con conos y cintas, permiso de ocupación de vía, trabajo en horario diurno y fuera de horas pico |  Contratista y supervisor de obra |  Incidentes en obra = 0 |
+| Ruido y emisiones | Vehículos con revisión técnica vigente, sin trabajos nocturnos y apagado de motores en espera |  Contratista |  Quejas de vecinos registradas |
+| Afectación al arbolado | Poda mínima solo con autorización municipal; desvío del cable antes que la poda |  Contratista y Jefe Técnico |  Podas autorizadas / podas ejecutadas = 100% |
+| Impacto visual | Reservas en raquetas, cable tensado sin flechas excesivas, retiro de cables en desuso y etiquetado según la norma de CENTROSUR |  Contratista |  Postes con observaciones en la inspección de CENTROSUR |
+| Residuos de obra | Recolección diaria de sobrantes de cable, retazos de fibra y embalajes; entrega de chatarra metálica a reciclaje |  Contratista |  Kg de residuos entregados a gestores |
+| Residuos electrónicos | Recuperación de ONT en las bajas (comodato), entrega de equipos y baterías dados de baja a un gestor ambiental autorizado |  Jefe Técnico |  Manifiestos de entrega al gestor |
 
 Medidas del Plan de Manejo Ambiental.
 
@@ -548,6 +654,25 @@ Para garantizar una gestión ordenada, segura y escalable del tráfico de los ab
 
   - *VLAN 30:* Tráfico corporativo / PyME (con QOS priorizado).
 
+La Figura ⟦ref:fig:topologia⟧ reúne estos elementos en el recorrido del tráfico, desde el proveedor de tránsito hasta el cliente.
+
+<figure id="fig:topologia" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Topologia.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Topología lógica de la red. El segundo proveedor de tránsito es una mejora prevista, no incluida en el presupuesto.</figcaption>
+</figure>
+
+**Gestión del tráfico y evaluación de MPLS.** Se evaluó usar MPLS para priorizar y separar el tráfico. El router de borde previsto lo admite por software (LDP y VPLS en RouterOS ⟦cite:mikrotik_mpls⟧), pero no se adopta en el lanzamiento, porque MPLS conmuta etiquetas entre varios enrutadores y esta red tiene un solo Nodo PoP con un solo enrutador. No habría caminos alternativos que elegir, y sí más configuración, una MTU mayor en los enlaces y personal con esa formación. Con la red prevista, el mismo objetivo se cumple con herramientas más simples:
+
+- las VLAN 10, 20 y 30 separan la gestión, los hogares y las PyME;
+
+- la prioridad 802.1p y DSCP atiende primero la gestión y la VLAN 30 cuando el enlace WAN se congestiona;
+
+- la asignación dinámica de ancho de banda (DBA) de la OLT garantiza una subida mínima a cada ONT;
+
+- el límite de velocidad por plan se aplica desde el servidor RADIUS.
+
+MPLS se incorporará cuando exista un segundo Nodo PoP o un anillo entre nodos, o cuando se vendan enlaces privados entre sucursales (L2VPN o L3VPN) a empresas. Antes de activarlo hay que probar en laboratorio el rendimiento del router, porque el tráfico con MPLS puede perder la aceleración por hardware.
+
 ## Red Física y Arquitectura de la ODN (Optical Distribution Network)
 
 La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología de red óptica pasiva simétrica de 10 Gbps (**XGS-PON**), interconectando el cuarto de equipos principal (Nodo PoP) con la zona de cobertura de 267 ha mediante una red aérea apoyada en la postería de CENTROSUR.
@@ -568,6 +693,13 @@ La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología d
   ```
   La holgura de 4.5 dB asegura que la potencia recibida en las ONTs se mantenga dentro del rango de sensibilidad de recepción (entre −8 dBm y −27 dBm), garantizando una transmisión libre de errores incluso en los domicilios más alejados del Nodo PoP.
 
+La Figura ⟦ref:fig:presupuesto_optico⟧ muestra cuánto aporta cada elemento. Los dos splitters suman 17.7 dB, el 72% de la pérdida del peor enlace, mientras que la fibra aporta menos de 1 dB: el límite de la red lo fija la división y no la distancia.
+
+<figure id="fig:presupuesto_optico" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Presupuesto_Optico.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Presupuesto óptico del peor enlace (caja PON27-N2) frente al límite de la clase N1.</figcaption>
+</figure>
+
 ## Selección y Justificación de Componentes
 
 **Tecnología de acceso.** Se compararon cuatro tecnologías para atender a 1,000 clientes con velocidades de 400 a 1000 Mbps (Tabla ⟦ref:tab:tecnologias⟧). Se eligió XGS-PON por tres razones:
@@ -580,12 +712,12 @@ La infraestructura pasiva de fibra óptica se ha diseñado bajo una topología d
 
 <div id="tab:tecnologias">
 
-| **Tecnología** |  **Capacidad por puerto o celda** |  **Ventajas** |  **Desventajas para este proyecto** |
+| **Tecnología** | **Capacidad por puerto o celda** | **Ventajas** | **Desventajas para este proyecto** |
 |:---|:---|:---|:---|
-| GPON |  2.5 Gbps de bajada y 1.25 Gbps de subida, compartidos por 32 a 64 clientes |  Equipos más baratos y muy difundidos |  No permite ofrecer 1 Gbps simétrico; queda corto frente a los planes de 850 Mbps de la competencia |
-| **XGS-PON (adoptada)** |  10 Gbps simétricos, compartidos por 32 clientes |  Simétrica, red pasiva, misma fibra que GPON, convive con GPON en la misma ODN |  OLT y ONT más caras que en GPON |
-| HFC (DOCSIS 3.1) |  Varios Gbps de bajada, subida limitada, compartidos por nodo |  Reusa redes de cable existentes |  El proyecto no tiene red coaxial; requiere equipos activos y energía en la calle |
-| Inalámbrico fijo (FWA) |  Depende de la línea de vista y del espectro |  Despliegue rápido, sin tendido de cable |  Capacidad compartida por celda y sensible a obstáculos; no compite en velocidad con la fibra |
+| GPON | 2.5 Gbps de bajada y 1.25 Gbps de subida, compartidos por 32 a 64 clientes | Equipos más baratos y muy difundidos | No permite ofrecer 1 Gbps simétrico; queda corto frente a los planes de 850 Mbps de la competencia |
+| **XGS-PON (adoptada)** | 10 Gbps simétricos, compartidos por 32 clientes | Simétrica, red pasiva, misma fibra que GPON, convive con GPON en la misma ODN | OLT y ONT más caras que en GPON |
+| HFC (DOCSIS 3.1) | Varios Gbps de bajada, subida limitada, compartidos por nodo | Reusa redes de cable existentes | El proyecto no tiene red coaxial; requiere equipos activos y energía en la calle |
+| Inalámbrico fijo (FWA) | Depende de la línea de vista y del espectro | Despliegue rápido, sin tendido de cable | Capacidad compartida por celda y sensible a obstáculos; no compite en velocidad con la fibra |
 
 Comparación de tecnologías de acceso.
 
@@ -595,20 +727,63 @@ Comparación de tecnologías de acceso.
 
 <div id="tab:componentes">
 
-| **Componente** |  **Función** |  **Especificación mínima** | **Rubro** |
+| **Componente** | **Función** | **Especificación mínima** | **Rubro** |
 |:---|:---|:---|:---|
-| OLT XGS-PON |  Terminación de la red óptica y agregación de los sectores |  puertos XGS-PON, 2 enlaces de subida de 10 Gbps, fuentes redundantes, gestión por SNMP o NETCONF | R13 |
-| Módulos ópticos |  Interfaz óptica de cada puerto PON |  XGS-PON clase N1 (29 dB), compatibles con la OLT | R14 |
-| ONT |  Terminal del cliente |  XGS-PON, puerto de 10 Gbps o 2.5 Gbps, Wi-Fi 6, gestión remota TR-069 | R18 |
-| Router de borde |  Salida a internet, CGNAT y doble pila IPv4/IPv6 |  BGP con el proveedor de tránsito, CGNAT para 1,000 clientes, puertos de 10 Gbps | R15 |
-| Servidor de gestión |  Autenticación, direccionamiento y monitoreo |  Virtualización con RADIUS, DHCP, DNS caché, monitoreo de red y respaldos | R16 |
-| Sistemas comerciales (BSS/OSS) |  Facturación electrónica, gestión de clientes y tickets |  Facturación electrónica autorizada por el SRI, CRM con mesa de ayuda e integración con RADIUS | Gasto de operación |
-| Energía y nodo |  Continuidad del servicio ante cortes |  Rack, ODF, UPS en línea y puesta a tierra, con monitoreo remoto del UPS | R17 |
-| NOC |  Supervisión de la red y atención de fallas |  Estación de monitoreo en la oficina y turnos de guardia (Sección ⟦ref:sec:operacion⟧) | Gasto de operación |
+| OLT XGS-PON | Terminación de la red óptica y agregación de los sectores | 16 puertos XGS-PON, 2 enlaces de subida de 10 Gbps, fuentes redundantes, gestión por SNMP o NETCONF | R13 |
+| Módulos ópticos | Interfaz óptica de cada puerto PON | XGS-PON clase N1 (29 dB), compatibles con la OLT | R14 |
+| ONT | Terminal del cliente | XGS-PON, puerto de 10 Gbps o 2.5 Gbps, Wi-Fi 6, gestión remota TR-069 | R18 |
+| Router de borde | Salida a internet, CGNAT y doble pila IPv4/IPv6 | BGP con el proveedor de tránsito, CGNAT para 1,000 clientes, puertos de 10 Gbps | R15 |
+| Servidor de gestión | Autenticación, direccionamiento y monitoreo | Virtualización con RADIUS, DHCP, DNS caché, monitoreo de red y respaldos | R16 |
+| Sistemas comerciales (BSS/OSS) | Facturación electrónica, gestión de clientes y tickets | Facturación electrónica autorizada por el SRI, CRM con mesa de ayuda e integración con RADIUS | Gasto de operación |
+| Energía y nodo | Continuidad del servicio ante cortes | Rack, ODF, UPS en línea y puesta a tierra, con monitoreo remoto del UPS | R17 |
+| NOC | Supervisión de la red y atención de fallas | Estación de monitoreo en la oficina y turnos de guardia (Sección ⟦ref:sec:operacion⟧) | Gasto de operación |
 
 Componentes del sistema, función, especificación mínima y rubro del presupuesto.
 
 </div>
+
+**Marcas y modelos de referencia.** La Tabla ⟦ref:tab:modelos⟧ propone una marca y un modelo comercial para cada componente. Se eligieron con tres criterios: cumplir la especificación mínima de la Tabla ⟦ref:tab:componentes⟧, acercarse al precio usado en el presupuesto y usar OLT y ONT del mismo fabricante para evitar problemas de compatibilidad. Son la base para pedir cotizaciones. El Plan de Adquisiciones exige dos proveedores, de modo que se acepta un equipo equivalente que cumpla lo mismo.
+
+<div id="tab:modelos">
+
+| **Componente** |  **Marca y modelo** | **Características que lo justifican** |  **Precio usado** |  **Precio publicado** |
+|:---|:---|:---|:---|:---|
+| OLT (2) |  V-SOL V3600G2-R ⟦cite:vsol_olt⟧ | 16 puertos combo XGS-PON y GPON, 4 enlaces de 25 Gbps y 1 de 100 Gbps, chasis de 1U | ,000 | ,500 a 3,000 en equipos similares |
+| ONT |  V-SOL HG3110AX ⟦cite:vsol_ont⟧ | XGS-PON, Wi-Fi 6, 1 puerto de 2.5 Gbps y 3 de 1 Gbps, TR-069 |  |  a 60 al por mayor en equipos similares |
+| Router de borde |  MikroTik CCR2116-12G-4S+ ⟦cite:ccr2116⟧ | 16 núcleos, 4 puertos SFP+ de 10 Gbps (2 OLT, tránsito y 1 libre), doble fuente | ,000 |  sugerido por el fabricante |
+| Servidor |  Dell PowerEdge R360 ⟦cite:dell_r360⟧ | Rack de 1U, un procesador Xeon E, administración remota iDRAC | ,500 | ,527 a 4,399 según la configuración |
+| Software de gestión |  Proxmox VE, FreeRADIUS, Unbound y Zabbix | Virtualización, autenticación, DNS caché y monitoreo, todos de código abierto |  Sin licencia |  Gratuito; el soporte es opcional |
+| UPS |  APC Easy UPS SRV3KRA ⟦cite:apc_srv⟧ | En línea de doble conversión, 3 kVA y 2,400 W, 120 V, rack de 2U |  |  Unos 1,000 en Ecuador |
+| Caja NAP |  FiberHome FDP-420E-8 ⟦cite:fdp420⟧ | IP65, 8 salidas SC/APC, espacio para 2 splitters 1:4, como exige la ampliación |  |  Por cotizar |
+| Mufa de sector |  LinkedPRO LP-SCV-48 ⟦cite:lpscv48⟧ | Domo IP68, 48 empalmes, montaje en poste, admite splitter en bandeja |  |  Por cotizar |
+| Cable ADSS |  Corning ADSS de chaqueta sencilla ⟦cite:corning_adss⟧ | Vano de hasta 100 m, hasta 96 fibras; los vanos del proyecto miden 33 m en promedio |  a 2.10 /m |  Por cotizar |
+| Splitters PLC, ODF, rack y conectores |  Sin marca fija | Splitters según Telcordia GR-1209 y GR-1221; ODF de 96 puertos SC/APC; rack de 42U |  Banco de precios |  Por cotizar |
+
+Marcas y modelos de referencia, con el precio unitario del presupuesto y el publicado, en USD (consulta de diciembre de 2026).
+
+</div>
+
+<figure id="fig:equipos_pop" data-latex-placement="htbp">
+<div class="minipage">
+<p><img src="Imgs/Equipo_Router_CCR2116.jpg" alt="image" /></p>
+<p>Router de borde MikroTik CCR2116-12G-4S+</p>
+</div>
+<div class="minipage">
+<p><img src="Imgs/Equipo_Servidor_R350.jpg" alt="image" /></p>
+<p>Servidor Dell PowerEdge (en la foto, el R350, generación anterior al R360)</p>
+</div>
+<div class="minipage">
+<p><img src="Imgs/Equipo_UPS_3kVA.jpg" alt="image" /></p>
+<p>UPS en línea APC de 3 kVA (en la foto, un Smart-UPS SRT)</p>
+</div>
+<div class="minipage">
+<p><img src="Imgs/Equipo_Panel_Fibra.jpg" alt="image" /></p>
+<p>Distribuidor de fibra (en la foto, un panel Panduit)</p>
+</div>
+<figcaption>Equipos del Nodo PoP. Fotos de la NetBox Device Type Library, de dominio público (CC0).</figcaption>
+</figure>
+
+La Figura ⟦ref:fig:equipos_pop⟧ muestra los equipos del Nodo PoP y la Figura ⟦ref:fig:equipos⟧ ilustra los equipos de acceso y de planta externa. Tres puntos deben cerrarse antes de comprar. El UPS cuesta unos 100 USD más de lo presupuestado y el servidor puede superar los 2,500 USD según la memoria y los discos; la contingencia del 5% cubre ambos casos. La ficha de la OLT anuncia alimentación doble, pero el proveedor debe confirmar que las fuentes sean redundantes y reemplazables. Y hay que probar una OLT con dos o tres ONT antes de pedir el lote completo.
 
 ## Trazado de la Red de Fibra Óptica
 
@@ -627,6 +802,11 @@ La red troncal (Nodo PoP a mufas de sector) y la red de distribución (mufa a ca
 Nueve postes o grupos de postes aislados se enlazaron mediante tramos marcados para verificación en campo.
 
 **Mufas de sector.** En cada uno de los 32 sectores, la mufa con el splitter 1:8 se ubicó en el poste sin transformador que minimiza la suma de las distancias por la red hasta las cajas NAP del sector, más la distancia al Nodo PoP.
+
+<figure id="fig:equipos" data-latex-placement="htbp">
+<img src="Imgs/Ilustracion_Equipos.png" style="width:74.0%" />
+<figcaption>Equipos de acceso y de planta externa. Ilustraciones propias, no a escala.</figcaption>
+</figure>
 
 **Troncal y distribución.** Ambas redes se trazaron como árboles de Steiner aproximados mediante el algoritmo de Takahashi–Matsuyama. En la troncal, la conexión de cada mufa se penaliza según la profundidad del punto de enganche en el árbol, para evitar rodeos: sin esta penalización, el árbol de menor longitud obligaba a recorrer hasta 4.8 km para llegar a sectores a menos de 1 km del PoP. La red de distribución de cada sector se trazó desde su mufa, con un costo adicional en los vanos que ya llevan cables propios, para no acumular cables en los mismos postes. Cada vano hereda la fase constructiva más temprana de los sectores que sirve, de modo que la fase 1 queda completa sin depender de vanos de la fase 2.
 
@@ -651,36 +831,29 @@ Objetivos de diseño del trazado de la red de fibra y su verificación.
 
 La red resultante ocupa 1,216 vanos (Figura ⟦ref:fig:red_fibra⟧). De ellos, 401 son cruces aéreos junto a una esquina; este conteo incluye los vanos que pasan frente a la boca de una calle transversal. La troncal sale del Nodo PoP y cruza el río por el puente peatonal Santa Lucía, a unos 180 m del nodo; la distribución del sector PON23 usa el puente de la Av. Max Uhle (Figura ⟦ref:fig:red_detalle⟧). Las cantidades de obra se resumen en la Tabla ⟦ref:tab:materiales_red⟧.
 
-<figure id="fig:red_fibra" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_General.png" />
-<figcaption>Despliegue final de la red de fibra de la Opción B (32 sectores). Troncal en tonos naranja y rojo (más oscuro a mayor número de hilos), distribución en azul (fase 1, continua) y turquesa (fase 2, discontinua), mufas de sector (rombos amarillos), mangas de derivación (círculos blancos), postes ocupados (puntos) y observaciones de obra OB-01 a OB-16 (Tabla ⟦ref:tab:observaciones⟧).</figcaption>
-</figure>
+Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ dividen la zona de cobertura en cuatro cuadrantes, con un solape de unos 120 m entre ellos. Las seis vistas comparten la leyenda de la Figura ⟦ref:fig:red_leyenda⟧ y conservan la resolución original, de modo que los códigos se leen al ampliar el PDF. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
 
-<figure id="fig:red_detalle" data-latex-placement="htbp">
-<img src="Imgs/Red_Fibra_Detalle.png" style="width:95.0%" />
-<figcaption>Detalle de la salida de la troncal desde el Nodo PoP (estrella), con las mangas de derivación MG-06, MG-09 y MG-17 y el cruce del río por el puente Santa Lucía.</figcaption>
-</figure>
-
-Para revisar el trazado calle por calle, las Figuras ⟦ref:fig:red_no⟧ a ⟦ref:fig:red_se⟧ muestran la zona de cobertura dividida en cuatro cuadrantes, con un solape de unos 120 m entre ellos. En estas vistas se distinguen los postes que ocupa cada cable, la ubicación de cada mufa y manga, las 240 cajas NAP con su código (sector, número de caja y fase), y la posición exacta de las observaciones de obra.
-
-<figure id="fig:red_no" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_NO.png" />
-<figcaption>Despliegue final, cuadrante noroeste: mufas de los sectores PON04, PON14 a PON16 y PON28 a PON32.</figcaption>
-</figure>
-
-<figure id="fig:red_ne" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_NE.png" />
-<figcaption>Despliegue final, cuadrante noreste: mufas de los sectores PON01, PON05 a PON07 y PON17 a PON21, con la salida de la troncal desde el Nodo PoP.</figcaption>
-</figure>
-
-<figure id="fig:red_so" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_SO.png" />
-<figcaption>Despliegue final, cuadrante suroeste: mufas de los sectores PON02, PON03, PON12, PON13 y PON22 a PON27, con el cruce por el puente de la Av. Max Uhle (OB-16).</figcaption>
-</figure>
-
-<figure id="fig:red_se" data-latex-placement="htbp">
-<img src="Imgs/Red_Final_SE.png" />
-<figcaption>Despliegue final, cuadrante sureste: mufas de los sectores PON08 a PON11, junto a la Av. 24 de Mayo, con el cruce por el puente Santa Lucía (OB-15).</figcaption>
+<figure id="fig:red_leyenda" data-latex-placement="p">
+<div class="minipage">
+<img src="Imgs/Red_Mapa_General.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_Detalle.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_NO.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_NE.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_SO.jpg" style="width:86.0%" />
+</div>
+<div class="minipage">
+<img src="Imgs/Red_Mapa_SE.jpg" style="width:86.0%" />
+</div>
+<img src="Imgs/Red_Leyenda.png" />
+<figcaption>Leyenda común de las Figuras ⟦ref:fig:red_fibra⟧ a ⟦ref:fig:red_se⟧.</figcaption>
 </figure>
 
 <div id="tab:materiales_red">
@@ -762,25 +935,25 @@ La Tabla ⟦ref:tab:volumenes⟧ presenta las cantidades de cada rubro por fase.
 
 <div id="tab:volumenes">
 
-| **Rubro** |  **Descripción** | **Unidad** | **Fase 1** | **Fase 2** | **Total** |
+| **Rubro** | **Descripción** | **Unidad** | **Fase 1** | **Fase 2** | **Total** |
 |:---|:---|:---|---:|---:|---:|
-| R01 |  Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m) | m | 18,606 | 20,492 | 39,098 |
-| R02 |  Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m) | m | 487 | 0 | 487 |
-| R03 |  Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m) | m | 245 | 0 | 245 |
-| R04 |  Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m) | m | 17 | 0 | 17 |
-| R05 |  Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones) | u | 16 | 16 | 32 |
-| R06 |  Instalación de manga de derivación troncal (sin fusiones) | u | 17 | 3 | 20 |
-| R07 |  Suministro e instalación de caja NAP con splitter 1:4 | u | 118 | 122 | 240 |
-| R08 |  Fusión de fibra óptica en mufa, manga, caja u ODF | u (hilo) | 428 | 502 | 930 |
-| R09 |  Certificación OTDR y de potencia por hilo | u (hilo) | 160 | 160 | 320 |
-| R10 |  Etiquetado de cable en poste | u | 678 | 714 | 1,392 |
-| R11 |  Plantado de poste de hormigón 12 m (vano mayor a 50 m) | u | 4 | 3 | 7 |
-| R12 |  Cruce por puente en tubería metálica galvanizada | m | 76 | 88 | 164 |
-| R13 |  Suministro e instalación de OLT XGS-PON 16 puertos | u | 1 | 1 | 2 |
-| R14 |  Suministro e instalación de módulo óptico XGS-PON N1 | u | 16 | 16 | 32 |
-| R15 |  Suministro y configuración de router de borde | u | 1 | 0 | 1 |
-| R16 |  Suministro y configuración de servidor de gestión | u | 1 | 0 | 1 |
-| R17 |  Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) | glb | 1 | 0 | 1 |
+| R01 | Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m) | m | 18,606 | 20,492 | 39,098 |
+| R02 | Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m) | m | 487 | 0 | 487 |
+| R03 | Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m) | m | 245 | 0 | 245 |
+| R04 | Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m) | m | 17 | 0 | 17 |
+| R05 | Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones) | u | 16 | 16 | 32 |
+| R06 | Instalación de manga de derivación troncal (sin fusiones) | u | 17 | 3 | 20 |
+| R07 | Suministro e instalación de caja NAP con splitter 1:4 | u | 118 | 122 | 240 |
+| R08 | Fusión de fibra óptica en mufa, manga, caja u ODF | u (hilo) | 428 | 502 | 930 |
+| R09 | Certificación OTDR y de potencia por hilo | u (hilo) | 160 | 160 | 320 |
+| R10 | Etiquetado de cable en poste | u | 678 | 714 | 1,392 |
+| R11 | Plantado de poste de hormigón 12 m (vano mayor a 50 m) | u | 4 | 3 | 7 |
+| R12 | Cruce por puente en tubería metálica galvanizada | m | 76 | 88 | 164 |
+| R13 | Suministro e instalación de OLT XGS-PON 16 puertos | u | 1 | 1 | 2 |
+| R14 | Suministro e instalación de módulo óptico XGS-PON N1 | u | 16 | 16 | 32 |
+| R15 | Suministro y configuración de router de borde | u | 1 | 0 | 1 |
+| R16 | Suministro y configuración de servidor de gestión | u | 1 | 0 | 1 |
+| R17 | Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) | glb | 1 | 0 | 1 |
 
 Volúmenes de obra por fase.
 
@@ -802,26 +975,26 @@ La Tabla ⟦ref:tab:apu_resumen⟧ resume los 18 APU, y el Anexo ⟦ref:sec:anex
 
 <div id="tab:apu_resumen">
 
-| **Rubro** |  **Descripción** | **Unid.** | **M** | **MO** | **EQ** | **CD** | **PU** |
+| **Rubro** | **Descripción** | **Unid.** | **M** | **MO** | **EQ** | **CD** | **PU** |
 |:---|:---|:---|---:|---:|---:|---:|---:|
-| R01 |  Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m) | m | 1.18 | 0.36 | 0.53 | 2.06 | 2.83 |
-| R02 |  Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m) | m | 1.45 | 0.36 | 0.53 | 2.34 | 3.21 |
-| R03 |  Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m) | m | 1.89 | 0.36 | 0.53 | 2.78 | 3.82 |
-| R04 |  Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m) | m | 2.88 | 0.36 | 0.53 | 3.77 | 5.18 |
-| R05 |  Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones) | u | 112.00 | 36.68 | 29.83 | 178.51 | 245.46 |
-| R06 |  Instalación de manga de derivación troncal (sin fusiones) | u | 100.00 | 27.51 | 29.38 | 156.89 | 215.72 |
-| R07 |  Suministro e instalación de caja NAP con splitter 1:4 | u | 38.00 | 8.67 | 28.43 | 75.10 | 103.27 |
-| R08 |  Fusión de fibra óptica en mufa, manga, caja u ODF | u (hilo) | 0.10 | 1.38 | 1.27 | 2.74 | 3.77 |
-| R09 |  Certificación OTDR y de potencia por hilo | u (hilo) | 0.00 | 2.29 | 2.61 | 4.91 | 6.75 |
-| R10 |  Etiquetado de cable en poste | u | 0.80 | 0.43 | 0.02 | 1.26 | 1.73 |
-| R11 |  Plantado de poste de hormigón 12 m (vano mayor a 50 m) | u | 315.00 | 44.58 | 82.23 | 441.81 | 607.49 |
-| R12 |  Cruce por puente en tubería metálica galvanizada | m | 14.10 | 4.63 | 7.71 | 26.44 | 36.35 |
-| R13 |  Suministro e instalación de OLT XGS-PON 16 puertos | u | 3,050.00 | 73.36 | 3.67 | 3,127.03 | 3,439.73 |
-| R14 |  Suministro e instalación de módulo óptico XGS-PON N1 | u | 300.00 | 1.24 | 0.06 | 301.30 | 331.43 |
-| R15 |  Suministro y configuración de router de borde | u | 1,000.00 | 39.60 | 1.98 | 1,041.58 | 1,145.74 |
-| R16 |  Suministro y configuración de servidor de gestión | u | 2,500.00 | 79.20 | 3.96 | 2,583.16 | 2,841.48 |
-| R17 |  Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) | glb | 2,000.00 | 213.60 | 50.68 | 2,264.28 | 2,490.71 |
-| R18 |  Instalación de acometida (80 m) y ONT por cliente | u | 74.40 | 19.85 | 23.89 | 118.15 | 129.96 |
+| R01 | Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m) | m | 1.18 | 0.36 | 0.53 | 2.06 | 2.83 |
+| R02 | Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m) | m | 1.45 | 0.36 | 0.53 | 2.34 | 3.21 |
+| R03 | Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m) | m | 1.89 | 0.36 | 0.53 | 2.78 | 3.82 |
+| R04 | Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m) | m | 2.88 | 0.36 | 0.53 | 3.77 | 5.18 |
+| R05 | Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones) | u | 112.00 | 36.68 | 29.83 | 178.51 | 245.46 |
+| R06 | Instalación de manga de derivación troncal (sin fusiones) | u | 100.00 | 27.51 | 29.38 | 156.89 | 215.72 |
+| R07 | Suministro e instalación de caja NAP con splitter 1:4 | u | 38.00 | 8.67 | 28.43 | 75.10 | 103.27 |
+| R08 | Fusión de fibra óptica en mufa, manga, caja u ODF | u (hilo) | 0.10 | 1.38 | 1.27 | 2.74 | 3.77 |
+| R09 | Certificación OTDR y de potencia por hilo | u (hilo) | 0.00 | 2.29 | 2.61 | 4.91 | 6.75 |
+| R10 | Etiquetado de cable en poste | u | 0.80 | 0.43 | 0.02 | 1.26 | 1.73 |
+| R11 | Plantado de poste de hormigón 12 m (vano mayor a 50 m) | u | 315.00 | 44.58 | 82.23 | 441.81 | 607.49 |
+| R12 | Cruce por puente en tubería metálica galvanizada | m | 14.10 | 4.63 | 7.71 | 26.44 | 36.35 |
+| R13 | Suministro e instalación de OLT XGS-PON 16 puertos | u | 3,050.00 | 73.36 | 3.67 | 3,127.03 | 3,439.73 |
+| R14 | Suministro e instalación de módulo óptico XGS-PON N1 | u | 300.00 | 1.24 | 0.06 | 301.30 | 331.43 |
+| R15 | Suministro y configuración de router de borde | u | 1,000.00 | 39.60 | 1.98 | 1,041.58 | 1,145.74 |
+| R16 | Suministro y configuración de servidor de gestión | u | 2,500.00 | 79.20 | 3.96 | 2,583.16 | 2,841.48 |
+| R17 | Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra) | glb | 2,000.00 | 213.60 | 50.68 | 2,264.28 | 2,490.71 |
+| R18 | Instalación de acometida (80 m) y ONT por cliente | u | 74.40 | 19.85 | 23.89 | 118.15 | 129.96 |
 
 Resumen de los análisis de precios unitarios (USD sin IVA): materiales (M), mano de obra (MO), equipos (EQ), costo directo (CD) y precio unitario (PU).
 
@@ -839,7 +1012,7 @@ Resumen de los análisis de precios unitarios (USD sin IVA): materiales (M), man
 
 ## Presupuesto Referencial
 
-La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. La planta externa representa el 88% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
+La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por fase. La red completa cuesta 192,440 USD sin IVA (221,306 USD con IVA): 99,302 USD en la fase 1 y 93,137 USD en la fase 2. Aparte se reserva una contingencia del 5% (9,622 USD), que solo se usa si ocurre alguno de los riesgos previstos. La planta externa representa el 88% del total. Los rubros de mayor peso son el tendido de cable de 12 hilos (110,647 USD) y las cajas NAP (24,785 USD).
 
 <div id="tab:presupuesto">
 
@@ -848,7 +1021,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Rubro</strong></th>
-<th style="text-align: left;"> <strong>Descripción</strong></th>
+<th style="text-align: left;"><strong>Descripción</strong></th>
 <th style="text-align: left;"><strong>Unid.</strong></th>
 <th style="text-align: right;"><strong>PU</strong></th>
 <th style="text-align: right;"><strong>Fase 1</strong></th>
@@ -861,7 +1034,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R01</td>
-<td style="text-align: left;"> Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m)</td>
+<td style="text-align: left;">Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m)</td>
 <td style="text-align: left;">m</td>
 <td style="text-align: right;">2.83</td>
 <td style="text-align: right;">52,655</td>
@@ -869,7 +1042,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R02</td>
-<td style="text-align: left;"> Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m)</td>
+<td style="text-align: left;">Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m)</td>
 <td style="text-align: left;">m</td>
 <td style="text-align: right;">3.21</td>
 <td style="text-align: right;">1,563</td>
@@ -877,7 +1050,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R03</td>
-<td style="text-align: left;"> Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m)</td>
+<td style="text-align: left;">Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m)</td>
 <td style="text-align: left;">m</td>
 <td style="text-align: right;">3.82</td>
 <td style="text-align: right;">936</td>
@@ -885,7 +1058,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R04</td>
-<td style="text-align: left;"> Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m)</td>
+<td style="text-align: left;">Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m)</td>
 <td style="text-align: left;">m</td>
 <td style="text-align: right;">5.18</td>
 <td style="text-align: right;">88</td>
@@ -893,7 +1066,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R05</td>
-<td style="text-align: left;"> Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones)</td>
+<td style="text-align: left;">Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones)</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">245.46</td>
 <td style="text-align: right;">3,927</td>
@@ -901,7 +1074,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R06</td>
-<td style="text-align: left;"> Instalación de manga de derivación troncal (sin fusiones)</td>
+<td style="text-align: left;">Instalación de manga de derivación troncal (sin fusiones)</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">215.72</td>
 <td style="text-align: right;">3,667</td>
@@ -909,7 +1082,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R07</td>
-<td style="text-align: left;"> Suministro e instalación de caja NAP con splitter 1:4</td>
+<td style="text-align: left;">Suministro e instalación de caja NAP con splitter 1:4</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">103.27</td>
 <td style="text-align: right;">12,186</td>
@@ -917,7 +1090,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R08</td>
-<td style="text-align: left;"> Fusión de fibra óptica en mufa, manga, caja u ODF</td>
+<td style="text-align: left;">Fusión de fibra óptica en mufa, manga, caja u ODF</td>
 <td style="text-align: left;">u (hilo)</td>
 <td style="text-align: right;">3.77</td>
 <td style="text-align: right;">1,614</td>
@@ -925,7 +1098,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R09</td>
-<td style="text-align: left;"> Certificación OTDR y de potencia por hilo</td>
+<td style="text-align: left;">Certificación OTDR y de potencia por hilo</td>
 <td style="text-align: left;">u (hilo)</td>
 <td style="text-align: right;">6.75</td>
 <td style="text-align: right;">1,080</td>
@@ -933,7 +1106,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R10</td>
-<td style="text-align: left;"> Etiquetado de cable en poste</td>
+<td style="text-align: left;">Etiquetado de cable en poste</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">1.73</td>
 <td style="text-align: right;">1,173</td>
@@ -941,7 +1114,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R11</td>
-<td style="text-align: left;"> Plantado de poste de hormigón 12 m (vano mayor a 50 m)</td>
+<td style="text-align: left;">Plantado de poste de hormigón 12 m (vano mayor a 50 m)</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">607.49</td>
 <td style="text-align: right;">2,430</td>
@@ -949,15 +1122,18 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R12</td>
-<td style="text-align: left;"> Cruce por puente en tubería metálica galvanizada</td>
+<td style="text-align: left;">Cruce por puente en tubería metálica galvanizada</td>
 <td style="text-align: left;">m</td>
 <td style="text-align: right;">36.35</td>
 <td style="text-align: right;">2,763</td>
 <td style="text-align: right;">3,199</td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;">Subtotal planta externa</td>
-<td style="text-align: right;">,082</td>
+<td style="text-align: left;">Subtotal planta externa</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">84,082</td>
 <td style="text-align: right;">84,395</td>
 </tr>
 <tr>
@@ -965,7 +1141,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R13</td>
-<td style="text-align: left;"> Suministro e instalación de OLT XGS-PON 16 puertos</td>
+<td style="text-align: left;">Suministro e instalación de OLT XGS-PON 16 puertos</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">3,439.73</td>
 <td style="text-align: right;">3,440</td>
@@ -973,7 +1149,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R14</td>
-<td style="text-align: left;"> Suministro e instalación de módulo óptico XGS-PON N1</td>
+<td style="text-align: left;">Suministro e instalación de módulo óptico XGS-PON N1</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">331.43</td>
 <td style="text-align: right;">5,303</td>
@@ -981,7 +1157,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R15</td>
-<td style="text-align: left;"> Suministro y configuración de router de borde</td>
+<td style="text-align: left;">Suministro y configuración de router de borde</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">1,145.74</td>
 <td style="text-align: right;">1,146</td>
@@ -989,7 +1165,7 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R16</td>
-<td style="text-align: left;"> Suministro y configuración de servidor de gestión</td>
+<td style="text-align: left;">Suministro y configuración de servidor de gestión</td>
 <td style="text-align: left;">u</td>
 <td style="text-align: right;">2,841.48</td>
 <td style="text-align: right;">2,841</td>
@@ -997,38 +1173,55 @@ La Tabla ⟦ref:tab:presupuesto⟧ presenta el presupuesto de construcción por 
 </tr>
 <tr>
 <td style="text-align: left;">R17</td>
-<td style="text-align: left;"> Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra)</td>
+<td style="text-align: left;">Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra)</td>
 <td style="text-align: left;">glb</td>
 <td style="text-align: right;">2,490.71</td>
 <td style="text-align: right;">2,491</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;">Subtotal cabecera (Nodo PoP)</td>
-<td style="text-align: right;">,221</td>
+<td style="text-align: left;">Subtotal cabecera (Nodo PoP)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">15,221</td>
 <td style="text-align: right;">8,743</td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;"><strong>Subtotal construcción</strong></td>
-<td style="text-align: right;"> <strong>99,302</strong></td>
+<td style="text-align: left;"><strong>Subtotal construcción</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>99,302</strong></td>
 <td style="text-align: right;"><strong>93,137</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;"><strong>IVA (15%)</strong></td>
-<td style="text-align: right;"> <strong>14,895</strong></td>
+<td style="text-align: left;"><strong>IVA (15%)</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>14,895</strong></td>
 <td style="text-align: right;"><strong>13,971</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;"><strong>Total con IVA</strong></td>
-<td style="text-align: right;"> <strong>114,198</strong></td>
+<td style="text-align: left;"><strong>Total con IVA</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>114,198</strong></td>
 <td style="text-align: right;"><strong>107,108</strong></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;">Contingencia (5% del subtotal, sin IVA; reserva aparte del presupuesto)</td>
+<td style="text-align: right;">4,965</td>
+<td style="text-align: right;">4,657</td>
 </tr>
 </tbody>
 </table>
 
 </div>
 
-Además de la construcción, cada alta de cliente requiere una acometida de unos 80 m y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla ⟦ref:tab:captacion⟧, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 70,698 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
+Además de la construcción, cada alta de cliente requiere una acometida de unos 80 m y una ONT XGS-PON, con un costo de 129.96 USD sin IVA (rubro R18). Con las metas de captación de la Tabla ⟦ref:tab:captacion⟧, las altas suman 35,479 USD en el año 1, 55,493 USD en el año 2 y 64,980 USD en el año 3. Estos montos se tratarán como inversión por cliente en el análisis de rentabilidad.
 
 ## Fórmula Polinómica de Reajuste
 
@@ -1058,35 +1251,35 @@ La Tabla ⟦ref:tab:cronograma⟧ detalla las actividades, sus dependencias y lo
 
 <div id="tab:cronograma">
 
-| **ID** |  **Actividad** | **Dur.** | **Pred.** | **Inicio** | **Fin** | **Holg.** |  **Recursos** |
+| **ID** | **Actividad** | **Dur.** | **Pred.** | **Inicio** | **Fin** | **Holg.** |  **Recursos** |
 |:---|:---|---:|:---|---:|---:|---:|:---|
-| A |  **Constitución de la compañía y RUC** | 4 | – | 0 | 4 | 0 |  Gerente, abogado externo |
-| B |  Registro SAI en ARCOTEL | 9 | A | 4 | 13 | 3 |  Gerente, asesor regulatorio |
-| C |  Registro ambiental en el SUIA | 2 | A | 4 | 6 | 16 |  Asesor ambiental externo |
-| D |  **Levantamiento de campo fase 1 y observaciones** | 3 | – | 0 | 3 | 0 |  Jefe técnico, 2 técnicos |
-| E |  **Ajuste del diseño y planos de obra** | 2 | D | 3 | 5 | 0 |  Jefe técnico |
-| F |  Contrato de arriendo de postes (CENTROSUR) | 5 | A, E | 5 | 10 | 2 |  Gerente, jefe técnico |
-| G |  **Permisos GAD y puente Santa Lucía** | 7 | A, E | 5 | 12 | 0 |  Jefe técnico, abogado externo |
-| H |  **Cotización y adjudicación (2 proveedores)** | 3 | A | 4 | 7 | 0 |  Gerente, jefe técnico |
-| I |  Suministro de OLT, router de borde y servidores | 8 | H | 7 | 15 | 2 |  Proveedor de equipos |
-| J |  **Suministro de cable ADSS, NAP, mufas y herrajes** | 5 | H | 7 | 12 | 0 |  Proveedor de materiales |
-| K |  Contrato de tránsito IP mayorista (5 Gbps) | 4 | A | 4 | 8 | 14 |  Gerente |
-| L |  Adecuación del PoP (rack, energía, UPS) | 3 | A | 4 | 7 | 10 |  Contratista eléctrico |
-| M |  Instalación y configuración de OLT, router y gestión | 2 | I, L | 15 | 17 | 2 |  Jefe técnico, integrador |
-| N |  Tendido de troncal fase 1 (5.0 km) | 2 | F, G, J | 12 | 14 | 3 |  Contratista: 1 cuadrilla |
-| O |  **Tendido de distribución fase 1 (14.4 km, 118 NAP)** | 5 | F, G, J | 12 | 17 | 0 |  Contratista: 2 cuadrillas |
-| P |  **Empalmes de mufas y mangas fase 1** | 2 | N, O | 17 | 19 | 0 |  Empalmador con fusionadora |
-| Q |  **Pruebas OTDR/OLTS y certificación fase 1** | 2 | P, M | 19 | 21 | 0 |  Jefe técnico, técnico OTDR |
-| R |  **Documentación as-built fase 1** | 1 | Q | 21 | 22 | 0 |  Jefe técnico |
-| S |  Selección y capacitación del personal | 4 | A | 4 | 8 | 14 |  Gerente |
-| T |  Campaña de preventa | 6 | B | 13 | 19 | 3 |  Ejecutivo comercial |
-| U |  **Hito:** lanzamiento comercial (16 sectores) | 0 | R, B, C, K, S, T | 22 | 22 | 0 |  – |
-| V |  Altas de clientes del año 1 (250) | 52 | U | 22 | 74 | – |  Técnicos de instalación |
-| W |  Permisos fase 2 y puente Max Uhle | 7 | U+30 | 52 | 59 | 6 |  Jefe técnico, abogado externo |
-| X |  Suministro fase 2 y 2.ª OLT | 5 | U+30 | 52 | 57 | 8 |  Proveedores |
-| Y |  Tendido fase 2 (5.8 km troncal, 14.7 km dist.) | 6 | W, X | 59 | 65 | 6 |  Contratista: 3 cuadrillas |
-| Z |  Empalmes, pruebas y as-built fase 2 | 3 | Y | 65 | 68 | 6 |  Jefe técnico, empalmador |
-| AA |  **Hito:** 32 sectores en servicio | 0 | Z | 68 | 68 | 6 |  – |
+| A | **Constitución de la compañía y RUC** | 4 | – | 0 | 4 | 0 |  Gerente, abogado externo |
+| B | Registro SAI en ARCOTEL | 9 | A | 4 | 13 | 3 |  Gerente, asesor regulatorio |
+| C | Registro ambiental en el SUIA | 2 | A | 4 | 6 | 16 |  Asesor ambiental externo |
+| D | **Levantamiento de campo fase 1 y observaciones** | 3 | – | 0 | 3 | 0 |  Jefe técnico, 2 técnicos |
+| E | **Ajuste del diseño y planos de obra** | 2 | D | 3 | 5 | 0 |  Jefe técnico |
+| F | Contrato de arriendo de postes (CENTROSUR) | 5 | A, E | 5 | 10 | 2 |  Gerente, jefe técnico |
+| G | **Permisos GAD y puente Santa Lucía** | 7 | A, E | 5 | 12 | 0 |  Jefe técnico, abogado externo |
+| H | **Cotización y adjudicación (2 proveedores)** | 3 | A | 4 | 7 | 0 |  Gerente, jefe técnico |
+| I | Suministro de OLT, router de borde y servidores | 8 | H | 7 | 15 | 2 |  Proveedor de equipos |
+| J | **Suministro de cable ADSS, NAP, mufas y herrajes** | 5 | H | 7 | 12 | 0 |  Proveedor de materiales |
+| K | Contrato de tránsito IP mayorista (5 Gbps) | 4 | A | 4 | 8 | 14 |  Gerente |
+| L | Adecuación del PoP (rack, energía, UPS) | 3 | A | 4 | 7 | 10 |  Contratista eléctrico |
+| M | Instalación y configuración de OLT, router y gestión | 2 | I, L | 15 | 17 | 2 |  Jefe técnico, integrador |
+| N | Tendido de troncal fase 1 (5.0 km) | 2 | F, G, J | 12 | 14 | 3 |  Contratista: 1 cuadrilla |
+| O | **Tendido de distribución fase 1 (14.4 km, 118 NAP)** | 5 | F, G, J | 12 | 17 | 0 |  Contratista: 2 cuadrillas |
+| P | **Empalmes de mufas y mangas fase 1** | 2 | N, O | 17 | 19 | 0 |  Empalmador con fusionadora |
+| Q | **Pruebas OTDR/OLTS y certificación fase 1** | 2 | P, M | 19 | 21 | 0 |  Jefe técnico, técnico OTDR |
+| R | **Documentación as-built fase 1** | 1 | Q | 21 | 22 | 0 |  Jefe técnico |
+| S | Selección y capacitación del personal | 4 | A | 4 | 8 | 14 |  Gerente |
+| T | Campaña de preventa | 6 | B | 13 | 19 | 3 |  Ejecutivo comercial |
+| U | **Hito:** lanzamiento comercial (16 sectores) | 0 | R, B, C, K, S, T | 22 | 22 | 0 |  – |
+| V | Altas de clientes del año 1 (250) | 52 | U | 22 | 74 | – |  Técnicos de instalación |
+| W | Permisos fase 2 y puente Max Uhle | 7 | U+30 | 52 | 59 | 6 |  Jefe técnico, abogado externo |
+| X | Suministro fase 2 y 2.ª OLT | 5 | U+30 | 52 | 57 | 8 |  Proveedores |
+| Y | Tendido fase 2 (5.8 km troncal, 14.7 km dist.) | 6 | W, X | 59 | 65 | 6 |  Contratista: 3 cuadrillas |
+| Z | Empalmes, pruebas y as-built fase 2 | 3 | Y | 65 | 68 | 6 |  Jefe técnico, empalmador |
+| AA | **Hito:** 32 sectores en servicio | 0 | Z | 68 | 68 | 6 |  – |
 
 Actividades del plan de implementación. Duraciones, inicio, fin y holgura en semanas desde la aprobación del proyecto. En negrita, las actividades de la ruta crítica. “U+30” indica que la actividad empieza 30 semanas después del lanzamiento.
 
@@ -1133,7 +1326,7 @@ Cronograma valorado de la construcción, en periodos de 4 semanas (USD sin IVA).
 
 # Organigrama para la Operación del ISP
 
-La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura ⟦ref:fig:organigrama⟧). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (1,000 clientes), unos 83 clientes por empleado.
+La estructura de operación es funcional y pequeña, acorde con un ISP de unos 1,000 clientes. El Gerente General dirige tres áreas: técnica, comercial y administrativa-financiera (Figura ⟦ref:fig:organigrama⟧). La contabilidad, la asesoría legal y regulatoria y la construcción de planta externa se contratan como servicios externos, porque su carga de trabajo no justifica personal de planta. La dotación crece con la base de clientes: 7 personas en el año 1 (250 clientes) y 12 en el año 3 (960 clientes), unos 80 clientes por empleado.
 
 <figure id="fig:organigrama" data-latex-placement="htbp">
 <img src="Imgs/Organigrama_ISP.png" />
@@ -1142,13 +1335,13 @@ La estructura de operación es funcional y pequeña, acorde con un ISP de 1,000 
 
 La dotación de cada área se calculó con estos criterios:
 
-- **Instalaciones:** una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 1,000 clientes y unos 40 km de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
+- **Instalaciones:** una pareja de técnicos realiza de 3 a 4 instalaciones (acometida y ONT) por día. Las 250 altas del año 1, una por día hábil en promedio, las cubre una pareja, con apoyo del contratista en los picos de la preventa. En el año 3 la base de 960 clientes y unos 40 km de cable exigen una segunda pareja dedicada al mantenimiento, la atención de fallas y la instalación de splitters 1:4 adicionales en las cajas NAP.
 
 - **Atención al cliente:** el plan comercial ofrece soporte técnico local las 24 horas (Sección ⟦ref:sec:comercializacion⟧). En horario de oficina lo prestan los agentes de nivel 1; fuera de él, una guardia rotativa del área técnica atiende las alarmas de la OLT y las fallas masivas. El segundo agente se incorpora cuando la base supera los 600 clientes.
 
-- **Red y NOC:** el técnico de NOC se incorpora en el año 2, cuando entran en servicio los 32 sectores, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
+- **Red y NOC:** el técnico de NOC se incorpora en el año 2, cuando los 32 sectores ya están en servicio, para monitorear la OLT y el enrutador de borde y resolver los casos que escalan desde el nivel 1.
 
-- **Ventas:** la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de 350 a 400 clientes por año.
+- **Ventas:** la preventa y el primer año los maneja el coordinador comercial. Un ejecutivo de ventas se suma en el año 2 para sostener la captación de unos 350 clientes netos por año.
 
 La Tabla ⟦ref:tab:funciones⟧ resume el manual de funciones y el perfil de cada cargo.
 
@@ -1258,6 +1451,11 @@ El plan de operación define cómo el personal de la Sección ⟦ref:sec:organig
 
 7.  **Verificación:** el área comercial llama al cliente a los 7 días para confirmar la calidad del servicio.
 
+<figure id="fig:alta" data-latex-placement="htbp">
+<p><img src="Imgs/Esquema_Alta_Cliente.png" style="width:98.0%" alt="image" /></p>
+<figcaption>Proceso de alta de un cliente y responsable de cada paso.</figcaption>
+</figure>
+
 **Soporte técnico en tres niveles.**
 
 - **Nivel 1:** los agentes atienden por teléfono, WhatsApp y redes sociales de lunes a sábado de 08:00 a 20:00. Registran el ticket y resuelven problemas básicos como la configuración del Wi-Fi o el reinicio de la ONT.
@@ -1349,7 +1547,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 - **Ingresos:** los clientes de la Tabla ⟦ref:tab:captacion⟧ en los años 1 a 3 y de la Tabla ⟦ref:tab:demanda⟧ en los años 4 y 5, con un ingreso medio de 19.89 USD sin IVA al mes (Tabla ⟦ref:tab:planes⟧) sobre los clientes promedio de cada año.
 
-- **Inversión:** la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1 (Sección ⟦ref:sec:presupuesto⟧). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (segunda OLT y densificación de los sectores con más demanda, 16,000 USD).
+- **Inversión:** la fase 1 del presupuesto en el año 0 y la fase 2 en el año 1, ambas con su 5% de contingencia (Sección ⟦ref:sec:presupuesto⟧). Se suman los gastos preoperativos (constitución, trámites y 3 meses de nómina antes del lanzamiento) y una ampliación en el año 4 (tercera OLT, 11 puertos PON y 85 splitters 1:4 adicionales para pasar de 960 a 1,300 clientes, 16,000 USD). Las dos primeras OLT están en el presupuesto de construcción.
 
 - **Altas de clientes:** 129.96 USD por cada cliente nuevo y por cada reposición de un cliente perdido, con un abandono del 1.5% mensual.
 
@@ -1357,7 +1555,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 - **Tránsito IP:** la capacidad de la Tabla ⟦ref:tab:wan⟧ (5, 7.5 y 10 Gbps, y 10 Mbps por cliente desde el año 4) a 0.40 USD por Mbps al mes. Es un valor a cotizar. Los precios en Ecuador son de los más altos de la región ⟦cite:bm_economia_digital⟧, aunque bajan cada año en los mercados competitivos ⟦cite:telegeography_transit⟧.
 
-- **Arriendo de postes:** 8.83 USD por poste al año, la tarifa máxima fijada por ARCOTEL ⟦cite:arcotel_postes⟧, sobre 559 postes en el año 1 y 1,126 desde el año 2.
+- **Arriendo de postes:** 8.83 USD por poste al año, la tarifa máxima regulada por ARCOTEL ⟦cite:arcotel_postes⟧ (el valor final lo fija el contrato con CENTROSUR), sobre 559 postes en el año 1 y 1,126 desde el año 2.
 
 - **Otros gastos:** 2,150 USD al mes en gastos fijos (local y bodega, energía, vehículo, contador, asesoría legal, software comercial y telefonía), 6% de los ingresos en gastos variables (publicidad, comisiones de cobro y contribuciones regulatorias) y 2% de la inversión en red al año para mantenimiento de la planta externa.
 
@@ -1430,7 +1628,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td style="text-align: left;">Ejecutivo de ventas</td>
@@ -1454,7 +1652,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Nómina mensual con cargas (USD)</strong></td>
@@ -1462,7 +1660,7 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 <td style="text-align: right;">6,996</td>
 <td style="text-align: right;">10,751</td>
 <td style="text-align: right;">5,916</td>
-<td style="text-align: right;">8,278</td>
+<td style="text-align: right;">7,536</td>
 </tr>
 </tbody>
 </table>
@@ -1471,7 +1669,27 @@ La rentabilidad se evaluó con el flujo de caja libre del proyecto a 10 años de
 
 ## Resultados del Plan Actual
 
-La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-433,798`$ USD, la TIR es negativa ($`-7.6\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
+La Tabla ⟦ref:tab:flujo_base⟧ presenta el flujo de caja del plan descrito en este informe. El resultado es negativo: el VAN es de $`-447,728`$ USD, la TIR es negativa ($`-7.9\%`$) y la inversión no se recupera en 10 años. El objetivo SMART de VAN $`> 0`$ del Acta de Constitución no se cumple.
+
+<div id="tab:flujo_base">
+
+| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 128,254 | $`-`$<!-- -->128,254 | $`-`$<!-- -->128,254 |
+| 1 | 250 | 29,835 | 144,323 | $`-`$<!-- -->114,488 | 0 | 133,208 | $`-`$<!-- -->247,696 | $`-`$<!-- -->349,412 |
+| 2 | 600 | 101,439 | 193,976 | $`-`$<!-- -->92,537 | 0 | 55,428 | $`-`$<!-- -->147,965 | $`-`$<!-- -->467,368 |
+| 3 | 960 | 186,170 | 227,778 | $`-`$<!-- -->41,608 | 0 | 65,032 | $`-`$<!-- -->106,640 | $`-`$<!-- -->543,273 |
+| 4 | 1,150 | 251,807 | 238,917 | 12,891 | 0 | 65,372 | $`-`$<!-- -->52,481 | $`-`$<!-- -->576,625 |
+| 5 | 1,300 | 292,383 | 248,551 | 43,832 | 0 | 48,150 | $`-`$<!-- -->4,318 | $`-`$<!-- -->579,076 |
+| 6 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->563,751 |
+| 7 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->550,068 |
+| 8 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->537,851 |
+| 9 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | 30,411 | 30,248 | $`-`$<!-- -->526,944 |
+| 10 | 1,300 | 310,284 | 249,625 | 60,659 | 0 | $`-`$<!-- -->185,372 | 246,031 | $`-`$<!-- -->447,728 |
+
+Flujo de caja del plan actual (USD sin IVA). La inversión del año 10 es negativa porque incluye el valor residual de la red. La última columna es el flujo descontado al 12% y acumulado.
+
+</div>
 
 Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos son de unos 310,000 USD al año, pero la nómina de 12 personas consume el 42% y el tránsito IP el 20%. El margen EBITDA queda en un 20%, cuando un ISP de fibra en operación suele superar el 40%. Por cliente, el plan actual tiene una persona cada 108 clientes. El costo de construir la red, en cambio, no es el problema: equivale a unos 25 USD por vivienda pasada.
 
@@ -1479,24 +1697,55 @@ Las causas están en los gastos de operación. Con 1,300 clientes, los ingresos 
 
 Se construyó un segundo escenario con seis cambios, todos al alcance de la empresa:
 
-1.  **Personal:** 6 personas en el año 1 y 8 en el año 3 (Tabla ⟦ref:tab:personal⟧). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Cada nueva contratación se activa al llegar a un umbral de clientes.
+1.  **Personal:** 6 personas en el año 1 y 8 en el año 3 (Tabla ⟦ref:tab:personal⟧). El Gerente General asume la coordinación comercial y el ejecutivo de ventas entra en el año 2. El Jefe Técnico supervisa la red hasta que en el año 3 se contrata el operador del NOC. Se mantienen los dos técnicos instaladores, con apoyo del contratista en los picos. Cada nueva contratación se activa al llegar a un umbral de clientes.
 
 2.  **Tránsito IP:** contratar 10 Mbps por cliente desde el año 1, en lugar de los mínimos de la Tabla ⟦ref:tab:wan⟧, a 0.30 USD por Mbps al mes, con un contrato de 3 años.
 
 3.  **Ingreso medio de 21 USD:** una mezcla de planes de 55%, 33% y 12% da 20.85 USD. Los servicios adicionales (IP fija, cambio de domicilio, reconexión) cubren el resto.
 
-4.  **Clientes:** 1,600 clientes en el año 7, una penetración del 21%. Para eso se densifican los sectores con dos ampliaciones de 16,000 USD en los años 4 y 6.
+4.  **Clientes:** 1,600 clientes en el año 7, una penetración del 21%. Como la red construida atiende a 960, se amplía con 160 splitters 1:4 y 21 puertos PON adicionales en dos etapas: 19,000 USD en el año 4 y 11,000 USD en el año 6, cada una con una OLT más (Sección ⟦ref:sec:nap⟧).
 
 5.  **ONT en comodato:** se recuperan en las bajas, de modo que reponer un cliente perdido cuesta la mitad de un alta nueva.
 
 6.  **Gastos fijos:** se bajan a 1,800 USD al mes, con un local más pequeño y el vehículo compartido con el contratista.
 
+<div id="tab:flujo_ajustado">
+
+| **Año** | **Clientes** | **Ingresos** | **Gastos de op.** | **EBITDA** | **Impuestos** | **Inversión** | **Flujo neto** | **Acum. desc.** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 125,014 | $`-`$<!-- -->125,014 | $`-`$<!-- -->125,014 |
+| 1 | 250 | 31,500 | 112,263 | $`-`$<!-- -->80,763 | 0 | 131,746 | $`-`$<!-- -->212,509 | $`-`$<!-- -->314,754 |
+| 2 | 600 | 107,100 | 142,506 | $`-`$<!-- -->35,406 | 0 | 50,457 | $`-`$<!-- -->85,863 | $`-`$<!-- -->383,204 |
+| 3 | 960 | 196,560 | 172,173 | 24,387 | 0 | 55,909 | $`-`$<!-- -->31,522 | $`-`$<!-- -->405,641 |
+| 4 | 1,200 | 272,160 | 185,349 | 86,811 | 0 | 62,823 | 23,988 | $`-`$<!-- -->390,396 |
+| 5 | 1,400 | 327,600 | 195,876 | 131,724 | 0 | 41,197 | 90,527 | $`-`$<!-- -->339,028 |
+| 6 | 1,500 | 365,400 | 201,744 | 163,656 | 34,759 | 40,956 | 87,941 | $`-`$<!-- -->294,474 |
+| 7 | 1,600 | 390,600 | 206,856 | 183,744 | 48,189 | 31,125 | 104,430 | $`-`$<!-- -->247,236 |
+| 8 | 1,600 | 403,200 | 207,612 | 195,588 | 51,354 | 18,714 | 125,520 | $`-`$<!-- -->196,540 |
+| 9 | 1,600 | 403,200 | 207,612 | 195,588 | 50,675 | 18,714 | 126,199 | $`-`$<!-- -->151,032 |
+| 10 | 1,600 | 403,200 | 207,612 | 195,588 | 49,997 | $`-`$<!-- -->163,942 | 309,533 | $`-`$<!-- -->51,370 |
+
+Flujo de caja del plan ajustado (USD sin IVA), con las mismas convenciones de la Tabla ⟦ref:tab:flujo_base⟧.
+
+</div>
+
+<div id="tab:escenarios">
+
+| **Escenario** | **VAN al 12% (USD)** | **TIR** | **Recuperación** | **Margen EBITDA año 10** | **ARPU de equilibrio** |
+|:---|---:|---:|:---|---:|---:|
+| Plan actual | $`-`$<!-- -->447,728 | $`-`$<!-- -->7.9% | más de 10 años | 20% | 30.05 |
+| Plan ajustado | $`-`$<!-- -->51,370 | 9.8% | más de 10 años | 49% | 22.22 |
+
+Indicadores de rentabilidad. El ARPU de equilibrio es el ingreso medio mensual por cliente, sin IVA, con el que el VAN es cero.
+
+</div>
+
 <figure id="fig:flujo" data-latex-placement="htbp">
-<img src="Imgs/Flujo_Caja.png" style="width:85.0%" />
+<img src="Imgs/Flujo_Caja.png" style="width:68.0%" />
 <figcaption>Flujo de caja descontado acumulado de los dos escenarios.</figcaption>
 </figure>
 
-El plan ajustado mejora el VAN en unos 370,000 USD y lleva el margen EBITDA al 46% (Tabla ⟦ref:tab:escenarios⟧ y Figura ⟦ref:fig:flujo⟧). Su TIR es del 9.1%, todavía menor que la tasa del 12%. Es decir, el proyecto ajustado es rentable si se financia a un costo menor que 9.1%, o si el ingreso medio llega a 22.52 USD, un 13% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla ⟦ref:tab:competencia⟧).
+El plan ajustado mejora el VAN en unos 396,000 USD y lleva el margen EBITDA al 49% (Tabla ⟦ref:tab:escenarios⟧ y Figura ⟦ref:fig:flujo⟧). Su TIR es del 9.8%, todavía menor que la tasa del 12%, de modo que el plan ajustado por sí solo tampoco cumple el objetivo de VAN $`> 0`$. Es rentable si se financia a un costo menor que 9.8%, o si el ingreso medio llega a 22.22 USD, un 12% más que el plan actual y todavía menos que el plan Ideal de ETAPA (Tabla ⟦ref:tab:competencia⟧).
 
 ## Análisis de Sensibilidad
 
@@ -1521,49 +1770,49 @@ La Tabla ⟦ref:tab:sensibilidad⟧ muestra el VAN cuando cada variable cambia u
 </tr>
 <tr>
 <td style="text-align: left;">ARPU</td>
-<td style="text-align: right;"><span class="math inline">−</span>660,724</td>
-<td style="text-align: right;"><span class="math inline">−</span>226,458</td>
-<td style="text-align: right;"><span class="math inline">−</span>250,792</td>
-<td style="text-align: right;">111,966</td>
+<td style="text-align: right;"><span class="math inline">−</span>673,445</td>
+<td style="text-align: right;"><span class="math inline">−</span>238,884</td>
+<td style="text-align: right;"><span class="math inline">−</span>234,913</td>
+<td style="text-align: right;">123,812</td>
 </tr>
 <tr>
 <td style="text-align: left;">Clientes</td>
-<td style="text-align: right;"><span class="math inline">−</span>585,136</td>
-<td style="text-align: right;"><span class="math inline">−</span>291,069</td>
-<td style="text-align: right;"><span class="math inline">−</span>190,532</td>
-<td style="text-align: right;">56,114</td>
+<td style="text-align: right;"><span class="math inline">−</span>598,074</td>
+<td style="text-align: right;"><span class="math inline">−</span>302,576</td>
+<td style="text-align: right;"><span class="math inline">−</span>175,707</td>
+<td style="text-align: right;">68,339</td>
 </tr>
 <tr>
 <td style="text-align: left;">Nómina</td>
-<td style="text-align: right;"><span class="math inline">−</span>298,717</td>
-<td style="text-align: right;"><span class="math inline">−</span>568,880</td>
-<td style="text-align: right;">7,062</td>
-<td style="text-align: right;"><span class="math inline">−</span>138,007</td>
+<td style="text-align: right;"><span class="math inline">−</span>312,647</td>
+<td style="text-align: right;"><span class="math inline">−</span>582,810</td>
+<td style="text-align: right;">15,258</td>
+<td style="text-align: right;"><span class="math inline">−</span>119,519</td>
 </tr>
 <tr>
 <td style="text-align: left;">Precio del tránsito IP</td>
-<td style="text-align: right;"><span class="math inline">−</span>377,315</td>
-<td style="text-align: right;"><span class="math inline">−</span>490,282</td>
-<td style="text-align: right;"><span class="math inline">−</span>34,233</td>
-<td style="text-align: right;"><span class="math inline">−</span>94,816</td>
+<td style="text-align: right;"><span class="math inline">−</span>391,245</td>
+<td style="text-align: right;"><span class="math inline">−</span>504,212</td>
+<td style="text-align: right;"><span class="math inline">−</span>21,467</td>
+<td style="text-align: right;"><span class="math inline">−</span>81,509</td>
 </tr>
 <tr>
 <td style="text-align: left;">Inversión en red</td>
-<td style="text-align: right;"><span class="math inline">−</span>393,557</td>
-<td style="text-align: right;"><span class="math inline">−</span>474,040</td>
-<td style="text-align: right;"><span class="math inline">−</span>31,607</td>
-<td style="text-align: right;"><span class="math inline">−</span>97,443</td>
+<td style="text-align: right;"><span class="math inline">−</span>405,692</td>
+<td style="text-align: right;"><span class="math inline">−</span>489,765</td>
+<td style="text-align: right;"><span class="math inline">−</span>16,983</td>
+<td style="text-align: right;"><span class="math inline">−</span>85,781</td>
 </tr>
 </tbody>
 </table>
 
 </div>
 
-- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 111,966 USD, y un 20% más de clientes, 56,114 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
+- El ingreso medio y el número de clientes son las variables que más pesan. En el plan ajustado, un 20% más en el ingreso medio da un VAN de 123,812 USD, y un 20% más de clientes, 68,339 USD. Por eso la encuesta de la Sección ⟦ref:sec:encuesta⟧ es el paso más importante antes de invertir.
 
 - La nómina es la tercera variable. En el plan ajustado, bajarla un 20% basta para que el VAN sea positivo.
 
-- La inversión en red y el precio del tránsito pesan menos. Un error del 20% en el presupuesto de la Sección ⟦ref:sec:presupuesto⟧ cambia el VAN en unos 33,000 USD.
+- La inversión en red y el precio del tránsito pesan menos. Un error del 20% en el presupuesto de la Sección ⟦ref:sec:presupuesto⟧ cambia el VAN en unos 34,000 USD.
 
 - Ninguna variable por sí sola hace rentable el plan actual. Para eso se necesitan los cambios combinados del plan ajustado.
 
@@ -1573,7 +1822,7 @@ Con los supuestos actuales no se recomienda invertir según el plan descrito en 
 
 1.  adoptar la dotación del plan ajustado, con contrataciones atadas a umbrales de clientes;
 
-2.  confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.5 USD, o conseguir financiamiento a menos del 9%;
+2.  confirmar con la encuesta que la mezcla de planes permite un ingreso medio de al menos 22.3 USD, o conseguir financiamiento a menos del 9.8%;
 
 3.  cotizar el tránsito IP a 0.30 USD por Mbps o menos.
 
@@ -1587,13 +1836,13 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 
 - El uso de huellas de edificaciones derivadas de imágenes satelitales y la detección automática de la postería de CENTROSUR permitieron obtener capas georreferenciadas de domicilios y postes, que constituyen la base para ubicar las cajas NAP y trazar la red de distribución en la siguiente fase.
 
-- El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON que requiere la meta de 1,000 clientes, con un enlace de tránsito IP de 10 Gbps.
+- El análisis de dimensionamiento demuestra que iniciar con 250 abonados (8 puertos PON) y una arquitectura XGS-PON con splitters 1:32 (doble nivel 1:8 + 1:4) optimiza el uso de la infraestructura física y escala de forma ordenada hasta los 32 puertos PON con los que la red atiende a 960 clientes, la cifra real de la meta de unos 1,000, con un enlace de tránsito IP de 10 Gbps.
 
 - El trazado poste a poste conecta las 240 cajas NAP y las 32 mufas con 10.8 km de troncal y 29.1 km de distribución sobre 1,126 postes de CENTROSUR. Cumple siete de los ocho objetivos de diseño, con un peor caso de presupuesto óptico de 24.5 dB. Quedan 16 observaciones de obra para la inspección de campo (Sección ⟦ref:sec:observaciones⟧), entre ellas 7 postes intermedios y 2 cruces por puente; el permiso del puente Santa Lucía es el más urgente, porque de él depende la troncal hacia el sur.
 
-- Encender 16 de los 32 sectores en el año 1 y los restantes en el año 2 reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13% en el primer año.
+- Construir 16 de los 32 sectores antes del lanzamiento y los restantes durante el primer año de operación reduce a la mitad la inversión inicial en planta externa y OLT (unos 93,000 USD frente a 186,000 USD del despliegue total) sin comprometer la meta de 250 clientes, que requiere una penetración del 6.6% en la zona servida, mientras que limitarse a 8 sectores exigiría un 13% en el primer año.
 
-- Con los supuestos actuales el plan no es rentable (VAN de $`-433,798`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.1%, y llega al equilibrio con un ingreso medio de 22.52 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
+- Con los supuestos actuales el plan no es rentable (VAN de $`-447,728`$ USD al 12%), porque la nómina y el tránsito IP consumen más del 60% de los ingresos. Un plan ajustado con 8 personas, tránsito contratado por demanda, un ingreso medio de 21 USD y 1,600 clientes alcanza una TIR del 9.8% y un VAN de $`-51,370`$ USD, y solo llega al equilibrio con un ingreso medio de 22.22 USD. El ingreso medio y la penetración son las variables decisivas, por lo que la encuesta de demanda debe aplicarse antes de invertir.
 
 - La planta externa es aérea, usa postes existentes y solo requiere 7 postes nuevos, por lo que sus impactos ambientales son bajos y temporales. Los más importantes, el riesgo en el tránsito durante el tendido y los residuos electrónicos, tienen medidas concretas en el Plan de Manejo Ambiental.
 
@@ -1647,2146 +1896,490 @@ Si la encuesta muestra una disposición a pagar menor, conviene reducir la prime
 
 - ⟦bib:telegeography_transit⟧ TeleGeography. *IP Transit Pricing in 2026: More Competition, More Price Erosion*. 2026. Disponible en: <https://resources.telegeography.com/ip-transit-price-erosion-significant-regional-differences-remain>.
 
+- ⟦bib:tiktok_ecuador⟧ Diario El Mercurio, con datos de Mentinno. *Usuarios de TikTok en Ecuador*. 2025. Disponible en: <https://elmercurio.com.ec/?p=1198486>.
+
+- ⟦bib:iptv_costos⟧ S. Kerstens. *White-Label IPTV for ISPs: Total Cost of Ownership Breakdown*. Disponible en: <https://dev.to/sander_kerstens_0582734f2/white-label-iptv-for-isps-total-cost-of-ownership-breakdown-4589> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:zapping_precio⟧ Primicias. *Zapping: transmisión de la LigaPro 2025 y nuevo plan Plus*. 2025. Disponible en: <https://www.primicias.ec/deportes/zapping-transmision-partidos-ligapro2025-nuevo-plan-plus-98827/>.
+
+- ⟦bib:mikrotik_mpls⟧ MikroTik. *RouterOS: MPLS Overview*. Disponible en: <https://help.mikrotik.com/docs/display/ROS/Mpls+Overview> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:vsol_olt⟧ V-SOL. *16 Port 10G Combo PON OLT V3600G2-R*. Disponible en: <https://www.vsolcn.com/product/16-port-10g-combo-pon-olt-v3600g2-r> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:vsol_ont⟧ V-SOL. *10G PON HGU ONT with 2.5GE Port and Wi-Fi 6, HG3110AX*. Disponible en: <https://www.vsolcn.com/product/xgspon-25ge-3ge-1pots-usb30-wifi6-hgu-ont-hg3110ax> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:ccr2116⟧ MikroTik. *CCR2116-12G-4S+*. Disponible en: <https://mikrotik.com/product/ccr2116_12g_4splus> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:dell_r360⟧ Dell. *PowerEdge R360 Rack Server*. Disponible en: <https://www.dell.com/en-us/shop/ipovw/poweredge-r360> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:apc_srv⟧ Schneider Electric. *APC Easy UPS SRV RM 3000VA 120V, SRV3KRA*. Disponible en: <https://www.se.com/pe/es/product/SRV3KRA/apc-easy-ups-srv-rm-3000va-120v> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:fdp420⟧ Syscom. *Caja de distribución FiberHome FDP-420E-8*. Disponible en: <https://syscom.mx/products/177347> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:lpscv48⟧ Syscom. *Cierre de empalme LinkedPRO LP-SCV-48*. Disponible en: <https://www.syscom.mx/producto/LP-SCV-48-LINKEDPRO-BY-EPCOM-227653.html> (consultado el 25 de diciembre de 2026).
+
+- ⟦bib:corning_adss⟧ Corning. *ADSS Aramid Single Jacket Cable up to 100 m span*. Disponible en: <https://www.corning.com/catalog/coc/documents/product-family-specifications/pfss/a/es-ES/adss-aramid-single-jacket-cable-up-to-100m-span-lt-2.3_CALA_ESS.pdf> (consultado el 25 de diciembre de 2026).
+
 # Análisis de Precios Unitarios por Rubro
 
-Este anexo presenta los 18 APU del presupuesto, generados a partir del libro `APU_``Presupuesto_``FTTH.xlsx`. Los precios están en USD sin IVA.
+Este anexo presenta los 18 APU del presupuesto, generados a partir del libro `APU_``Presupuesto_``FTTH.xlsx`. Los precios están en USD sin IVA. La sección C incluye equipos, herramientas y transporte, y el costo directo es la suma de materiales, mano de obra y equipos (CD = M + MO + EQ).
 
 <div id="tab:apu_r01">
 
-<table>
-<caption>APU del rubro R01: Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m). Unidad: m.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Cable ADSS 12 hilos G.652D, vano 100 m</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">1.1000</td>
-<td style="text-align: right;">0.55</td>
-<td style="text-align: right;">0.6050</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de suspensión</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0263</td>
-<td style="text-align: right;">14.50</td>
-<td style="text-align: right;">0.3814</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de retención</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0066</td>
-<td style="text-align: right;">18.00</td>
-<td style="text-align: right;">0.1188</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0020</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">0.0700</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>1.1751</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico supervisor de redes</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0792</td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1424</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1350</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>0.3566</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0178</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.4480</td>
-</tr>
-<tr>
-<td style="text-align: left;">Kit de tendido (poleas, dinamómetro, tensor)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0640</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.5298</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.0616</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.5154</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.2577</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.83</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Cable ADSS 12 hilos G.652D, vano 100 m | m | 1.1000 | 0.55 | 0.6050 |
+| Herraje de suspensión | u | 0.0263 | 14.50 | 0.3814 |
+| Herraje de retención | u | 0.0066 | 18.00 | 0.1188 |
+| Soporte de reserva (raqueta) | u | 0.0020 | 35.00 | 0.0700 |
+| *Subtotal materiales (M)* |  |  |  | *1.1751* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico supervisor de redes | 1 | 4.95 | 0.0160 | 0.0792 |
+| Liniero / técnico instalador | 2 | 4.45 | 0.0160 | 0.1424 |
+| Ayudante | 2 | 4.22 | 0.0160 | 0.1350 |
+| *Subtotal mano de obra (MO)* |  |  |  | *0.3566* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.0178 |
+| Camión canasta con operador | 1 | 28.00 | 0.0160 | 0.4480 |
+| Kit de tendido (poleas, dinamómetro, tensor) | 1 | 4.00 | 0.0160 | 0.0640 |
+| *Subtotal equipos (EQ)* |  |  |  | *0.5298* |
+| **COSTO DIRECTO (CD)** |  |  |  | **2.0616** |
+| Indirectos (% del CD) |  |  | 25% | 0.5154 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.2577 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **2.83** |
+
+APU R01: Tendido y tensado de cable ADSS 12 hilos (urbano, vanos de 33 m). Unidad: m.
 
 </div>
 
 <div id="tab:apu_r02">
 
-<table>
-<caption>APU del rubro R02: Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m). Unidad: m.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Cable ADSS 24 hilos G.652D, vano 100 m</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">1.1000</td>
-<td style="text-align: right;">0.80</td>
-<td style="text-align: right;">0.8800</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de suspensión</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0263</td>
-<td style="text-align: right;">14.50</td>
-<td style="text-align: right;">0.3814</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de retención</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0066</td>
-<td style="text-align: right;">18.00</td>
-<td style="text-align: right;">0.1188</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0020</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">0.0700</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>1.4502</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico supervisor de redes</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0792</td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1424</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1350</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>0.3566</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0178</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.4480</td>
-</tr>
-<tr>
-<td style="text-align: left;">Kit de tendido (poleas, dinamómetro, tensor)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0640</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.5298</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.3366</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.5842</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.2921</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3.21</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Cable ADSS 24 hilos G.652D, vano 100 m | m | 1.1000 | 0.80 | 0.8800 |
+| Herraje de suspensión | u | 0.0263 | 14.50 | 0.3814 |
+| Herraje de retención | u | 0.0066 | 18.00 | 0.1188 |
+| Soporte de reserva (raqueta) | u | 0.0020 | 35.00 | 0.0700 |
+| *Subtotal materiales (M)* |  |  |  | *1.4502* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico supervisor de redes | 1 | 4.95 | 0.0160 | 0.0792 |
+| Liniero / técnico instalador | 2 | 4.45 | 0.0160 | 0.1424 |
+| Ayudante | 2 | 4.22 | 0.0160 | 0.1350 |
+| *Subtotal mano de obra (MO)* |  |  |  | *0.3566* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.0178 |
+| Camión canasta con operador | 1 | 28.00 | 0.0160 | 0.4480 |
+| Kit de tendido (poleas, dinamómetro, tensor) | 1 | 4.00 | 0.0160 | 0.0640 |
+| *Subtotal equipos (EQ)* |  |  |  | *0.5298* |
+| **COSTO DIRECTO (CD)** |  |  |  | **2.3366** |
+| Indirectos (% del CD) |  |  | 25% | 0.5842 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.2921 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **3.21** |
+
+APU R02: Tendido y tensado de cable ADSS 24 hilos (urbano, vanos de 33 m). Unidad: m.
 
 </div>
 
 <div id="tab:apu_r03">
 
-<table>
-<caption>APU del rubro R03: Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m). Unidad: m.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Cable ADSS 48 hilos G.652D, vano 100 m</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">1.1000</td>
-<td style="text-align: right;">1.20</td>
-<td style="text-align: right;">1.3200</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de suspensión</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0263</td>
-<td style="text-align: right;">14.50</td>
-<td style="text-align: right;">0.3814</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de retención</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0066</td>
-<td style="text-align: right;">18.00</td>
-<td style="text-align: right;">0.1188</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0020</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">0.0700</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>1.8901</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico supervisor de redes</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0792</td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1424</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1350</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>0.3566</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0178</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.4480</td>
-</tr>
-<tr>
-<td style="text-align: left;">Kit de tendido (poleas, dinamómetro, tensor)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0640</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.5298</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.7766</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.6942</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.3471</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3.82</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Cable ADSS 48 hilos G.652D, vano 100 m | m | 1.1000 | 1.20 | 1.3200 |
+| Herraje de suspensión | u | 0.0263 | 14.50 | 0.3814 |
+| Herraje de retención | u | 0.0066 | 18.00 | 0.1188 |
+| Soporte de reserva (raqueta) | u | 0.0020 | 35.00 | 0.0700 |
+| *Subtotal materiales (M)* |  |  |  | *1.8901* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico supervisor de redes | 1 | 4.95 | 0.0160 | 0.0792 |
+| Liniero / técnico instalador | 2 | 4.45 | 0.0160 | 0.1424 |
+| Ayudante | 2 | 4.22 | 0.0160 | 0.1350 |
+| *Subtotal mano de obra (MO)* |  |  |  | *0.3566* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.0178 |
+| Camión canasta con operador | 1 | 28.00 | 0.0160 | 0.4480 |
+| Kit de tendido (poleas, dinamómetro, tensor) | 1 | 4.00 | 0.0160 | 0.0640 |
+| *Subtotal equipos (EQ)* |  |  |  | *0.5298* |
+| **COSTO DIRECTO (CD)** |  |  |  | **2.7766** |
+| Indirectos (% del CD) |  |  | 25% | 0.6942 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.3471 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **3.82** |
+
+APU R03: Tendido y tensado de cable ADSS 48 hilos (urbano, vanos de 33 m). Unidad: m.
 
 </div>
 
 <div id="tab:apu_r04">
 
-<table>
-<caption>APU del rubro R04: Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m). Unidad: m.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Cable ADSS 96 hilos G.652D, vano 100 m</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">1.1000</td>
-<td style="text-align: right;">2.10</td>
-<td style="text-align: right;">2.3100</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de suspensión</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0263</td>
-<td style="text-align: right;">14.50</td>
-<td style="text-align: right;">0.3814</td>
-</tr>
-<tr>
-<td style="text-align: left;">Herraje de retención</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0066</td>
-<td style="text-align: right;">18.00</td>
-<td style="text-align: right;">0.1188</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.0020</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">0.0700</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>2.8801</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico supervisor de redes</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0792</td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1424</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.1350</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>0.3566</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0178</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.4480</td>
-</tr>
-<tr>
-<td style="text-align: left;">Kit de tendido (poleas, dinamómetro, tensor)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">0.0160</td>
-<td style="text-align: right;">0.0640</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.5298</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3.7666</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.9417</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.4708</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>5.18</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Cable ADSS 96 hilos G.652D, vano 100 m | m | 1.1000 | 2.10 | 2.3100 |
+| Herraje de suspensión | u | 0.0263 | 14.50 | 0.3814 |
+| Herraje de retención | u | 0.0066 | 18.00 | 0.1188 |
+| Soporte de reserva (raqueta) | u | 0.0020 | 35.00 | 0.0700 |
+| *Subtotal materiales (M)* |  |  |  | *2.8801* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico supervisor de redes | 1 | 4.95 | 0.0160 | 0.0792 |
+| Liniero / técnico instalador | 2 | 4.45 | 0.0160 | 0.1424 |
+| Ayudante | 2 | 4.22 | 0.0160 | 0.1350 |
+| *Subtotal mano de obra (MO)* |  |  |  | *0.3566* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.0178 |
+| Camión canasta con operador | 1 | 28.00 | 0.0160 | 0.4480 |
+| Kit de tendido (poleas, dinamómetro, tensor) | 1 | 4.00 | 0.0160 | 0.0640 |
+| *Subtotal equipos (EQ)* |  |  |  | *0.5298* |
+| **COSTO DIRECTO (CD)** |  |  |  | **3.7666** |
+| Indirectos (% del CD) |  |  | 25% | 0.9417 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.4708 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **5.18** |
+
+APU R04: Tendido y tensado de cable ADSS 96 hilos (urbano, vanos de 33 m). Unidad: m.
 
 </div>
 
 <div id="tab:apu_r05">
 
-<table>
-<caption>APU del rubro R05: Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones). Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Manga de empalme 48 fusiones con bandejas</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">60.00</td>
-<td style="text-align: right;">60.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Splitter PLC 1:8 para mufa (sin conectores)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">12.00</td>
-<td style="text-align: right;">12.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fleje, hebilla y soporte para caja o mufa</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">5.00</td>
-<td style="text-align: right;">5.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">35.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>112.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico empalmador / certificador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">4.0000</td>
-<td style="text-align: right;">19.8000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">4.0000</td>
-<td style="text-align: right;">16.8800</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>36.6800</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">1.8340</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">28.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>29.8340</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>178.5140</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">44.6285</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">22.3143</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>245.46</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Manga de empalme 48 fusiones con bandejas | u | 1.0000 | 60.00 | 60.0000 |
+| Splitter PLC 1:8 para mufa (sin conectores) | u | 1.0000 | 12.00 | 12.0000 |
+| Fleje, hebilla y soporte para caja o mufa | u | 1.0000 | 5.00 | 5.0000 |
+| Soporte de reserva (raqueta) | u | 1.0000 | 35.00 | 35.0000 |
+| *Subtotal materiales (M)* |  |  |  | *112.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico empalmador / certificador | 1 | 4.95 | 4.0000 | 19.8000 |
+| Ayudante | 1 | 4.22 | 4.0000 | 16.8800 |
+| *Subtotal mano de obra (MO)* |  |  |  | *36.6800* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 1.8340 |
+| Camión canasta con operador | 1 | 28.00 | 1.0000 | 28.0000 |
+| *Subtotal equipos (EQ)* |  |  |  | *29.8340* |
+| **COSTO DIRECTO (CD)** |  |  |  | **178.5140** |
+| Indirectos (% del CD) |  |  | 25% | 44.6285 |
+| Utilidad (% de CD + CI) |  |  | 10% | 22.3143 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **245.46** |
+
+APU R05: Instalación de mufa de sector con splitter PLC 1:8 (sin fusiones). Unidad: u.
 
 </div>
 
 <div id="tab:apu_r06">
 
-<table>
-<caption>APU del rubro R06: Instalación de manga de derivación troncal (sin fusiones). Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Manga de empalme 48 fusiones con bandejas</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">60.00</td>
-<td style="text-align: right;">60.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fleje, hebilla y soporte para caja o mufa</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">5.00</td>
-<td style="text-align: right;">5.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Soporte de reserva (raqueta)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">35.00</td>
-<td style="text-align: right;">35.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>100.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico empalmador / certificador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">3.0000</td>
-<td style="text-align: right;">14.8500</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">3.0000</td>
-<td style="text-align: right;">12.6600</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>27.5100</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">1.3755</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">28.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>29.3755</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>156.8855</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">39.2214</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">19.6107</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>215.72</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Manga de empalme 48 fusiones con bandejas | u | 1.0000 | 60.00 | 60.0000 |
+| Fleje, hebilla y soporte para caja o mufa | u | 1.0000 | 5.00 | 5.0000 |
+| Soporte de reserva (raqueta) | u | 1.0000 | 35.00 | 35.0000 |
+| *Subtotal materiales (M)* |  |  |  | *100.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico empalmador / certificador | 1 | 4.95 | 3.0000 | 14.8500 |
+| Ayudante | 1 | 4.22 | 3.0000 | 12.6600 |
+| *Subtotal mano de obra (MO)* |  |  |  | *27.5100* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 1.3755 |
+| Camión canasta con operador | 1 | 28.00 | 1.0000 | 28.0000 |
+| *Subtotal equipos (EQ)* |  |  |  | *29.3755* |
+| **COSTO DIRECTO (CD)** |  |  |  | **156.8855** |
+| Indirectos (% del CD) |  |  | 25% | 39.2214 |
+| Utilidad (% de CD + CI) |  |  | 10% | 19.6107 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **215.72** |
+
+APU R06: Instalación de manga de derivación troncal (sin fusiones). Unidad: u.
 
 </div>
 
 <div id="tab:apu_r07">
 
-<table>
-<caption>APU del rubro R07: Suministro e instalación de caja NAP con splitter 1:4. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Caja NAP 8 puertos SC/APC, IP65</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">25.00</td>
-<td style="text-align: right;">25.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Splitter PLC 1:4 SC/APC para caja NAP</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">8.00</td>
-<td style="text-align: right;">8.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fleje, hebilla y soporte para caja o mufa</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">5.00</td>
-<td style="text-align: right;">5.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>38.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">4.4500</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">4.2200</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>8.6700</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.4335</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">28.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>28.4335</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>75.1035</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">18.7759</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">9.3879</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>103.27</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Caja NAP 8 puertos SC/APC, IP65 | u | 1.0000 | 25.00 | 25.0000 |
+| Splitter PLC 1:4 SC/APC para caja NAP | u | 1.0000 | 8.00 | 8.0000 |
+| Fleje, hebilla y soporte para caja o mufa | u | 1.0000 | 5.00 | 5.0000 |
+| *Subtotal materiales (M)* |  |  |  | *38.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Liniero / técnico instalador | 1 | 4.45 | 1.0000 | 4.4500 |
+| Ayudante | 1 | 4.22 | 1.0000 | 4.2200 |
+| *Subtotal mano de obra (MO)* |  |  |  | *8.6700* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.4335 |
+| Camión canasta con operador | 1 | 28.00 | 1.0000 | 28.0000 |
+| *Subtotal equipos (EQ)* |  |  |  | *28.4335* |
+| **COSTO DIRECTO (CD)** |  |  |  | **75.1035** |
+| Indirectos (% del CD) |  |  | 25% | 18.7759 |
+| Utilidad (% de CD + CI) |  |  | 10% | 9.3879 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **103.27** |
+
+APU R07: Suministro e instalación de caja NAP con splitter 1:4. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r08">
 
-<table>
-<caption>APU del rubro R08: Fusión de fibra óptica en mufa, manga, caja u ODF. Unidad: u (hilo).</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Protector de fusión 60 mm</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">0.10</td>
-<td style="text-align: right;">0.1000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>0.1000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico empalmador / certificador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.1500</td>
-<td style="text-align: right;">0.7425</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.1500</td>
-<td style="text-align: right;">0.6330</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>1.3755</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0688</td>
-</tr>
-<tr>
-<td style="text-align: left;">Fusionadora de fibra (alquiler)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">8.00</td>
-<td style="text-align: right;">0.1500</td>
-<td style="text-align: right;">1.2000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>1.2688</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.7443</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.6861</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.3430</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3.77</strong></td>
-</tr>
-</tbody>
-</table>
+|                                   |         |           |            |            |
+|:----------------------------------|--------:|----------:|-----------:|-----------:|
+| **A. MATERIALES**                 | **Un.** | **Cant.** | **Precio** |  **Total** |
+| Protector de fusión 60 mm         |       u |    1.0000 |       0.10 |     0.1000 |
+| *Subtotal materiales (M)*         |         |           |            |   *0.1000* |
+| **B. MANO DE OBRA**               | **N.º** | **USD/h** |    **h/u** |  **Total** |
+| Técnico empalmador / certificador |       1 |      4.95 |     0.1500 |     0.7425 |
+| Ayudante                          |       1 |      4.22 |     0.1500 |     0.6330 |
+| *Subtotal mano de obra (MO)*      |         |           |            |   *1.3755* |
+| **C. EQUIPOS**                    | **N.º** | **USD/h** |    **h/u** |  **Total** |
+| Herramienta menor (% de MO)       |         |           |         5% |     0.0688 |
+| Fusionadora de fibra (alquiler)   |       1 |      8.00 |     0.1500 |     1.2000 |
+| *Subtotal equipos (EQ)*           |         |           |            |   *1.2688* |
+| **COSTO DIRECTO (CD)**            |         |           |            | **2.7443** |
+| Indirectos (% del CD)             |         |           |        25% |     0.6861 |
+| Utilidad (% de CD + CI)           |         |           |        10% |     0.3430 |
+| **PRECIO UNITARIO (USD sin IVA)** |         |           |            |   **3.77** |
+
+APU R08: Fusión de fibra óptica en mufa, manga, caja u ODF. Unidad: u (hilo).
 
 </div>
 
 <div id="tab:apu_r09">
 
-<table>
-<caption>APU del rubro R09: Certificación OTDR y de potencia por hilo. Unidad: u (hilo).</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>0.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico empalmador / certificador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.2500</td>
-<td style="text-align: right;">1.2375</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.2500</td>
-<td style="text-align: right;">1.0550</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>2.2925</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.1146</td>
-</tr>
-<tr>
-<td style="text-align: left;">OTDR y medidor de potencia (alquiler)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10.00</td>
-<td style="text-align: right;">0.2500</td>
-<td style="text-align: right;">2.5000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>2.6146</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>4.9071</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">1.2268</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.6134</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>6.75</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| *Subtotal materiales (M)* |  |  |  | *0.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico empalmador / certificador | 1 | 4.95 | 0.2500 | 1.2375 |
+| Ayudante | 1 | 4.22 | 0.2500 | 1.0550 |
+| *Subtotal mano de obra (MO)* |  |  |  | *2.2925* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.1146 |
+| OTDR y medidor de potencia (alquiler) | 1 | 10.00 | 0.2500 | 2.5000 |
+| *Subtotal equipos (EQ)* |  |  |  | *2.6146* |
+| **COSTO DIRECTO (CD)** |  |  |  | **4.9071** |
+| Indirectos (% del CD) |  |  | 25% | 1.2268 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.6134 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **6.75** |
+
+APU R09: Certificación OTDR y de potencia por hilo. Unidad: u (hilo).
 
 </div>
 
 <div id="tab:apu_r10">
 
-<table>
-<caption>APU del rubro R10: Etiquetado de cable en poste. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Etiqueta de identificación con brida (ARCOTEL)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">0.80</td>
-<td style="text-align: right;">0.8000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>0.8000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.0500</td>
-<td style="text-align: right;">0.2225</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.0500</td>
-<td style="text-align: right;">0.2110</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>0.4335</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0217</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.0217</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>1.2552</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">0.3138</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">0.1569</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>1.73</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Etiqueta de identificación con brida (ARCOTEL) | u | 1.0000 | 0.80 | 0.8000 |
+| *Subtotal materiales (M)* |  |  |  | *0.8000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Liniero / técnico instalador | 1 | 4.45 | 0.0500 | 0.2225 |
+| Ayudante | 1 | 4.22 | 0.0500 | 0.2110 |
+| *Subtotal mano de obra (MO)* |  |  |  | *0.4335* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.0217 |
+| *Subtotal equipos (EQ)* |  |  |  | *0.0217* |
+| **COSTO DIRECTO (CD)** |  |  |  | **1.2552** |
+| Indirectos (% del CD) |  |  | 25% | 0.3138 |
+| Utilidad (% de CD + CI) |  |  | 10% | 0.1569 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **1.73** |
+
+APU R10: Etiquetado de cable en poste. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r11">
 
-<table>
-<caption>APU del rubro R11: Plantado de poste de hormigón 12 m (vano mayor a 50 m). Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Poste de hormigón 12 m, 500 kg</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">300.00</td>
-<td style="text-align: right;">300.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Material de base y relleno para poste</td>
-<td style="text-align: right;">glb</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">15.00</td>
-<td style="text-align: right;">15.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>315.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico supervisor de redes</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">2.0000</td>
-<td style="text-align: right;">9.9000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">2.0000</td>
-<td style="text-align: right;">17.8000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">2.0000</td>
-<td style="text-align: right;">16.8800</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>44.5800</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">2.2290</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión grúa con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">40.00</td>
-<td style="text-align: right;">2.0000</td>
-<td style="text-align: right;">80.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>82.2290</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>441.8090</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">110.4523</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">55.2261</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>607.49</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Poste de hormigón 12 m, 500 kg | u | 1.0000 | 300.00 | 300.0000 |
+| Material de base y relleno para poste | glb | 1.0000 | 15.00 | 15.0000 |
+| *Subtotal materiales (M)* |  |  |  | *315.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico supervisor de redes | 1 | 4.95 | 2.0000 | 9.9000 |
+| Liniero / técnico instalador | 2 | 4.45 | 2.0000 | 17.8000 |
+| Ayudante | 2 | 4.22 | 2.0000 | 16.8800 |
+| *Subtotal mano de obra (MO)* |  |  |  | *44.5800* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 2.2290 |
+| Camión grúa con operador | 1 | 40.00 | 2.0000 | 80.0000 |
+| *Subtotal equipos (EQ)* |  |  |  | *82.2290* |
+| **COSTO DIRECTO (CD)** |  |  |  | **441.8090** |
+| Indirectos (% del CD) |  |  | 25% | 110.4523 |
+| Utilidad (% de CD + CI) |  |  | 10% | 55.2261 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **607.49** |
+
+APU R11: Plantado de poste de hormigón 12 m (vano mayor a 50 m). Unidad: u.
 
 </div>
 
 <div id="tab:apu_r12">
 
-<table>
-<caption>APU del rubro R12: Cruce por puente en tubería metálica galvanizada. Unidad: m.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Tubería metálica galvanizada 2”</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">1.0500</td>
-<td style="text-align: right;">12.00</td>
-<td style="text-align: right;">12.6000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Abrazadera para tubería en estructura de puente</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">0.5000</td>
-<td style="text-align: right;">3.00</td>
-<td style="text-align: right;">1.5000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>14.1000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">0.2670</td>
-<td style="text-align: right;">2.3763</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">0.2670</td>
-<td style="text-align: right;">2.2535</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>4.6298</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.2315</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camión canasta con operador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">28.00</td>
-<td style="text-align: right;">0.2670</td>
-<td style="text-align: right;">7.4760</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>7.7075</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>26.4373</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">6.6093</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">3.3047</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>36.35</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Tubería metálica galvanizada 2” | m | 1.0500 | 12.00 | 12.6000 |
+| Abrazadera para tubería en estructura de puente | u | 0.5000 | 3.00 | 1.5000 |
+| *Subtotal materiales (M)* |  |  |  | *14.1000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Liniero / técnico instalador | 2 | 4.45 | 0.2670 | 2.3763 |
+| Ayudante | 2 | 4.22 | 0.2670 | 2.2535 |
+| *Subtotal mano de obra (MO)* |  |  |  | *4.6298* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 0.2315 |
+| Camión canasta con operador | 1 | 28.00 | 0.2670 | 7.4760 |
+| *Subtotal equipos (EQ)* |  |  |  | *7.7075* |
+| **COSTO DIRECTO (CD)** |  |  |  | **26.4373** |
+| Indirectos (% del CD) |  |  | 25% | 6.6093 |
+| Utilidad (% de CD + CI) |  |  | 10% | 3.3047 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **36.35** |
+
+APU R12: Cruce por puente en tubería metálica galvanizada. Unidad: m.
 
 </div>
 
 <div id="tab:apu_r13">
 
-<table>
-<caption>APU del rubro R13: Suministro e instalación de OLT XGS-PON 16 puertos. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">OLT XGS-PON 16 puertos, fuentes redundantes</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">3,000.00</td>
-<td style="text-align: right;">3,000.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Patch cords y accesorios de cabecera</td>
-<td style="text-align: right;">glb</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">50.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>3,050.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico integrador de equipos</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">8.0000</td>
-<td style="text-align: right;">39.6000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">8.0000</td>
-<td style="text-align: right;">33.7600</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>73.3600</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">3.6680</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>3.6680</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3,127.0280</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">312.7028</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>3,439.73</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| OLT XGS-PON 16 puertos, fuentes redundantes | u | 1.0000 | 3,000.00 | 3,000.0000 |
+| Patch cords y accesorios de cabecera | glb | 1.0000 | 50.00 | 50.0000 |
+| *Subtotal materiales (M)* |  |  |  | *3,050.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico integrador de equipos | 1 | 4.95 | 8.0000 | 39.6000 |
+| Ayudante | 1 | 4.22 | 8.0000 | 33.7600 |
+| *Subtotal mano de obra (MO)* |  |  |  | *73.3600* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 3.6680 |
+| *Subtotal equipos (EQ)* |  |  |  | *3.6680* |
+| **COSTO DIRECTO (CD)** |  |  |  | **3,127.0280** |
+| Indirectos (% del CD) |  |  | 10% | 312.7028 |
+| Utilidad (% de CD + CI) |  |  | 0% | 0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **3,439.73** |
+
+APU R13: Suministro e instalación de OLT XGS-PON 16 puertos. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r14">
 
-<table>
-<caption>APU del rubro R14: Suministro e instalación de módulo óptico XGS-PON N1. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Módulo óptico XGS-PON N1</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">300.00</td>
-<td style="text-align: right;">300.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>300.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico integrador de equipos</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">0.2500</td>
-<td style="text-align: right;">1.2375</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>1.2375</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.0619</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>0.0619</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>301.2994</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">30.1299</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>331.43</strong></td>
-</tr>
-</tbody>
-</table>
+|                                   |         |           |            |              |
+|:----------------------------------|--------:|----------:|-----------:|-------------:|
+| **A. MATERIALES**                 | **Un.** | **Cant.** | **Precio** |    **Total** |
+| Módulo óptico XGS-PON N1          |       u |    1.0000 |     300.00 |     300.0000 |
+| *Subtotal materiales (M)*         |         |           |            |   *300.0000* |
+| **B. MANO DE OBRA**               | **N.º** | **USD/h** |    **h/u** |    **Total** |
+| Técnico integrador de equipos     |       1 |      4.95 |     0.2500 |       1.2375 |
+| *Subtotal mano de obra (MO)*      |         |           |            |     *1.2375* |
+| **C. EQUIPOS**                    | **N.º** | **USD/h** |    **h/u** |    **Total** |
+| Herramienta menor (% de MO)       |         |           |         5% |       0.0619 |
+| *Subtotal equipos (EQ)*           |         |           |            |     *0.0619* |
+| **COSTO DIRECTO (CD)**            |         |           |            | **301.2994** |
+| Indirectos (% del CD)             |         |           |        10% |      30.1299 |
+| Utilidad (% de CD + CI)           |         |           |         0% |       0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |         |           |            |   **331.43** |
+
+APU R14: Suministro e instalación de módulo óptico XGS-PON N1. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r15">
 
-<table>
-<caption>APU del rubro R15: Suministro y configuración de router de borde. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Router de borde BGP/CGNAT, 10G</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">1,000.00</td>
-<td style="text-align: right;">1,000.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>1,000.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico integrador de equipos</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">8.0000</td>
-<td style="text-align: right;">39.6000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>39.6000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">1.9800</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>1.9800</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>1,041.5800</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">104.1580</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>1,145.74</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Router de borde BGP/CGNAT, 10G | u | 1.0000 | 1,000.00 | 1,000.0000 |
+| *Subtotal materiales (M)* |  |  |  | *1,000.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico integrador de equipos | 1 | 4.95 | 8.0000 | 39.6000 |
+| *Subtotal mano de obra (MO)* |  |  |  | *39.6000* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 1.9800 |
+| *Subtotal equipos (EQ)* |  |  |  | *1.9800* |
+| **COSTO DIRECTO (CD)** |  |  |  | **1,041.5800** |
+| Indirectos (% del CD) |  |  | 10% | 104.1580 |
+| Utilidad (% de CD + CI) |  |  | 0% | 0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **1,145.74** |
+
+APU R15: Suministro y configuración de router de borde. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r16">
 
-<table>
-<caption>APU del rubro R16: Suministro y configuración de servidor de gestión. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Servidor de gestión (RADIUS, OSS/BSS, monitoreo)</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">2,500.00</td>
-<td style="text-align: right;">2,500.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>2,500.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Técnico integrador de equipos</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.95</td>
-<td style="text-align: right;">16.0000</td>
-<td style="text-align: right;">79.2000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>79.2000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">3.9600</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>3.9600</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2,583.1600</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">258.3160</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2,841.48</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Servidor de gestión (RADIUS, OSS/BSS, monitoreo) | u | 1.0000 | 2,500.00 | 2,500.0000 |
+| *Subtotal materiales (M)* |  |  |  | *2,500.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Técnico integrador de equipos | 1 | 4.95 | 16.0000 | 79.2000 |
+| *Subtotal mano de obra (MO)* |  |  |  | *79.2000* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 3.9600 |
+| *Subtotal equipos (EQ)* |  |  |  | *3.9600* |
+| **COSTO DIRECTO (CD)** |  |  |  | **2,583.1600** |
+| Indirectos (% del CD) |  |  | 10% | 258.3160 |
+| Utilidad (% de CD + CI) |  |  | 0% | 0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **2,841.48** |
+
+APU R16: Suministro y configuración de servidor de gestión. Unidad: u.
 
 </div>
 
 <div id="tab:apu_r17">
 
-<table>
-<caption>APU del rubro R17: Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra). Unidad: glb.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Rack 42U con organizadores</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">450.00</td>
-<td style="text-align: right;">450.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">ODF 96 puertos con pigtails SC/APC</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">350.00</td>
-<td style="text-align: right;">350.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">UPS en línea 3 kVA con baterías</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">900.00</td>
-<td style="text-align: right;">900.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Sistema de puesta a tierra del nodo</td>
-<td style="text-align: right;">glb</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">300.00</td>
-<td style="text-align: right;">300.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>2,000.0000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">24.0000</td>
-<td style="text-align: right;">213.6000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>213.6000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10.6800</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camioneta de servicio</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10.00</td>
-<td style="text-align: right;">4.0000</td>
-<td style="text-align: right;">40.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>50.6800</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2,264.2800</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">226.4280</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2,490.71</strong></td>
-</tr>
-</tbody>
-</table>
+|  |  |  |  |  |
+|:---|---:|---:|---:|---:|
+| **A. MATERIALES** | **Un.** | **Cant.** | **Precio** | **Total** |
+| Rack 42U con organizadores | u | 1.0000 | 450.00 | 450.0000 |
+| ODF 96 puertos con pigtails SC/APC | u | 1.0000 | 350.00 | 350.0000 |
+| UPS en línea 3 kVA con baterías | u | 1.0000 | 900.00 | 900.0000 |
+| Sistema de puesta a tierra del nodo | glb | 1.0000 | 300.00 | 300.0000 |
+| *Subtotal materiales (M)* |  |  |  | *2,000.0000* |
+| **B. MANO DE OBRA** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Liniero / técnico instalador | 2 | 4.45 | 24.0000 | 213.6000 |
+| *Subtotal mano de obra (MO)* |  |  |  | *213.6000* |
+| **C. EQUIPOS** | **N.º** | **USD/h** | **h/u** | **Total** |
+| Herramienta menor (% de MO) |  |  | 5% | 10.6800 |
+| Camioneta de servicio | 1 | 10.00 | 4.0000 | 40.0000 |
+| *Subtotal equipos (EQ)* |  |  |  | *50.6800* |
+| **COSTO DIRECTO (CD)** |  |  |  | **2,264.2800** |
+| Indirectos (% del CD) |  |  | 10% | 226.4280 |
+| Utilidad (% de CD + CI) |  |  | 0% | 0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |  |  |  | **2,490.71** |
+
+APU R17: Adecuación del Nodo PoP (rack, ODF, UPS, puesta a tierra). Unidad: glb.
 
 </div>
 
 <div id="tab:apu_r18">
 
-<table>
-<caption>APU del rubro R18: Instalación de acometida (80 m) y ONT por cliente. Unidad: u.</caption>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>A. MATERIALES</strong></th>
-<th style="text-align: right;"><strong>Unidad</strong></th>
-<th style="text-align: right;"><strong>Cantidad</strong></th>
-<th style="text-align: right;"><strong>Precio</strong></th>
-<th style="text-align: right;"><strong>Total</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Cable drop 1 hilo tipo figura 8</td>
-<td style="text-align: right;">m</td>
-<td style="text-align: right;">80.0000</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">14.4000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Gancho / tensor para acometida</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">4.0000</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">4.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Conector rápido SC/APC</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">2.0000</td>
-<td style="text-align: right;">1.50</td>
-<td style="text-align: right;">3.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">Roseta óptica</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">3.00</td>
-<td style="text-align: right;">3.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;">ONT XGS-PON Wi-Fi 6</td>
-<td style="text-align: right;">u</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">50.0000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal materiales (M)</em></td>
-<td style="text-align: right;"><em>74.4000</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>B. MANO DE OBRA</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Liniero / técnico instalador</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">2.2900</td>
-<td style="text-align: right;">10.1905</td>
-</tr>
-<tr>
-<td style="text-align: left;">Ayudante</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">2.2900</td>
-<td style="text-align: right;">9.6638</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal mano de obra (MO)</em></td>
-<td style="text-align: right;"><em>19.8543</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C. EQUIPOS, HERRAMIENTAS Y TRANSPORTE</strong></td>
-<td style="text-align: right;"><strong>Número</strong></td>
-<td style="text-align: right;"><strong>USD/h</strong></td>
-<td style="text-align: right;"><strong>h/u</strong></td>
-<td style="text-align: right;"><strong>Total</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Herramienta menor (% de MO)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0.9927</td>
-</tr>
-<tr>
-<td style="text-align: left;">Camioneta de servicio</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10.00</td>
-<td style="text-align: right;">2.2900</td>
-<td style="text-align: right;">22.9000</td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: left;"><em>Subtotal equipos (EQ)</em></td>
-<td style="text-align: right;"><em>23.8927</em></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>COSTO DIRECTO (CD = M + MO + EQ)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>118.1470</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Indirectos (% del CD)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">11.8147</td>
-</tr>
-<tr>
-<td style="text-align: left;">Utilidad (% de CD + CI)</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">0.0000</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PRECIO UNITARIO (USD sin IVA)</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>129.96</strong></td>
-</tr>
-</tbody>
-</table>
+|                                   |         |           |            |              |
+|:----------------------------------|--------:|----------:|-----------:|-------------:|
+| **A. MATERIALES**                 | **Un.** | **Cant.** | **Precio** |    **Total** |
+| Cable drop 1 hilo tipo figura 8   |       m |   80.0000 |       0.18 |      14.4000 |
+| Gancho / tensor para acometida    |       u |    4.0000 |       1.00 |       4.0000 |
+| Conector rápido SC/APC            |       u |    2.0000 |       1.50 |       3.0000 |
+| Roseta óptica                     |       u |    1.0000 |       3.00 |       3.0000 |
+| ONT XGS-PON Wi-Fi 6               |       u |    1.0000 |      50.00 |      50.0000 |
+| *Subtotal materiales (M)*         |         |           |            |    *74.4000* |
+| **B. MANO DE OBRA**               | **N.º** | **USD/h** |    **h/u** |    **Total** |
+| Liniero / técnico instalador      |       1 |      4.45 |     2.2900 |      10.1905 |
+| Ayudante                          |       1 |      4.22 |     2.2900 |       9.6638 |
+| *Subtotal mano de obra (MO)*      |         |           |            |    *19.8543* |
+| **C. EQUIPOS**                    | **N.º** | **USD/h** |    **h/u** |    **Total** |
+| Herramienta menor (% de MO)       |         |           |         5% |       0.9927 |
+| Camioneta de servicio             |       1 |     10.00 |     2.2900 |      22.9000 |
+| *Subtotal equipos (EQ)*           |         |           |            |    *23.8927* |
+| **COSTO DIRECTO (CD)**            |         |           |            | **118.1470** |
+| Indirectos (% del CD)             |         |           |        10% |      11.8147 |
+| Utilidad (% de CD + CI)           |         |           |         0% |       0.0000 |
+| **PRECIO UNITARIO (USD sin IVA)** |         |           |            |   **129.96** |
+
+APU R18: Instalación de acometida (80 m) y ONT por cliente. Unidad: u.
 
 </div>

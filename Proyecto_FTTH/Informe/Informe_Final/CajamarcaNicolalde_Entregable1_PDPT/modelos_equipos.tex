@@ -1,0 +1,38 @@
+\textbf{Marcas y modelos de referencia.} La Tabla \ref{tab:modelos} propone una marca y un modelo comercial para cada componente. Se eligieron con tres criterios: cumplir la especificación mínima de la Tabla \ref{tab:componentes}, acercarse al precio usado en el presupuesto y usar OLT y ONT del mismo fabricante para evitar problemas de compatibilidad. Son la base para pedir cotizaciones. El Plan de Adquisiciones exige dos proveedores, de modo que se acepta un equipo equivalente que cumpla lo mismo.
+
+\begin{table}[htbp]
+\centering
+{\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+\textbf{Componente} & \textbf{Marca y modelo} & \textbf{Características que lo justifican} & \textbf{Precio usado} & \textbf{Precio publicado} \\
+\midrule
+OLT (2) & V-SOL V3600G2-R \cite{vsol_olt} & 16 puertos combo XGS-PON y GPON, 4 enlaces de 25 Gbps y 1 de 100 Gbps, chasis de 1U & 3,000 & 2,500 a 3,000 en equipos similares \\
+ONT & V-SOL HG3110AX \cite{vsol_ont} & XGS-PON, Wi-Fi 6, 1 puerto de 2.5 Gbps y 3 de 1 Gbps, TR-069 & 50 & 43 a 60 al por mayor en equipos similares \\
+Router de borde & MikroTik CCR2116-12G-4S+ \cite{ccr2116} & 16 núcleos, 4 puertos SFP+ de 10 Gbps (2 OLT, tránsito y 1 libre), doble fuente & 1,000 & 995 sugerido por el fabricante \\
+Servidor & Dell PowerEdge R360 \cite{dell_r360} & Rack de 1U, un procesador Xeon E, administración remota iDRAC & 2,500 & 2,527 a 4,399 según la configuración \\
+Software de gestión & Proxmox VE, FreeRADIUS, Unbound y Zabbix & Virtualización, autenticación, DNS caché y monitoreo, todos de código abierto & Sin licencia & Gratuito; el soporte es opcional \\
+UPS & APC Easy UPS SRV3KRA \cite{apc_srv} & En línea de doble conversión, 3 kVA y 2,400 W, 120 V, rack de 2U & 900 & Unos 1,000 en Ecuador \\
+Caja NAP & FiberHome FDP-420E-8 \cite{fdp420} & IP65, 8 salidas SC/APC, espacio para 2 splitters 1:4, como exige la ampliación & 25 & Por cotizar \\
+Mufa de sector & LinkedPRO LP-SCV-48 \cite{lpscv48} & Domo IP68, 48 empalmes, montaje en poste, admite splitter en bandeja & 60 & Por cotizar \\
+Cable ADSS & Corning ADSS de chaqueta sencilla \cite{corning_adss} & Vano de hasta 100 m, hasta 96 fibras; los vanos del proyecto miden \SI{33}{m} en promedio & 0.55 a 2.10 /m & Por cotizar \\
+Splitters PLC, ODF, rack y conectores & Sin marca fija & Splitters según Telcordia GR-1209 y GR-1221; ODF de 96 puertos SC/APC; rack de 42U & Banco de precios & Por cotizar \\
+\bottomrule
+\end{tabularx}
+}
+\caption{Marcas y modelos de referencia, con el precio unitario del presupuesto y el publicado, en USD (consulta de diciembre de 2026).}
+\label{tab:modelos}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering\footnotesize
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Router_CCR2116.jpg}\par Router de borde MikroTik CCR2116-12G-4S+\end{minipage}\hfill
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Servidor_R350.jpg}\par Servidor Dell PowerEdge (en la foto, el R350, generación anterior al R360)\end{minipage}\par\vspace{8pt}
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_UPS_3kVA.jpg}\par UPS en línea APC de 3 kVA (en la foto, un Smart-UPS SRT)\end{minipage}\hfill
+    \begin{minipage}[t]{0.475\textwidth}\centering \includegraphics[width=\linewidth]{Imgs/Equipo_Panel_Fibra.jpg}\par Distribuidor de fibra (en la foto, un panel Panduit)\end{minipage}
+    \caption{Equipos del Nodo PoP. Fotos de la NetBox Device Type Library, de dominio público (CC0).}
+    \label{fig:equipos_pop}
+\end{figure}
+
+La Figura \ref{fig:equipos_pop} muestra los equipos del Nodo PoP y la Figura \ref{fig:equipos} ilustra los equipos de acceso y de planta externa. Tres puntos deben cerrarse antes de comprar. El UPS cuesta unos 100 USD más de lo presupuestado y el servidor puede superar los 2,500 USD según la memoria y los discos; la contingencia del 5\% cubre ambos casos. La ficha de la OLT anuncia alimentación doble, pero el proveedor debe confirmar que las fuentes sean redundantes y reemplazables. Y hay que probar una OLT con dos o tres ONT antes de pedir el lote completo.
+
